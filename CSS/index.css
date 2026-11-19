@@ -1,0 +1,34 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+
+    /********************** COLORES ***********************/
+
+    --color-background:#E9ECEE; /* Fondo de toda la web */
+    --color-paper:#FAFAF8; /* Ticket, polaroid */
+    --color-surface: #F4F5F6; /* Tarjetas y etiquetas */
+    --color-line: #C9CED3; /* Bordes y divisores */
+    --color-off: #C3C9CE; /* Lo que aún no se ha leído */
+    --color-idle:#A4AAB0; /* Placeholder, /12 */
+    --color-text: #15171A; /* Texto, botones, escáner */
+    --color-subtext:#4E555C; /* Metadatos */
+
+    --color-01:#FF6A2B; /* WEB */
+    --color-02: #9CC9FF; /* BRANDING */
+    --color-03:
+    --color-04:
+    --color-05:
+    --color-06:
+    --color-07:
+    --color-08:
+    --color-09:
+
+
+}
+
+
