@@ -112,6 +112,6 @@ p, .cuerpo {
 }
 
 .btn {
-    padding: var(--size-s)
+    padding: var(--size-s);
     align-items: center;
     justify-content: center;
