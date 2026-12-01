@@ -22,6 +22,9 @@
     --color-idle:#A4AAB0; /* Placeholder, /12 */
     --color-text: #15171A; /* Texto, botones, escáner */
     --color-subtext:#4E555C; /* Metadatos */
+     --color-text-hover: #2B2F34; /* Fondo del botón primario en hover */
+    --color-surface-hover: #DDE1E4; /* Relleno gris del secundario y el chip en hover */  
+
 
     --color-01:#FF6A2B; /* WEB */
     --color-02: #9CC9FF; /* BRANDING */
@@ -112,6 +115,44 @@ p, .cuerpo {
 }
 
 .btn {
-    padding: var(--size-s);
+    padding: var(--size-s), var(--size-m);
     align-items: center;
     justify-content: center;
+    gap: var(--size-xs);
+    border: none;
+    border-radius: var(--radius-m);
+    font: var(--font-body);
+
+    &.btn--primario {
+        background-color: var(--color-text);
+        color: var(--color-background);
+
+        &:hover {
+            background-color: var(--color-text-hover);
+            box-shadow: 0 0 0 3px var(--color-off);
+        }
+    }
+
+    &.btn--secundario {
+        background-color: transparent;
+        color: var(--color-text);
+        border: 1.5px solid var(--color-text);
+
+        &:hover {
+            background-color: var(--color-surface-hover);
+        }
+    }
+
+    &.btn--chip {
+        padding: var(--size-xs) var(--size-s);
+        background-color: transparent;
+        color: var(--color-text);
+        border: 1.5px solid var(--color-text);
+        border-radius: var(--radius-xl);
+        font: var(--font-label);   
+
+        &:hover {
+            background-color: var(--color-surface-hover);
+        }
+    }
+} 
