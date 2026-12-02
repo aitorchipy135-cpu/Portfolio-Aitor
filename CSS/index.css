@@ -131,7 +131,14 @@ p, .cuerpo {
             background-color: var(--color-text-hover);
             box-shadow: 0 0 0 3px var(--color-off);
         }
+
+        &:active {
+            background-color: var(--color-text-active);
+            box-shadow: none;
+            transform: translateY(1px);
     }
+
+}
 
     &.btn--secundario {
         background-color: transparent;
@@ -140,6 +147,11 @@ p, .cuerpo {
 
         &:hover {
             background-color: var(--color-surface-hover);
+        }
+
+        &:active {
+            background-color: var(--color-text);
+            color: var(--color-background);
         }
     }
 
@@ -154,5 +166,48 @@ p, .cuerpo {
         &:hover {
             background-color: var(--color-surface-hover);
         }
+
+        &:active {
+            background-color: var(--color-text);
+            color: var(--color-background);
+        }
     }
+
+     &.btn--enlace {
+        padding: 0 0 3px;
+        background-color: transparent;
+        color: var(--color-text);
+        border-radius: 0;
+        border-bottom: 2px solid transparent;
+        font-weight: 800;
+
+        &:hover {
+            border-bottom-color: var(--color-text);
+        }
+
+        &:active {
+            border-bottom-color: var(--color-text);
+            transform: translateX(4px);
+        }
 } 
+
+    &.btn--color {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border-radius: var(--radius-circle);
+        border: 3px solid transparent;
+
+        &:hover {
+            border-color: var(--color-idle);
+        }
+
+        &:active {
+            border-color: var(--color-text);
+        }
+
+}
+
+transition: background-color 200ms border-color 200ms transform 200ms;
+
+}
