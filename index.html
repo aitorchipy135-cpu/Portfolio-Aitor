@@ -5,10 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Personal</title>
     <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <script></script>
     <meta name="description" content="Portfolio de diseño. La web es gris a propósito: el color lo pone cada proyecto.">
 </head>
 <body>
-    
+      <header class="header">
+        <div class="header__block">
+        <a class="header__logo" href="index.html">
+            <img src="media/logo-codigo.svg" alt="">
+            Aitor Pozo
+        </a>
+        <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
+            <ul class="header__nav">
+                <li><a class="btn btn--enlace" href="proyectos.html">Proyectos</a></li>
+                <li><a class="btn btn--enlace" href="sobre-mi.html">Sobre mí</a></li>
+                <li><a class="btn btn--enlace" href="contacto.html">Contacto</a></li>
+                <li><a class="btn btn--primario" href="contacto.html">Hablemos</a></li>
+            </ul>
+
+            <div id="popup-menu">
+                <a class="close-popup" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
+                <ul class="popup-menu__nav">
+                    <li><a class="btn btn--enlace" href="proyectos.html"><span class="title">Proyectos</span></a></li>
+                    <li><a class="btn btn--enlace" href="sobre-mi.html"><span class="title">Sobre mí</span></a></li>
+                    <li><a class="btn btn--enlace" href="contacto.html"><span class="title">Contacto</span></a></li>
+                    <li><a class="btn btn--primario" href="contacto.html">Hablemos</a></li>
+                </ul>
+            </div>
+        </nav>
+     </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero__block">
+                <h1 class="hero__display">Aitor<br>Pozo</h1>
+                <div class="hero__content">
+                    <p class="frase">Mi web es gris a propósito. El color lo pone cada proyecto.</p>
+                    <span class="label hero__status">Valencia · 09:52 · Disponible para proyectos</span>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

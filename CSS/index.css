@@ -70,6 +70,7 @@
     --font-body: 500 clamp(1rem, 5vw, 1.063rem) "Schibsted Grotesk", sans-serif;
     --font-label: 400 clamp(0.688rem, 5vw, 0.75rem) "IBM Plex Mono", monospace;
     --font-micro: 200 clamp(0.625rem, 5vw, 0.688rem) "IBM Plex Mono", monospace;
+    --font-hero--display: 800 clamp(3.625rem, 0.607rem + 12.381vw, 11.75rem) "Schibsted Grotesk", sans-serif;
 
 }
 
@@ -114,6 +115,29 @@ p, .cuerpo {
 
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font: var(--font-body);
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul, ol {
+    list-style: none;
+}
+
 .btn {
     padding: var(--size-s), var(--size-m);
     align-items: center;
@@ -123,7 +147,7 @@ p, .cuerpo {
     border-radius: var(--radius-m);
     font: var(--font-body);
 
-    &.btn--primario {
+    &.btn__primario {
         background-color: var(--color-text);
         color: var(--color-background);
 
@@ -210,4 +234,145 @@ p, .cuerpo {
 
 transition: background-color 200ms border-color 200ms transform 200ms;
 
+}
+
+@media (max-width: 760px) {
+    .btn {
+        min-height: 3rem;
+
+        &.btn--primario {
+            width: 100%;
+        }
+    }
+}
+
+
+
+/********************** HEADER **********************/
+
+.header {
+    border-bottom: 1px solid var(--color-line);
+}
+
+.header__block {
+     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--size-l) var(--size-xl);
+    max-width: var(--size-canvas);
+    margin: 0 auto;
+}
+
+.header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--size-s);
+    font: var(--font-label);
+    font-weight: 500;
+    font-size: .875rem;
+
+    & img {
+        height: 1.125rem;
+    }
+}
+
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--size-l);
+}
+
+.header__menu {
+    font-size: 1.5rem;
+}
+
+
+/********************** POPUP **********************/
+
+#popup-menu {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--color-background);
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    padding: var(--size-xl) var(--size-m);
+    z-index: 10;
+
+    &:target {
+        display: flex;
+    }
+}
+
+.popup-menu__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-m);
+}
+
+.close-popup {
+    position: absolute;
+    top: var(--size-m);
+    right: var(--size-m);
+    font-size: 2rem;
+}
+
+/********************** HERO **********************/
+
+.hero {
+    max-width: var(--size-canvas);
+    margin: 0 auto;
+    padding: var(--size-xl) var(--size-xl) 0;
+}
+
+.hero__block {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: var(--size-l);
+}
+
+.hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-s);
+    flex: 0 1 26.25rem;
+    padding-bottom: var(--size-xs);
+}
+
+.hero__status {
+    color: var(--color-subtext);
+}
+
+.display__hero {
+    font: var(--font-hero--display);
+    letter-spacing: -0.05em;
+    line-height: .86;
+}
+
+
+
+/********************** RESPONSIVE **********************/
+
+@media (max-width: 760px) {
+    .header {
+        padding: var(--size-m) var(--size-s);
+    }
+
+    .header__nav {
+        display: none;
+    }
+
+    .hero {
+        padding: var(--size-l) var(--size-s) 0;
+    }
+}
+
+@media (min-width: 760px) {
+    .header__menu {
+        display: none;
+    }
 }
