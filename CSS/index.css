@@ -1,13 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap');
-
-
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&family=Fraunces:ital,wght@1,500&family=IBM+Plex+Mono:wght@200;400;500&display=swap');
 
 :root {
 
@@ -22,9 +13,6 @@
     --color-idle:#A4AAB0; /* Placeholder, /12 */
     --color-text: #15171A; /* Texto, botones, escáner */
     --color-subtext:#4E555C; /* Metadatos */
-     --color-text-hover: #2B2F34; /* Fondo del botón primario en hover */
-    --color-surface-hover: #DDE1E4; /* Relleno gris del secundario y el chip en hover */  
-
 
     --color-01:#FF6A2B; /* WEB */
     --color-02: #9CC9FF; /* BRANDING */
@@ -38,6 +26,15 @@
     --color-10: #F4A261; /* Motion */
     --color-11: #6FC3E8; /* Web */
     --color-12: #D9A0C9; /* UI */
+
+    /* Colores de los estados de los botones */
+    --color-text-hover: #2B2F34; /* Fondo del botón primario en hover */
+    --color-surface-hover: #DDE1E4; /* Relleno gris del secundario y el chip en hover */
+    --color-text-active: #000000; /* Fondo del botón primario al pulsarlo */
+    --color-disabled-text: #646B71; /* Texto del botón primario desactivado */
+
+    /* Ancho máximo de la web (1440px) */
+    --size-canvas: 90rem;
 
 
     /********************** SIZES ***********************/
@@ -61,58 +58,39 @@
 
     /********************** FONTS **********************/
 
-    --font-display-xl: 800 clamp(3.625rem, 5vw, 8.25rem) "Schibsted Grotesk", sans-serif;
-    --font-display-l: 800 clamp(3.25rem, 5vw, 5.75rem) "Schibsted Grotesk", sans-serif;
-    --font-title: 800 clamp(2.5rem, 5vw, 3.5rem) "Schibsted Grotesk", sans-serif;
-    --font-subtitle: 800 clamp(1.313rem, 5vw, 1.5rem) "Schibsted Grotesk", sans-serif;
-    --font-frase: 500 italic clamp(1.375rem, 5vw, 1.875rem) "Fraunces", serif;
-    --font-body-l: 400 clamp(1.063rem, 5vw, 1.375rem) "Schibsted Grotesk", sans-serif;
-    --font-body: 500 clamp(1rem, 5vw, 1.063rem) "Schibsted Grotesk", sans-serif;
-    --font-label: 400 clamp(0.688rem, 5vw, 0.75rem) "IBM Plex Mono", monospace;
-    --font-micro: 200 clamp(0.625rem, 5vw, 0.688rem) "IBM Plex Mono", monospace;
-    --font-hero--display: 800 clamp(3.625rem, 0.607rem + 12.381vw, 11.75rem) "Schibsted Grotesk", sans-serif;
+    --font-display-xl: 800 clamp(3.625rem, 1.907rem + 7.048vw, 8.25rem) "Schibsted Grotesk", sans-serif;
+    --font-display-l: 800 clamp(3.25rem, 2.321rem + 3.810vw, 5.75rem) "Schibsted Grotesk", sans-serif;
+    --font-title: 800 clamp(2.5rem, 2.129rem + 1.524vw, 3.5rem) "Schibsted Grotesk", sans-serif;
+    --font-subtitle: 800 clamp(1.313rem, 1.244rem + 0.285vw, 1.5rem) "Schibsted Grotesk", sans-serif;
+    --font-quote: 500 italic clamp(1.375rem, 1.189rem + 0.762vw, 1.875rem) "Fraunces", serif;
+    --font-body-l: 400 clamp(1.063rem, 0.947rem + 0.475vw, 1.375rem) "Schibsted Grotesk", sans-serif;
+    --font-body: 500 clamp(1rem, 0.977rem + 0.096vw, 1.063rem) "Schibsted Grotesk", sans-serif;
+    --font-label: 400 clamp(0.688rem, 0.665rem + 0.094vw, 0.75rem) "IBM Plex Mono", monospace;
+    --font-micro: 200 clamp(0.625rem, 0.602rem + 0.096vw, 0.688rem) "IBM Plex Mono", monospace;
+
+    /* Nombre de la home: 58px en móvil y 188px en escritorio */
+    --font-display-hero: 800 clamp(3.625rem, 0.607rem + 12.381vw, 11.75rem) "Schibsted Grotesk", sans-serif;
+
+    /********************** CÓDIGO DE BARRAS **********************/
+
+    --bar-xs: .1875rem; /* 3px */
+    --bar-s: .375rem; /* 6px */
+    --bar-m: .5625rem; /* 9px */
+    --bar-l: .75rem; /* 12px */
+    --bar-guard: .25rem; /* 4px, rayas negras */
+    --bar-height: 11.875rem; /* 190px */
+    --bar-height-hover: 12.875rem; /* 206px */
+    --bar-gap: var(--size-xxs); /* 4px entre rayas */
+    --group-gap: .4375rem; /* 7px a cada lado = 14px entre proyectos */
 
 }
 
-/************************ COMPONENTS ********************/
+/********************** BASE **********************/
 
-h1, .display-xl {
-    font: var(--font-display-xl);
-    letter-spacing: -5%;
-}
-
-.display-l {
-    font: var(--font-display-l);
-    letter-spacing: -5%;
-}
-
-h2, .title {
-    font: var(--font-title);
-    letter-spacing: -4.5%;
-}
-
-.frase {
-    font: var(--font-frase);
-}
-
-.cuerpo-l {
-    font: var(--font-body-l);
-}
-
-p, .cuerpo {
-    font: var(--font-body);
-}
-
-.label {
-    font: var(--font-label);
-    text-transform: uppercase;
-}
-
-.micro {
-    font: var(--font-micro);
-    text-transform: uppercase;
-    color: var(--color-subtext);
-
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
 }
 
 html {
@@ -138,16 +116,74 @@ ul, ol {
     list-style: none;
 }
 
+/********************** TEXTOS **********************/
+
+h1, .display-xl {
+    font: var(--font-display-xl);
+    letter-spacing: -0.05em;
+    line-height: .9;
+}
+
+.display-l {
+    font: var(--font-display-l);
+    letter-spacing: -0.05em;
+    line-height: .9;
+}
+
+h2, .title {
+    font: var(--font-title);
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+h3, .subtitle {
+    font: var(--font-subtitle);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.quote {
+    font: var(--font-quote);
+    line-height: 1.2;
+}
+
+.body-l {
+    font: var(--font-body-l);
+    line-height: 1.45;
+}
+
+p, .body {
+    font: var(--font-body);
+    line-height: 1.45;
+}
+
+.label {
+    font: var(--font-label);
+    text-transform: uppercase;
+}
+
+.micro {
+    font: var(--font-micro);
+    text-transform: uppercase;
+    color: var(--color-subtext);
+}
+
+/********************** BOTONES **********************/
+
 .btn {
-    padding: var(--size-s), var(--size-m);
+    padding: var(--size-xs) var(--size-m);
+    min-height: 2.75rem;
+    display: inline-flex;
+    gap: var(--size-xs);
     align-items: center;
     justify-content: center;
-    gap: var(--size-xs);
     border: none;
     border-radius: var(--radius-m);
     font: var(--font-body);
+    line-height: 1.2;
+    cursor: pointer;
 
-    &.btn__primario {
+    &.btn--primary {
         background-color: var(--color-text);
         color: var(--color-background);
 
@@ -160,11 +196,15 @@ ul, ol {
             background-color: var(--color-text-active);
             box-shadow: none;
             transform: translateY(1px);
+        }
+
+        &:disabled, &.btn--disabled {
+            background-color: var(--color-line);
+            color: var(--color-disabled-text);
+        }
     }
 
-}
-
-    &.btn--secundario {
+    &.btn--secondary {
         background-color: transparent;
         color: var(--color-text);
         border: 1.5px solid var(--color-text);
@@ -176,16 +216,23 @@ ul, ol {
         &:active {
             background-color: var(--color-text);
             color: var(--color-background);
+        }
+
+        &:disabled, &.btn--disabled {
+            background-color: transparent;
+            color: var(--color-idle);
+            border-color: var(--color-idle);
         }
     }
 
     &.btn--chip {
         padding: var(--size-xs) var(--size-s);
+        min-height: auto;
         background-color: transparent;
         color: var(--color-text);
         border: 1.5px solid var(--color-text);
         border-radius: var(--radius-xl);
-        font: var(--font-label);   
+        font: var(--font-label);
 
         &:hover {
             background-color: var(--color-surface-hover);
@@ -195,10 +242,17 @@ ul, ol {
             background-color: var(--color-text);
             color: var(--color-background);
         }
+
+        &:disabled, &.btn--disabled {
+            background-color: transparent;
+            color: var(--color-idle);
+            border-color: var(--color-idle);
+        }
     }
 
-     &.btn--enlace {
+    &.btn--link {
         padding: 0 0 3px;
+        min-height: auto;
         background-color: transparent;
         color: var(--color-text);
         border-radius: 0;
@@ -213,14 +267,21 @@ ul, ol {
             border-bottom-color: var(--color-text);
             transform: translateX(4px);
         }
-} 
+
+        &:disabled, &.btn--disabled {
+            color: var(--color-idle);
+            border-bottom-color: transparent;
+        }
+    }
 
     &.btn--color {
         width: 2.5rem;
         height: 2.5rem;
+        min-height: auto;
         padding: 0;
         border-radius: var(--radius-circle);
         border: 3px solid transparent;
+        box-shadow: inset 0 0 0 3px var(--color-surface);
 
         &:hover {
             border-color: var(--color-idle);
@@ -228,25 +289,33 @@ ul, ol {
 
         &:active {
             border-color: var(--color-text);
+            transform: scale(1.12);
         }
 
-}
+        &:disabled, &.btn--disabled {
+            border-color: transparent;
+            opacity: .3;
+        }
+    }
 
-transition: background-color 200ms border-color 200ms transform 200ms;
+    &:disabled, &.btn--disabled {
+        box-shadow: none;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
 
+    transition: background-color .2s, box-shadow .2s, border-color .2s, transform .1s;
 }
 
 @media (max-width: 760px) {
     .btn {
         min-height: 3rem;
 
-        &.btn--primario {
+        &.btn--primary {
             width: 100%;
         }
     }
 }
-
-
 
 /********************** HEADER **********************/
 
@@ -255,7 +324,7 @@ transition: background-color 200ms border-color 200ms transform 200ms;
 }
 
 .header__block {
-     display: flex;
+    display: flex;
     justify-content: space-between;
     align-items: center;
     padding: var(--size-l) var(--size-xl);
@@ -270,10 +339,10 @@ transition: background-color 200ms border-color 200ms transform 200ms;
     font: var(--font-label);
     font-weight: 500;
     font-size: .875rem;
+}
 
-    & img {
-        height: 1.125rem;
-    }
+.header__icon {
+    height: 1.125rem;
 }
 
 .header__nav {
@@ -286,10 +355,15 @@ transition: background-color 200ms border-color 200ms transform 200ms;
     font-size: 1.5rem;
 }
 
+/* Botón Hablemos escrito también sin anidar, por si el navegador no entiende el & */
+.header__nav .btn--primary {
+    background-color: var(--color-text);
+    color: var(--color-background);
+}
 
 /********************** POPUP **********************/
 
-#popup-menu {
+.popup-menu {
     position: fixed;
     width: 100vw;
     height: 100vh;
@@ -312,7 +386,7 @@ transition: background-color 200ms border-color 200ms transform 200ms;
     gap: var(--size-m);
 }
 
-.close-popup {
+.popup-menu__close {
     position: absolute;
     top: var(--size-m);
     right: var(--size-m);
@@ -320,6 +394,12 @@ transition: background-color 200ms border-color 200ms transform 200ms;
 }
 
 /********************** HERO **********************/
+
+.display-hero {
+    font: var(--font-display-hero);
+    letter-spacing: -0.05em;
+    line-height: .86;
+}
 
 .hero {
     max-width: var(--size-canvas);
@@ -347,10 +427,137 @@ transition: background-color 200ms border-color 200ms transform 200ms;
     color: var(--color-subtext);
 }
 
-.display__hero {
-    font: var(--font-hero--display);
-    letter-spacing: -0.05em;
-    line-height: .86;
+/********************** CÓDIGO DE BARRAS **********************/
+
+.code {
+    max-width: var(--size-canvas);
+    margin: 0 auto;
+    padding: var(--size-xxl) var(--size-xl) 0;
+}
+
+.code__head, .code__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--size-s);
+}
+
+.code__head {
+    margin-bottom: var(--size-s);
+    color: var(--color-subtext);
+}
+
+.code__foot {
+    margin-top: var(--size-s);
+}
+
+.code__meta {
+    color: var(--color-subtext);
+}
+
+.code__bars {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Separación entre proyectos: 7px a cada lado */
+.code__group, .code__guard {
+    padding: 0 var(--group-gap);
+}
+
+.code__guard, .code__lines {
+    display: flex;
+    gap: var(--bar-gap);
+    align-items: flex-start;
+    height: var(--bar-height-hover);
+}
+
+.code__group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &.code__group--01 { --group-color: var(--color-01); }
+    &.code__group--02 { --group-color: var(--color-02); }
+    &.code__group--03 { --group-color: var(--color-03); }
+    &.code__group--04 { --group-color: var(--color-04); }
+    &.code__group--05 { --group-color: var(--color-05); }
+    &.code__group--06 { --group-color: var(--color-06); }
+    &.code__group--07 { --group-color: var(--color-07); }
+    &.code__group--08 { --group-color: var(--color-08); }
+    &.code__group--09 { --group-color: var(--color-09); }
+    &.code__group--10 { --group-color: var(--color-10); }
+    &.code__group--11 { --group-color: var(--color-11); }
+    &.code__group--12 { --group-color: var(--color-12); }
+}
+
+.code__bar {
+    height: var(--bar-height);
+    background-color: var(--group-color);
+
+    &.code__bar--xs { width: var(--bar-xs); }
+    &.code__bar--s { width: var(--bar-s); }
+    &.code__bar--m { width: var(--bar-m); }
+    &.code__bar--l { width: var(--bar-l); }
+
+    &.code__bar--guard {
+        width: var(--bar-guard);
+        height: var(--bar-height-hover);
+        background-color: var(--color-text);
+    }
+
+    transition: background-color .3s, height .3s;
+}
+
+.code__num {
+    margin-top: var(--size-xs);
+    transition: color .3s;
+}
+
+/* El 13 es el proyecto que aún no existe: solo contorno */
+.code__group--13 .code__bar {
+    background-color: transparent;
+    border: 1.5px dashed var(--color-disabled-text);
+}
+/* INTERACCIÓN */
+
+/* 1. El proyecto que tiene el ratón encima crece */
+.code__group:hover .code__bar {
+    height: var(--bar-height-hover);
+}
+
+.code__group:hover .code__num {
+    font-weight: 500;
+}
+
+/* 2. Al pasar por el código todos los proyectos se ponen grises... */
+.code__bars:hover .code__group .code__bar {
+    background-color: var(--color-off);
+}
+
+.code__bars:hover .code__group .code__num {
+    color: var(--color-idle);
+}
+
+/* ...menos el que tiene el ratón encima, que recupera su color */
+.code__bars:hover .code__group:hover .code__bar {
+    background-color: var(--group-color);
+}
+
+.code__bars:hover .code__group:hover .code__num {
+    color: var(--color-text);
+}
+
+/* El 13 no tiene relleno, así que lo dejo transparente */
+.code__bars:hover .code__group--13 .code__bar {
+    background-color: transparent;
+}
+
+/* 3. El 13 se marca en negro al pasar por encima */
+.code__group--13:hover .code__bar {
+    border-color: var(--color-text);
 }
 
 
@@ -358,7 +565,7 @@ transition: background-color 200ms border-color 200ms transform 200ms;
 /********************** RESPONSIVE **********************/
 
 @media (max-width: 760px) {
-    .header {
+    .header__block {
         padding: var(--size-m) var(--size-s);
     }
 
@@ -368,6 +575,15 @@ transition: background-color 200ms border-color 200ms transform 200ms;
 
     .hero {
         padding: var(--size-l) var(--size-s) 0;
+    }
+
+    /* En móvil el código no cabe y se desliza hacia los lados */
+    .code {
+        padding: var(--size-xl) var(--size-s) 0;
+    }
+
+    .code__bars {
+        overflow-x: auto;
     }
 }
 

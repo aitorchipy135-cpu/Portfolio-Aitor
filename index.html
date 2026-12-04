@@ -1,52 +1,246 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Personal</title>
+
     <link rel="stylesheet" href="CSS/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
-    <script></script>
+
+    <title>Nombre Apellido · Portfolio</title>
     <meta name="description" content="Portfolio de diseño. La web es gris a propósito: el color lo pone cada proyecto.">
 </head>
-<body>
-      <header class="header">
-        <div class="header__block">
-        <a class="header__logo" href="index.html">
-            <img src="media/logo-codigo.svg" alt="">
-            Aitor Pozo
-        </a>
-        <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
-            <ul class="header__nav">
-                <li><a class="btn btn--enlace" href="proyectos.html">Proyectos</a></li>
-                <li><a class="btn btn--enlace" href="sobre-mi.html">Sobre mí</a></li>
-                <li><a class="btn btn--enlace" href="contacto.html">Contacto</a></li>
-                <li><a class="btn btn--primario" href="contacto.html">Hablemos</a></li>
-            </ul>
 
-            <div id="popup-menu">
-                <a class="close-popup" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
-                <ul class="popup-menu__nav">
-                    <li><a class="btn btn--enlace" href="proyectos.html"><span class="title">Proyectos</span></a></li>
-                    <li><a class="btn btn--enlace" href="sobre-mi.html"><span class="title">Sobre mí</span></a></li>
-                    <li><a class="btn btn--enlace" href="contacto.html"><span class="title">Contacto</span></a></li>
-                    <li><a class="btn btn--primario" href="contacto.html">Hablemos</a></li>
+<body>
+    <header class="header">
+        <div class="header__block">
+            <a class="header__logo" href="index.html">
+                <img class="header__icon" src="Media/logo-codigo.svg" alt="">
+                Aitor Pozo 
+            </a>
+            <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
+                <ul class="header__nav">
+                    <li><a class="btn btn--link" href="projects.html">Proyectos</a></li>
+                    <li><a class="btn btn--link" href="about.html">Sobre mí</a></li>
+                    <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
+                    <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
                 </ul>
-            </div>
-        </nav>
-     </div>
+
+                <div id="popup-menu" class="popup-menu">
+                    <a class="popup-menu__close" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
+                    <ul class="popup-menu__nav">
+                        <li><a class="btn btn--link" href="projects.html"><span class="title">Proyectos</span></a></li>
+                        <li><a class="btn btn--link" href="about.html"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
+                        <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
     </header>
 
     <main>
         <section class="hero">
             <div class="hero__block">
-                <h1 class="hero__display">Aitor<br>Pozo</h1>
+                <h1 class="display-hero">Aitor<br>Pozo</h1>
                 <div class="hero__content">
-                    <p class="frase">Mi web es gris a propósito. El color lo pone cada proyecto.</p>
+                    <p class="quote">Mi web es gris a propósito. El color lo pone cada proyecto.</p>
                     <span class="label hero__status">Valencia · 09:52 · Disponible para proyectos</span>
                 </div>
             </div>
         </section>
+
+        <!-- CÓDIGO DE BARRAS -->
+
+        <section class="code">
+            <div class="code__block">
+                <div class="code__head">
+                    <span class="label">Escáner · inactivo</span>
+                    <span class="label">12 proyectos · 2023 → 2026</span>
+                </div>
+                <div class="code__bars">
+                    <div class="code__guard">
+                        <div class="code__bar code__bar--guard"></div>
+                        <div class="code__bar code__bar--guard"></div>
+                    </div>
+                    <a class="code__group code__group--01" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--l"></div>
+                        </div>
+                        <span class="label code__num">01</span>
+                    </a>
+                    <a class="code__group code__group--02" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                        </div>
+                        <span class="label code__num">02</span>
+                    </a>
+                    <a class="code__group code__group--03" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--s"></div>
+                        </div>
+                        <span class="label code__num">03</span>
+                    </a>
+                    <a class="code__group code__group--04" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                        </div>
+                        <span class="label code__num">04</span>
+                    </a>
+                    <a class="code__group code__group--05" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                        </div>
+                        <span class="label code__num">05</span>
+                    </a>
+                    <a class="code__group code__group--06" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--l"></div>
+                        </div>
+                        <span class="label code__num">06</span>
+                    </a>
+
+                    <div class="code__guard">
+                        <div class="code__bar code__bar--guard"></div>
+                        <div class="code__bar code__bar--guard"></div>
+                    </div>
+
+                    <a class="code__group code__group--07" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                        </div>
+                        <span class="label code__num">07</span>
+                    </a>
+                    <a class="code__group code__group--08" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--s"></div>
+                        </div>
+                        <span class="label code__num">08</span>
+                    </a>
+                    <a class="code__group code__group--09" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--s"></div>
+                        </div>
+                        <span class="label code__num">09</span>
+                    </a>
+                    <a class="code__group code__group--10" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                        </div>
+                        <span class="label code__num">10</span>
+                    </a>
+                    <a class="code__group code__group--11" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--l"></div>
+                        </div>
+                        <span class="label code__num">11</span>
+                    </a>
+                    <a class="code__group code__group--12" href="projects.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--l"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--m"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                        </div>
+                        <span class="label code__num">12</span>
+                    </a>
+                    <div class="code__guard">
+                        <div class="code__bar code__bar--guard"></div>
+                        <div class="code__bar code__bar--guard"></div>
+                    </div>
+                    <a class="code__group code__group--13" href="contact.html">
+                        <div class="code__lines">
+                            <div class="code__bar code__bar--s"></div>
+                            <div class="code__bar code__bar--xs"></div>
+                            <div class="code__bar code__bar--m"></div>
+                        </div>
+                        <span class="label code__num">13</span>
+                    </a>
+                </div>
+                <div class="code__foot">
+                    <span class="subtitle"></span>
+                    <span class="label code__meta">Cada grupo de barras es un proyecto</span>
+                </div>
+            </div>
+        </section>
+
     </main>
 </body>
+
 </html>
