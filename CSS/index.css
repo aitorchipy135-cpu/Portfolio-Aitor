@@ -67,8 +67,6 @@
     --font-body: 500 clamp(1rem, 0.977rem + 0.096vw, 1.063rem) "Schibsted Grotesk", sans-serif;
     --font-label: 400 clamp(0.688rem, 0.665rem + 0.094vw, 0.75rem) "IBM Plex Mono", monospace;
     --font-micro: 200 clamp(0.625rem, 0.602rem + 0.096vw, 0.688rem) "IBM Plex Mono", monospace;
-
-    /* Nombre de la home: 58px en móvil y 188px en escritorio */
     --font-display-hero: 800 clamp(3.625rem, 0.607rem + 12.381vw, 11.75rem) "Schibsted Grotesk", sans-serif;
 
     /********************** CÓDIGO DE BARRAS **********************/
@@ -406,16 +404,24 @@ p, .body {
 
 /********************** HERO **********************/
 
+main {
+    min-height: 100vb;
+}
+
 .display-hero {
     font: var(--font-display-hero);
     letter-spacing: -0.05em;
     line-height: .86;
+    
 }
 
 .hero {
     max-width: var(--size-canvas);
     margin: 0 auto;
     padding: var(--size-xl) var(--size-xl) 0;
+
+
+    
 }
 
 .hero__block {
@@ -432,6 +438,7 @@ p, .body {
     gap: var(--size-s);
     flex: 0 1 26.25rem;
     padding-bottom: var(--size-xs);
+    
 }
 
 .hero__status {
@@ -713,6 +720,7 @@ p, .body {
 }
 
 .project__name {
+    text-wrap: nowrap;
     color: var(--color-disabled-text);
     transition: transform .35s;
 }
