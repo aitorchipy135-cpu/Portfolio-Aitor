@@ -238,6 +238,12 @@ p, .body {
             background-color: var(--color-surface-hover);
         }
 
+        /* Chip elegido (por ejemplo el filtro de año activo) */
+        &.btn--selected {
+            background-color: var(--color-text);
+            color: var(--color-background);
+        }
+
         &:active {
             background-color: var(--color-text);
             color: var(--color-background);
@@ -260,6 +266,11 @@ p, .body {
         font-weight: 800;
 
         &:hover {
+            border-bottom-color: var(--color-text);
+        }
+
+        /* Enlace de la página en la que estás */
+        &.btn--current {
             border-bottom-color: var(--color-text);
         }
 
@@ -521,6 +532,7 @@ p, .body {
     background-color: transparent;
     border: 1.5px dashed var(--color-disabled-text);
 }
+
 /* INTERACCIÓN */
 
 /* 1. El proyecto que tiene el ratón encima crece */
@@ -560,7 +572,266 @@ p, .body {
     border-color: var(--color-text);
 }
 
+/********************** PROYECTOS **********************/
 
+.projects {
+    max-width: var(--size-canvas);
+    margin: 0 auto;
+    padding: var(--size-xxl) var(--size-xl) var(--size-xl);
+}
+
+.projects__heading {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--size-m);
+
+    & h2 {
+        flex: 1;
+    }
+}
+
+.projects__counter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+}
+
+.projects__counter-bar {
+    width: 9.375rem;
+    height: .625rem;
+    border-radius: var(--radius-l);
+    background-color: var(--color-line);
+}
+
+.projects__total {
+    color: var(--color-idle);
+}
+
+.projects__tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--size-s);
+    margin: var(--size-l) 0 var(--size-m);
+}
+
+.projects__filters, .projects__progress {
+    display: flex;
+    align-items: center;
+    gap: var(--size-xs);
+}
+
+.projects__tools-label {
+    color: var(--color-subtext);
+    margin-right: var(--size-xs);
+}
+
+.projects__seen {
+    display: flex;
+    gap: .1875rem;
+    margin-right: var(--size-xs);
+}
+
+.projects__seen-bar {
+    width: .375rem;
+    height: 1.875rem;
+    background-color: var(--color-off);
+}
+
+/* Lista a la izquierda y panel a la derecha */
+.projects__content {
+    position: relative;
+    display: flex;
+}
+
+.projects__list {
+    width: 50%;
+    border-top: 1.5px solid var(--color-text);
+}
+
+.projects__panel {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-m);
+    padding: var(--size-l);
+    border-radius: 0 var(--radius-l) var(--radius-l) 0;
+    background-color: var(--color-line);
+}
+
+.projects__picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 21.875rem;
+    padding: 0 var(--size-xl);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface-hover);
+    text-align: center;
+}
+
+.projects__hint {
+    color: var(--color-subtext);
+}
+
+.projects__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--size-s);
+    margin-top: var(--size-l);
+    padding-top: var(--size-s);
+    border-top: 1px solid var(--color-line);
+}
+
+.projects__note {
+    color: var(--color-subtext);
+}
+
+/********************** FILA DE PROYECTO **********************/
+
+.project {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr 10.625rem 6rem;
+    align-items: center;
+    height: 2.875rem;
+    border-bottom: 1px solid var(--color-line);
+
+    &.project--01 { --project-color: var(--color-01); }
+    &.project--02 { --project-color: var(--color-02); }
+    &.project--03 { --project-color: var(--color-03); }
+    &.project--04 { --project-color: var(--color-04); }
+    &.project--05 { --project-color: var(--color-05); }
+    &.project--06 { --project-color: var(--color-06); }
+    &.project--07 { --project-color: var(--color-07); }
+    &.project--08 { --project-color: var(--color-08); }
+    &.project--09 { --project-color: var(--color-09); }
+    &.project--10 { --project-color: var(--color-10); }
+    &.project--11 { --project-color: var(--color-11); }
+    &.project--12 { --project-color: var(--color-12); }
+}
+
+.project__name {
+    color: var(--color-disabled-text);
+    transition: transform .35s;
+}
+
+.project__category {
+    color: var(--color-subtext);
+    text-align: right;
+    padding-right: var(--size-s);
+}
+
+/* Mini código de 6 rayas al final de cada fila */
+.project__code {
+    justify-self: end;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 2.125rem;
+    height: 1.375rem;
+    transition: width .45s;
+}
+
+.project__bar {
+    height: 1rem;
+    background-color: var(--color-off);
+    transition: height .3s, background-color .8s;
+
+    &.project__bar--xs { width: .0625rem; }
+    &.project__bar--s { width: .125rem; }
+    &.project__bar--m { width: .1875rem; }
+    &.project__bar--l { width: .25rem; }
+}
+
+/* Vista previa: va encima del panel vacío y está escondida hasta el hover */
+.project__preview {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-m);
+    padding: var(--size-l);
+    border-radius: 0 var(--radius-l) var(--radius-l) 0;
+    background-color: var(--project-color);
+    visibility: hidden;
+}
+
+.project__picture {
+    position: relative;
+    height: 21.875rem;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+}
+
+.project__image {
+    display: block;
+    width: 100%;
+    height: 21.875rem;
+    object-fit: cover;
+
+    &.project__image--grey {
+        filter: grayscale(1);
+    }
+}
+
+/* La copia en color empieza con altura 0 y crece hacia abajo: es el escáner */
+.project__reveal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    border-bottom: 3px solid var(--color-text);
+}
+
+.project__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--size-s);
+}
+
+.project__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+}
+
+/* INTERACCIÓN DE LA FILA */
+
+/* 1. El nombre se pone en negrita y se mueve un poco */
+.project:hover .project__name {
+    color: var(--color-text);
+    font-weight: 800;
+    transform: translateX(10px);
+}
+
+/* 2. El mini código se estira y coge el color del proyecto */
+.project:hover .project__code {
+    width: 6rem;
+}
+
+.project:hover .project__bar {
+    height: 1.375rem;
+    background-color: var(--project-color);
+}
+
+/* 3. Aparece la vista previa con su color */
+.project:hover .project__preview {
+    visibility: visible;
+}
+
+/* 4. La imagen se pasa a color de arriba abajo */
+.project:hover .project__reveal {
+    height: 100%;
+    transition: height 1.2s linear;
+}
 
 /********************** RESPONSIVE **********************/
 
@@ -584,6 +855,32 @@ p, .body {
 
     .code__bars {
         overflow-x: auto;
+    }
+
+    /* Proyectos en móvil: solo la lista, sin panel ni vista previa */
+    .projects {
+        padding: var(--size-xl) var(--size-s);
+    }
+
+    .projects__panel, .project__preview, .project__category {
+        display: none;
+    }
+
+    .projects__list {
+        width: 100%;
+    }
+
+    .projects__heading, .projects__filters {
+        flex-wrap: wrap;
+    }
+
+    .project {
+        grid-template-columns: 2.5rem 1fr 6rem;
+    }
+
+    .projects__foot {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 
