@@ -67,6 +67,8 @@
     --font-body: 500 clamp(1rem, 0.977rem + 0.096vw, 1.063rem) "Schibsted Grotesk", sans-serif;
     --font-label: 400 clamp(0.688rem, 0.665rem + 0.094vw, 0.75rem) "IBM Plex Mono", monospace;
     --font-micro: 200 clamp(0.625rem, 0.602rem + 0.096vw, 0.688rem) "IBM Plex Mono", monospace;
+
+    /* Nombre de la home: 58px en móvil y 188px en escritorio */
     --font-display-hero: 800 clamp(3.625rem, 0.607rem + 12.381vw, 11.75rem) "Schibsted Grotesk", sans-serif;
 
     /********************** CÓDIGO DE BARRAS **********************/
@@ -404,24 +406,16 @@ p, .body {
 
 /********************** HERO **********************/
 
-main {
-    min-height: 100vb;
-}
-
 .display-hero {
     font: var(--font-display-hero);
     letter-spacing: -0.05em;
     line-height: .86;
-    
 }
 
 .hero {
     max-width: var(--size-canvas);
     margin: 0 auto;
     padding: var(--size-xl) var(--size-xl) 0;
-
-
-    
 }
 
 .hero__block {
@@ -438,7 +432,6 @@ main {
     gap: var(--size-s);
     flex: 0 1 26.25rem;
     padding-bottom: var(--size-xs);
-    
 }
 
 .hero__status {
@@ -720,7 +713,6 @@ main {
 }
 
 .project__name {
-    text-wrap: nowrap;
     color: var(--color-disabled-text);
     transition: transform .35s;
 }
@@ -841,6 +833,386 @@ main {
     transition: height 1.2s linear;
 }
 
+/********************** SOBRE MÍ **********************/
+
+.about {
+    max-width: var(--size-canvas);
+    margin: 0 auto;
+    padding: var(--size-xxl) var(--size-xl);
+}
+
+.about__block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--size-xl);
+}
+
+.about__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+    width: 31.25rem;
+}
+
+.about__quote {
+    margin-top: var(--size-xs);
+}
+
+.about__hint {
+    color: var(--color-subtext);
+}
+
+/* POLAROID */
+
+.about__polaroid {
+    position: relative;
+    width: 25rem;
+    margin: var(--size-xl) 0 0 2.875rem;
+    padding: 1.25rem 1.25rem 0;
+    height: 32.5rem;
+    background-color: var(--color-paper);
+    transform: rotate(-4deg);
+    box-shadow: 0 2px 0 rgba(21, 23, 26, .06), 0 18px 30px rgba(21, 23, 26, .10);
+}
+
+/* Celo de arriba */
+.about__tape {
+    position: absolute;
+    top: -0.875rem;
+    left: 50%;
+    margin-left: -2.1875rem;
+    width: 4.375rem;
+    height: 1.75rem;
+    background-color: rgba(195, 201, 206, .8);
+    transform: rotate(3deg);
+}
+
+.about__photo {
+    position: relative;
+    height: 26.25rem;
+    overflow: hidden;
+    background-color: var(--color-surface-hover);
+}
+
+/* Las 4 fotos miden lo mismo y están una encima de otra */
+.about__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 26.25rem;
+    object-fit: cover;
+
+    &.about__image--grey {
+        filter: grayscale(1);
+    }
+
+    /* Cada franja sube la foto para enseñar su trozo */
+    &.about__image--02 {
+        top: -8.75rem;
+    }
+
+    &.about__image--03 {
+        top: -17.5rem;
+    }
+}
+
+/* Franjas de la foto (420px / 3 = 140px cada una) */
+.about__zone {
+    position: relative;
+    height: 8.75rem;
+
+    &.about__zone--01 {
+        --zone-color: var(--color-04);
+    }
+
+    &.about__zone--02 {
+        --zone-color: var(--color-03);
+        border-top: 1.5px dashed rgba(255, 255, 255, .75);
+    }
+
+    &.about__zone--03 {
+        --zone-color: var(--color-06);
+        border-top: 1.5px dashed rgba(255, 255, 255, .75);
+    }
+}
+
+/* Mismo truco que en proyectos: caja con altura 0 que crece */
+.about__reveal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+}
+
+.about__tag {
+    position: absolute;
+    top: .75rem;
+    right: .875rem;
+    z-index: 1;
+    padding: .1875rem var(--size-xs);
+    border-radius: .1875rem;
+    background-color: rgba(250, 250, 248, .85);
+    transition: background-color .6s;
+}
+
+.about__placeholder {
+    position: absolute;
+    left: .875rem;
+    bottom: .75rem;
+    color: #FFFFFF;
+}
+
+.about__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--size-s) .125rem 0;
+
+    & .label {
+        color: var(--color-disabled-text);
+    }
+}
+
+/* Interacción de la foto: al pasar por una franja se pinta */
+.about__zone:hover .about__reveal {
+    height: 100%;
+    border-bottom: 2px solid var(--color-text);
+    transition: height .6s linear;
+}
+
+.about__zone:hover .about__tag {
+    background-color: var(--zone-color);
+}
+
+/* TICKET */
+
+.ticket {
+    position: relative;
+    width: 26.875rem;
+    margin: var(--size-xs) var(--size-xxl) 0 0;
+    padding: 1.75rem 1.875rem;
+    background-color: var(--color-paper);
+    font: var(--font-label);
+    text-transform: uppercase;
+    transform: rotate(1.2deg);
+    box-shadow: 0 2px 0 rgba(21, 23, 26, .06), 0 18px 30px rgba(21, 23, 26, .08);
+}
+
+.ticket__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--size-xxs);
+    text-align: center;
+}
+
+.ticket__date {
+    color: var(--color-disabled-text);
+}
+
+/* Línea discontinua que separa las partes */
+.ticket__divider {
+    margin: var(--size-s) 0 .375rem;
+    border-top: 1.5px dashed #8A9096;
+}
+
+/* Cada sección tiene su color, el mismo que su franja de la foto */
+.ticket__section {
+    margin: 0 -.75rem;
+    padding: .125rem .75rem var(--size-xs) .375rem;
+    border-left: .375rem solid transparent;
+    border-radius: .25rem;
+    transition: background-color .3s, border-color .6s;
+
+    &.ticket__section--01 {
+        --zone-color: var(--color-04);
+        --zone-light: #F2C14E66;
+    }
+
+    &.ticket__section--02 {
+        --zone-color: var(--color-03);
+        --zone-light: #7ED6B566;
+    }
+
+    &.ticket__section--03 {
+        --zone-color: var(--color-06);
+        --zone-light: #F28B9B66;
+    }
+}
+
+.ticket__title {
+    display: flex;
+    justify-content: space-between;
+    padding: .375rem 0 var(--size-xxs);
+    font-weight: 500;
+}
+
+.ticket__state {
+    color: var(--color-disabled-text);
+    visibility: hidden;
+}
+
+.ticket__list {
+    list-style: none;
+}
+
+.ticket__line {
+    padding: var(--size-xxs) 0;
+}
+
+/* Fila: nombre ...... valor */
+.ticket__row {
+    display: flex;
+    align-items: baseline;
+}
+
+.ticket__dots {
+    flex: 1;
+    position: relative;
+    top: -3px;
+    margin: 0 var(--size-xs);
+    border-bottom: 1px dotted var(--color-idle);
+}
+
+.ticket__value {
+    font-weight: 500;
+}
+
+/* La frase escondida de cada línea */
+.ticket__detail {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: var(--color-subtext);
+    font: var(--font-label);
+    text-transform: none;
+    transition: max-height .3s, opacity .3s;
+}
+
+/* Interacción del ticket */
+.ticket__section:hover {
+    background-color: rgba(21, 23, 26, .04);
+    border-left-color: var(--zone-color);
+}
+
+.ticket__section:hover .ticket__state {
+    visibility: visible;
+}
+
+/* Subrayado tipo rotulador: degradado que empieza a mitad de la línea */
+.ticket__line:hover {
+    background: linear-gradient(transparent 55%, var(--zone-light) 55%);
+}
+
+.ticket__line:hover .ticket__detail {
+    max-height: 2.5rem;
+    opacity: 1;
+    padding-top: .1875rem;
+}
+
+/* Totales */
+.ticket__totals {
+    display: flex;
+    flex-direction: column;
+    gap: .3125rem;
+}
+
+.ticket__space {
+    flex: 1;
+}
+
+.ticket__total {
+    margin-top: .375rem;
+}
+
+/* Código de barras del ticket */
+.ticket__code {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .375rem;
+    margin-top: 1.125rem;
+}
+
+.ticket__bars {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    height: 4rem;
+}
+
+.ticket__bar {
+    height: 3.5rem;
+    background-color: var(--color-off);
+    transition: background-color .8s;
+
+    &.ticket__bar--xs {
+        width: 2px;
+    }
+
+    &.ticket__bar--s {
+        width: 4px;
+    }
+
+    &.ticket__bar--m {
+        width: 6px;
+    }
+
+    &.ticket__bar--l {
+        width: 8px;
+    }
+
+    &.ticket__bar--tall {
+        height: 4rem;
+    }
+}
+
+/* Al pasar por el ticket el código se pinta con los 3 colores */
+.ticket:hover .ticket__bar--01 {
+    background-color: var(--color-04);
+}
+
+.ticket:hover .ticket__bar--02 {
+    background-color: var(--color-03);
+}
+
+.ticket:hover .ticket__bar--03 {
+    background-color: var(--color-06);
+}
+
+.ticket__number {
+    letter-spacing: .2em;
+}
+
+.ticket__thanks {
+    margin-top: var(--size-xs);
+    font-weight: 500;
+}
+
+.ticket__buttons {
+    display: flex;
+    justify-content: center;
+    gap: .625rem;
+    margin-top: .875rem;
+    text-transform: none;
+}
+
+/* Zigzag: dos degradados en diagonal que se repiten en horizontal */
+.ticket__edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.625rem;
+    height: .625rem;
+    background: linear-gradient(135deg, var(--color-paper) 33%, transparent 33%) 0 0 / 14px 10px repeat-x,
+        linear-gradient(225deg, var(--color-paper) 33%, transparent 33%) 0 0 / 14px 10px repeat-x;
+}
+
 /********************** RESPONSIVE **********************/
 
 @media (max-width: 760px) {
@@ -889,6 +1261,39 @@ main {
     .projects__foot {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    /* Sobre mí en móvil: una columna, primero la foto y luego el ticket */
+    .about {
+        padding: var(--size-xl) var(--size-s);
+    }
+
+    .about__block {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .about__intro {
+        width: 100%;
+    }
+
+    /* Un poco más estrechos para que al girarlos no toquen los bordes */
+    .about__polaroid {
+        width: 90%;
+        max-width: 25rem;
+        height: auto;
+        margin: var(--size-l) auto 0;
+        padding-bottom: var(--size-s);
+    }
+
+    .ticket {
+        width: 94%;
+        margin: 0;
+        padding: var(--size-m) var(--size-s);
+    }
+
+    .ticket__buttons {
+        flex-direction: column;
     }
 }
 

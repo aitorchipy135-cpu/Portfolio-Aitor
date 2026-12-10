@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="CSS/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
 
-    <title>Aitor Pozo · Portfolio</title>
+    <title>Nombre Apellido · Portfolio</title>
     <meta name="description" content="Portfolio de diseño. La web es gris a propósito: el color lo pone cada proyecto.">
 </head>
 
@@ -16,13 +16,13 @@
     <header class="header">
         <div class="header__block">
             <a class="header__logo" href="index.html">
-                <img class="header__icon" src="media/logo-codigo.svg" alt="">
-                Aitor Pozo 
+                <img class="header__icon" src="media/logo-code.svg" alt="">
+                nombre apellido
             </a>
             <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
                 <ul class="header__nav">
                     <li><a class="btn btn--link" href="#projects">Proyectos</a></li>
-                    <li><a class="btn btn--link" href="about.html">Sobre mí</a></li>
+                    <li><a class="btn btn--link" href="#about">Sobre mí</a></li>
                     <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
                     <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
                 </ul>
@@ -31,9 +31,9 @@
                     <a class="popup-menu__close" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
                     <ul class="popup-menu__nav">
                         <li><a class="btn btn--link" href="#projects"><span class="title">Proyectos</span></a></li>
-                        <li><a class="btn btn--link" href="about.html"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="#about"><span class="title">Sobre mí</span></a></li>
                         <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
-                        <li><a class="btn btn--link" href="contact.html"> <span class="title">Hablemos</span></a></li>
+                        <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
                     </ul>
                 </div>
             </nav>
@@ -43,10 +43,10 @@
     <main>
         <section class="hero">
             <div class="hero__block">
-                <h1 class="display-hero">Aitor Pozo</h1>
+                <h1 class="display-hero">aitor pozo</h1>
                 <div class="hero__content">
                     <p class="quote">Mi web es gris a propósito. El color lo pone cada proyecto.</p>
-                    <span class="label hero__status">Valencia · 09:52 · Disponible para proyectos</span>
+                    <span class="label hero__status">Ciudad · 09:52 · Disponible para proyectos</span>
                 </div>
             </div>
         </section>
@@ -233,13 +233,12 @@
                         <span class="label code__num">13</span>
                     </a>
                 </div>
-                    <div class="code__foot">
-                        <span class="subtitle">Pasa el ratón por el código</span>
-                        <span class="label code__meta">Cada grupo de barras es un proyecto</span>
-                    </div>
+                <div class="code__foot">
+                    <span class="subtitle">Pasa el ratón por el código</span>
+                    <span class="label code__meta">Cada grupo de barras es un proyecto</span>
                 </div>
-            </section>
-        </main>
+            </div>
+        </section>
 
         <!-- PROYECTOS -->
 
@@ -292,20 +291,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Web · 2026</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-01.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-01.avif" type="image/avif">
+                                        <source srcset="media/projects/project-01.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-01.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-01.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-01.avif" type="image/avif">
+                                            <source srcset="media/projects/project-01.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-01.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -324,20 +331,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Branding · 2026</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-02.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-02.avif" type="image/avif">
+                                        <source srcset="media/projects/project-02.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-02.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-02.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-02.avif" type="image/avif">
+                                            <source srcset="media/projects/project-02.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-02.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -356,20 +371,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">UI · 2025</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-03.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-03.avif" type="image/avif">
+                                        <source srcset="media/projects/project-03.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-03.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-03.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-03.avif" type="image/avif">
+                                            <source srcset="media/projects/project-03.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-03.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -388,20 +411,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Web · 2025</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-04.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-04.avif" type="image/avif">
+                                        <source srcset="media/projects/project-04.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-04.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-04.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-04.avif" type="image/avif">
+                                            <source srcset="media/projects/project-04.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-04.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -420,20 +451,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Motion · 2025</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-05.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-05.avif" type="image/avif">
+                                        <source srcset="media/projects/project-05.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-05.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-05.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-05.avif" type="image/avif">
+                                            <source srcset="media/projects/project-05.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-05.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -452,20 +491,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Branding · 2025</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-06.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-06.avif" type="image/avif">
+                                        <source srcset="media/projects/project-06.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-06.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-06.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-06.avif" type="image/avif">
+                                            <source srcset="media/projects/project-06.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-06.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -484,20 +531,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">UI · 2024</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-07.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-07.avif" type="image/avif">
+                                        <source srcset="media/projects/project-07.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-07.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-07.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-07.avif" type="image/avif">
+                                            <source srcset="media/projects/project-07.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-07.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -516,20 +571,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Web · 2024</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-08.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-08.avif" type="image/avif">
+                                        <source srcset="media/projects/project-08.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-08.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-08.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-08.avif" type="image/avif">
+                                            <source srcset="media/projects/project-08.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-08.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -548,20 +611,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Ilustración · 2024</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-09.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-09.avif" type="image/avif">
+                                        <source srcset="media/projects/project-09.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-09.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-09.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-09.avif" type="image/avif">
+                                            <source srcset="media/projects/project-09.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-09.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -580,20 +651,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Motion · 2024</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-10.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-10.avif" type="image/avif">
+                                        <source srcset="media/projects/project-10.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-10.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-10.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-10.avif" type="image/avif">
+                                            <source srcset="media/projects/project-10.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-10.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -612,20 +691,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">Web · 2023</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-11.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-11.avif" type="image/avif">
+                                        <source srcset="media/projects/project-11.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-11.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-11.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-11.avif" type="image/avif">
+                                            <source srcset="media/projects/project-11.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-11.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -644,20 +731,28 @@
                             <span class="body-l project__name">Nombre del proyecto</span>
                             <span class="label project__category">UI · 2023</span>
                             <div class="project__code">
-                                    <div class="project__bar project__bar--s"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--m"></div>
-                                    <div class="project__bar project__bar--xs"></div>
-                                    <div class="project__bar project__bar--l"></div>
-                                    <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--s"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--m"></div>
+                                <div class="project__bar project__bar--xs"></div>
+                                <div class="project__bar project__bar--l"></div>
+                                <div class="project__bar project__bar--s"></div>
                             </div>
 
                             <!-- Vista previa: solo se ve al pasar el ratón por la fila -->
                             <div class="project__preview">
                                 <div class="project__picture">
-                                    <img class="project__image project__image--grey" src="media/projects/project-12.svg" alt="">
+                                    <picture>
+                                        <source srcset="media/projects/project-12.avif" type="image/avif">
+                                        <source srcset="media/projects/project-12.webp" type="image/webp">
+                                        <img class="project__image project__image--grey" src="media/projects/project-12.jpg" alt="">
+                                    </picture>
                                     <div class="project__reveal">
-                                        <img class="project__image" src="media/projects/project-12.svg" alt="">
+                                        <picture>
+                                            <source srcset="media/projects/project-12.avif" type="image/avif">
+                                            <source srcset="media/projects/project-12.webp" type="image/webp">
+                                            <img class="project__image" src="media/projects/project-12.jpg" alt="">
+                                        </picture>
                                     </div>
                                 </div>
                                 <div class="project__info">
@@ -691,7 +786,249 @@
 
             </div>
         </section>
-    
+
+        <!-- SOBRE MÍ -->
+
+        <section id="about" class="about">
+            <div class="about__block">
+
+                <!-- Columna izquierda: título y polaroid -->
+                <div class="about__intro">
+                    <span class="label">Sobre mí</span>
+                    <h2 class="display-xl">sobre mí</h2>
+                    <p class="quote about__quote">Mi ticket: lo que soy, cómo trabajo y lo que busco.</p>
+                    <span class="label about__hint">Pasa el escáner por la foto o por el ticket</span>
+
+                    <div class="about__polaroid">
+                        <span class="about__tape"></span>
+                        <div class="about__photo">
+                            <!-- Foto en gris de fondo -->
+                            <picture>
+                        <source srcset="media/about/photo.avif" type="image/avif">
+                        <source srcset="media/about/photo.webp" type="image/webp">
+                        <img class="about__image about__image--grey" src="media/about/photo.jpg" alt="">
+                    </picture>
+                            <!-- Tres franjas: cada una tiene la foto en color escondida -->
+                    <div class="about__zone about__zone--01">
+                        <span class="label about__tag">01 · Quién soy</span>
+                        <div class="about__reveal">
+                            <picture>
+                                <source srcset="media/about/photo.avif" type="image/avif">
+                                <source srcset="media/about/photo.webp" type="image/webp">
+                                <img class="about__image about__image--01" src="media/about/photo.jpg" alt="">
+                            </picture>
+                        </div>
+                    </div>
+                    <div class="about__zone about__zone--02">
+                        <span class="label about__tag">02 · Cómo trabajo</span>
+                        <div class="about__reveal">
+                            <picture>
+                                <source srcset="media/about/photo.avif" type="image/avif">
+                                <source srcset="media/about/photo.webp" type="image/webp">
+                                <img class="about__image about__image--02" src="media/about/photo.jpg" alt="">
+                            </picture>
+                        </div>
+                    </div>
+                    <div class="about__zone about__zone--03">
+                        <span class="label about__tag">03 · Qué busco</span>
+                        <div class="about__reveal">
+                            <picture>
+                                <source srcset="media/about/photo.avif" type="image/avif">
+                                <source srcset="media/about/photo.webp" type="image/webp">
+                                <img class="about__image about__image--03" src="media/about/photo.jpg" alt="">
+                            </picture>
+                        </div>
+                    </div>
+                            <span class="label about__placeholder">[ Tu foto aquí ]</span>
+                        </div>
+                        <div class="about__caption">
+                            <span class="quote">yo, 2026</span>
+                            <span class="label">Leído 0 / 3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: el ticket -->
+                <div class="ticket">
+                    <div class="ticket__head">
+                        <span class="subtitle">AITOR POZO</span>
+                        <span>Diseño digital · Ciudad</span>
+                        <span class="ticket__date">Ticket nº 0013 · 05/11/2026 · 18:30</span>
+                    </div>
+                    <div class="ticket__divider"></div>
+
+                    <div class="ticket__section ticket__section--01">
+                        <div class="ticket__title">
+                            <span>01 · Quién soy</span>
+                            <span class="ticket__state">Leyendo</span>
+                        </div>
+                        <ul class="ticket__list">
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Nombre</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">Aitor Pozo</span>
+                                </div>
+                                <p class="ticket__detail">Puedes llamarme por mi nombre, sin más.</p>
+                            </li>
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Edad</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">2X</span>
+                                </div>
+                                <p class="ticket__detail">Nací en 200X, a tiempo para crecer con internet.</p>
+                            </li>
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Estudios</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">CEI · 2024–26</span>
+                                </div>
+                                <p class="ticket__detail">Diseño digital: UX/UI, web y motion.</p>
+                            </li>
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Ciudad</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">Ciudad</span>
+                                </div>
+                                <p class="ticket__detail">Y en remoto, sin problema.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="ticket__section ticket__section--02">
+                        <div class="ticket__title">
+                            <span>02 · Cómo trabajo</span>
+                            <span class="ticket__state">Leyendo</span>
+                        </div>
+                        <ul class="ticket__list">
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Café diario</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">x3</span>
+                                </div>
+                                <p class="ticket__detail">Uno para abrir Figma, otro a media mañana y uno «de emergencia».</p>
+                            </li>
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Bocetos a lápiz</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">Siempre</span>
+                                </div>
+                                <p class="ticket__detail">Ninguna idea entra en el ordenador sin pasar antes por papel.</p>
+                            </li>
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Herramientas</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">Figma · AE · Código</span>
+                                </div>
+                                <p class="ticket__detail">Figma, After Effects, HTML/CSS y algo de JavaScript.</p>
+                            </li>
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Música de fondo</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">100%</span>
+                                </div>
+                                <p class="ticket__detail">Sin música no hay concentración.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="ticket__section ticket__section--03">
+                        <div class="ticket__title">
+                            <span>03 · Qué busco</span>
+                            <span class="ticket__state">Leyendo</span>
+                        </div>
+                        <ul class="ticket__list">
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Prácticas / 1er empleo</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">2027</span>
+                                </div>
+                                <p class="ticket__detail">Estudios o equipos donde diseñar y aprender a la vez.</p>
+                            </li>
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Proyectos con color</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">∞</span>
+                                </div>
+                                <p class="ticket__detail">Marcas, webs o festivales con ganas de jugar.</p>
+                            </li>
+                            <li class="ticket__line">
+                                <div class="ticket__row">
+                                    <span>Gente curiosa</span>
+                                    <span class="ticket__dots"></span>
+                                    <span class="ticket__value">Prioritario</span>
+                                </div>
+                                <p class="ticket__detail">Lo que más me importa es con quién trabajo.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="ticket__divider"></div>
+
+                    <div class="ticket__totals">
+                        <div class="ticket__row"><span>Subtotal</span><span class="ticket__space"></span><span>0 / 3 secciones</span></div>
+                        <div class="ticket__row"><span>Curiosidad (IVA incl.)</span><span class="ticket__space"></span><span>21%</span></div>
+                        <div class="ticket__row ticket__total subtitle"><span>TOTAL</span><span class="ticket__space"></span><span>1 DISEÑADOR</span></div>
+                    </div>
+
+                    <div class="ticket__code">
+                        <div class="ticket__bars">
+                        <div class="ticket__bar ticket__bar--s ticket__bar--01 ticket__bar--tall"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--m ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--s ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--l ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--s ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--01"></div>
+                        <div class="ticket__bar ticket__bar--m ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--s ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--l ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--s ticket__bar--02 ticket__bar--tall"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--m ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--s ticket__bar--02"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--m ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--s ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--l ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--s ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--xs ticket__bar--03"></div>
+                        <div class="ticket__bar ticket__bar--s ticket__bar--03 ticket__bar--tall"></div>
+                        </div>
+                        <span class="ticket__number">8 400013 051126</span>
+                        <span class="ticket__thanks">Gracias por su visita</span>
+                    </div>
+
+                    <div class="ticket__buttons">
+                        <a class="btn btn--primary" href="contact.html">¿Hablamos? → código 13</a>
+                        <a class="btn btn--secondary" href="#">CV ↓</a>
+                    </div>
+
+                    <!-- Borde de abajo en zigzag, como un ticket cortado -->
+                    <span class="ticket__edge"></span>
+                </div>
+
+            </div>
+        </section>
+    </main>
 </body>
 
 </html>
