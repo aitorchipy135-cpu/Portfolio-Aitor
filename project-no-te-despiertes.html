@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+
+    <title>No te despiertes · Aitor Pozo</title>
+    <meta name="description" content="Portfolio de diseño. La web es gris a propósito: el color lo pone cada proyecto.">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__block">
+            <a class="header__logo" href="index.html">
+                <img class="header__icon" src="media/logo-code.svg" alt="">
+                aitor pozo
+            </a>
+            <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
+                <ul class="header__nav">
+                    <li><a class="btn btn--link btn--current" href="index.html#projects">Proyectos</a></li>
+                    <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
+                    <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
+                    <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                </ul>
+
+                <div id="popup-menu" class="popup-menu">
+                    <a class="popup-menu__close" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
+                    <ul class="popup-menu__nav">
+                        <li><a class="btn btn--link" href="index.html#projects"><span class="title">Proyectos</span></a></li>
+                        <li><a class="btn btn--link" href="index.html#about"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
+                        <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="detail detail--07">
+
+        <!-- COLUMNA LATERAL: se queda fija al hacer scroll (position: sticky) -->
+        <aside class="detail__aside">
+            <a class="btn btn--link detail__back" href="index.html#projects"><span class="label">← Índice</span></a>
+            <span class="label detail__meta">07 · Web 3D · 2026</span>
+            <span class="subtitle">No te despiertes</span>
+
+            <!-- Su código: una barra por capítulo, más gruesa cuanto más pesa -->
+            <div class="detail__code">
+                <div class="detail__bars">
+                    <div class="detail__bar detail__bar--s"></div>
+                    <div class="detail__bar detail__bar--l"></div>
+                    <div class="detail__bar detail__bar--m"></div>
+                    <div class="detail__bar detail__bar--s"></div>
+                </div>
+                <span class="label">Su código · 4 barras<br>una por capítulo</span>
+            </div>
+
+            <span class="micro detail__rail-title">Capítulos · grosor = peso</span>
+            <ul class="detail__rail">
+                <li>
+                    <a class="chapter-link chapter-link--15" href="#chapter-01">
+                        <span class="chapter-link__bar"></span>
+                        <span class="chapter-link__text">
+                            <span class="label">01 La idea</span>
+                            <span class="micro">15%</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="chapter-link chapter-link--40" href="#chapter-02">
+                        <span class="chapter-link__bar"></span>
+                        <span class="chapter-link__text">
+                            <span class="label">02 Las escenas</span>
+                            <span class="micro">40%</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="chapter-link chapter-link--25" href="#chapter-03">
+                        <span class="chapter-link__bar"></span>
+                        <span class="chapter-link__text">
+                            <span class="label">03 La interacción</span>
+                            <span class="micro">25%</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="chapter-link chapter-link--20" href="#chapter-04">
+                        <span class="chapter-link__bar"></span>
+                        <span class="chapter-link__text">
+                            <span class="label">04 Cómo está hecha</span>
+                            <span class="micro">20%</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- CONTENIDO DEL PROYECTO -->
+        <div class="detail__content">
+            <h1 class="display-xl">No te despiertes</h1>
+
+            <div class="detail__intro">
+                <p class="body-l">Una web en 3D que cuenta un sueño en siete escenas y que avanza con el scroll. Un experimento para llevar la IA al límite y crear algo que no pareciera hecho con ella.</p>
+                <dl class="detail__facts">
+                    <div class="detail__fact"><dt class="label">Rol</dt><dd class="body">Concepto, diseño y dirección</dd></div>
+                    <div class="detail__fact"><dt class="label">Año</dt><dd class="body">2026</dd></div>
+                    <div class="detail__fact"><dt class="label">Herramientas</dt><dd class="body">HTML · CSS · JavaScript (Three.js) · IA</dd></div>
+                    <div class="detail__fact"><dt class="label">Duración</dt><dd class="body">3 semanas</dd></div>
+                    <div class="detail__fact"><dt class="label">Entregables</dt><dd class="body">Web interactiva en 7 escenas</dd></div>
+                    <div class="detail__fact"><dt class="label">Disciplina</dt><dd class="body">Web 3D</dd></div>
+                </dl>
+            </div>
+
+            <picture>
+                <source srcset="media/projects/project-07.avif" type="image/avif">
+                <source srcset="media/projects/project-07.webp" type="image/webp">
+                <img class="detail__hero" src="media/projects/project-07.jpg" alt="Portada de la web No te despiertes: una cama sobre una isla flotante entre nubes rosas">
+            </picture>
+
+            <!-- CAPÍTULOS -->
+
+            <section id="chapter-01" class="chapter chapter--15">
+                <div class="chapter__head">
+                    <span class="label">01</span>
+                    <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                    <span class="label">Peso 15%</span>
+                </div>
+                <h2 class="display-l">La idea</h2>
+                <p class="body-l chapter__text">Quería algo experimental y que fuera solo mío: un sueño que se va volviendo raro y del que al final no sabes si te has despertado de verdad.</p>
+            </section>
+
+            <section id="chapter-02" class="chapter chapter--40">
+                <div class="chapter__head">
+                    <span class="label">02</span>
+                    <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                    <span class="label">Peso 40%</span>
+                </div>
+                <h2 class="display-l">Las escenas</h2>
+                <p class="body-l chapter__text">La cama flotante, la caída, la habitación sin paredes, el pasillo infinito, el mar de arriba, la pesadilla y el despertar. El scroll mueve la cámara de una escena a otra.</p>
+                <div class="chapter__images">
+                    <picture>
+                        <source srcset="media/projects/no-te-despiertes/02.avif" type="image/avif">
+                        <source srcset="media/projects/no-te-despiertes/02.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/no-te-despiertes/02.jpg" alt="Escena de la caída, entre puertas y almohadas">
+                    </picture>
+                    <picture>
+                        <source srcset="media/projects/no-te-despiertes/03.avif" type="image/avif">
+                        <source srcset="media/projects/no-te-despiertes/03.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/no-te-despiertes/03.jpg" alt="La habitación sin paredes con su reloj de pie">
+                    </picture>
+                    <picture>
+                        <source srcset="media/projects/no-te-despiertes/04.avif" type="image/avif">
+                        <source srcset="media/projects/no-te-despiertes/04.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/no-te-despiertes/04.jpg" alt="El pasillo infinito de arcos sobre el agua">
+                    </picture>
+                    <picture>
+                        <source srcset="media/projects/no-te-despiertes/05.avif" type="image/avif">
+                        <source srcset="media/projects/no-te-despiertes/05.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/no-te-despiertes/05.jpg" alt="El mar de arriba, con peces y medusas">
+                    </picture>
+                    <picture>
+                        <source srcset="media/projects/no-te-despiertes/06.avif" type="image/avif">
+                        <source srcset="media/projects/no-te-despiertes/06.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/no-te-despiertes/06.jpg" alt="La pesadilla en rojo con el ojo gigante">
+                    </picture>
+                    <picture>
+                        <source srcset="media/projects/no-te-despiertes/07.avif" type="image/avif">
+                        <source srcset="media/projects/no-te-despiertes/07.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/no-te-despiertes/07.jpg" alt="El despertar en un dormitorio por la mañana">
+                    </picture>
+                </div>
+            </section>
+
+            <section id="chapter-03" class="chapter chapter--25">
+                <div class="chapter__head">
+                    <span class="label">03</span>
+                    <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                    <span class="label">Peso 25%</span>
+                </div>
+                <h2 class="display-l">La interacción</h2>
+                <p class="body-l chapter__text">Casi todo reacciona: la luna, la lámpara, las puertas, los peldaños, el reloj, la caracola, el ojo que te sigue o el despertador. Los textos también se mueven con el cursor y con el scroll.</p>
+            </section>
+
+            <section id="chapter-04" class="chapter chapter--20">
+                <div class="chapter__head">
+                    <span class="label">04</span>
+                    <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                    <span class="label">Peso 20%</span>
+                </div>
+                <h2 class="display-l">Cómo está hecha</h2>
+                <p class="body-l chapter__text">Todo está generado con código, sin modelos 3D ni imágenes: Three.js para el 3D e IA para escribir el código. Mi parte fue la idea, el guion de las escenas y la dirección visual. La mejor forma de entenderla es recorrerla.</p>
+                <a class="btn btn--primary chapter__link" href="https://no-te-despiertes.vercel.app" target="_blank">Ver la web ↗</a>
+            </section>
+
+            <!-- SIGUIENTE PROYECTO: mismo efecto de cortina que en la lista -->
+            <a class="next next--01" href="project-jugadores-no-deseados.html">
+                <div class="next__text">
+                    <span class="label">Siguiente · cuatro capítulos · pasa por encima para leer su código</span>
+                    <span class="title">01 · Jugadores no deseados</span>
+                    <span class="btn next__button">Entrar →</span>
+                </div>
+                <div class="next__art">
+                    <div class="next__bars">
+                        <div class="next__bar next__bar--m"></div>
+                        <div class="next__bar next__bar--l"></div>
+                        <div class="next__bar next__bar--m"></div>
+                        <div class="next__bar next__bar--xl"></div>
+                    </div>
+                    <div class="next__reveal">
+                        <div class="next__bars">
+                            <div class="next__bar next__bar--m"></div>
+                            <div class="next__bar next__bar--l"></div>
+                            <div class="next__bar next__bar--m"></div>
+                            <div class="next__bar next__bar--xl"></div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+</body>
+
+</html>

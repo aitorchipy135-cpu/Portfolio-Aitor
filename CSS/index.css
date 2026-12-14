@@ -1235,6 +1235,30 @@ p, .body {
     &.detail--01 {
         --project-color: var(--color-01);
     }
+
+    &.detail--02 {
+        --project-color: var(--color-02);
+    }
+
+    &.detail--03 {
+        --project-color: var(--color-03);
+    }
+
+    &.detail--04 {
+        --project-color: var(--color-04);
+    }
+
+    &.detail--05 {
+        --project-color: var(--color-05);
+    }
+
+    &.detail--06 {
+        --project-color: var(--color-06);
+    }
+
+    &.detail--07 {
+        --project-color: var(--color-07);
+    }
 }
 
 /* Columna lateral: sticky hace que se quede pegada arriba al bajar */
@@ -1304,20 +1328,32 @@ p, .body {
     color: var(--color-text);
     text-decoration: none;
 
-    &.chapter-link--01 {
-        height: 3.0625rem; /* 12% */
+    &.chapter-link--15 {
+        height: 3.8125rem; /* 15% */
     }
 
-    &.chapter-link--02 {
-        height: 8.6875rem; /* 34% */
+    &.chapter-link--20 {
+        height: 5.125rem; /* 20% */
     }
 
-    &.chapter-link--03 {
+    &.chapter-link--25 {
+        height: 6.375rem; /* 25% */
+    }
+
+    &.chapter-link--30 {
         height: 7.6875rem; /* 30% */
     }
 
-    &.chapter-link--04 {
-        height: 6.125rem; /* 24% */
+    &.chapter-link--35 {
+        height: 9rem; /* 35% */
+    }
+
+    &.chapter-link--40 {
+        height: 10.25rem; /* 40% */
+    }
+
+    &.chapter-link--50 {
+        height: 12.8125rem; /* 50% */
     }
 }
 
@@ -1392,20 +1428,32 @@ p, .body {
 .chapter {
     margin-top: var(--size-xxl);
 
-    &.chapter--01 {
-        --chapter-weight: 12%;
+    &.chapter--15 {
+        --chapter-weight: 15%;
     }
 
-    &.chapter--02 {
-        --chapter-weight: 34%;
+    &.chapter--20 {
+        --chapter-weight: 20%;
     }
 
-    &.chapter--03 {
+    &.chapter--25 {
+        --chapter-weight: 25%;
+    }
+
+    &.chapter--30 {
         --chapter-weight: 30%;
     }
 
-    &.chapter--04 {
-        --chapter-weight: 24%;
+    &.chapter--35 {
+        --chapter-weight: 35%;
+    }
+
+    &.chapter--40 {
+        --chapter-weight: 40%;
+    }
+
+    &.chapter--50 {
+        --chapter-weight: 50%;
     }
 }
 
@@ -1451,6 +1499,15 @@ p, .body {
     &.chapter__images--big {
         grid-template-columns: 1fr;
     }
+
+    &.chapter__images--two {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Imagen muy panorámica: se ve entera, sin recortar */
+    &.chapter__images--auto {
+        grid-template-columns: 1fr;
+    }
 }
 
 .chapter__image {
@@ -1463,6 +1520,19 @@ p, .body {
 
 .chapter__images--big .chapter__image {
     height: 33.75rem;
+}
+
+.chapter__images--two .chapter__image {
+    height: 25rem;
+}
+
+.chapter__images--auto .chapter__image {
+    height: auto;
+}
+
+/* Botón dentro de un capítulo (Figma, GitHub) */
+.chapter__link {
+    margin-top: var(--size-l);
 }
 
 .chapter__stats {
@@ -1498,8 +1568,32 @@ p, .body {
     color: var(--color-text);
     text-decoration: none;
 
+    &.next--01 {
+        --next-color: var(--color-01);
+    }
+
     &.next--02 {
         --next-color: var(--color-02);
+    }
+
+    &.next--03 {
+        --next-color: var(--color-03);
+    }
+
+    &.next--04 {
+        --next-color: var(--color-04);
+    }
+
+    &.next--05 {
+        --next-color: var(--color-05);
+    }
+
+    &.next--06 {
+        --next-color: var(--color-06);
+    }
+
+    &.next--07 {
+        --next-color: var(--color-07);
     }
 }
 
@@ -1991,7 +2085,7 @@ p, .body {
         grid-template-columns: 1fr;
     }
 
-    .chapter__images--big .chapter__image {
+    .chapter__images--big .chapter__image, .chapter__images--two .chapter__image {
         height: 18.75rem;
     }
 

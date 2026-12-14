@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+
+    <title>Sima · Aitor Pozo</title>
+    <meta name="description" content="Portfolio de diseño. La web es gris a propósito: el color lo pone cada proyecto.">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__block">
+            <a class="header__logo" href="index.html">
+                <img class="header__icon" src="media/logo-code.svg" alt="">
+                aitor pozo
+            </a>
+            <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
+                <ul class="header__nav">
+                    <li><a class="btn btn--link btn--current" href="index.html#projects">Proyectos</a></li>
+                    <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
+                    <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
+                    <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                </ul>
+
+                <div id="popup-menu" class="popup-menu">
+                    <a class="popup-menu__close" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
+                    <ul class="popup-menu__nav">
+                        <li><a class="btn btn--link" href="index.html#projects"><span class="title">Proyectos</span></a></li>
+                        <li><a class="btn btn--link" href="index.html#about"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
+                        <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="detail detail--04">
+
+        <!-- COLUMNA LATERAL: se queda fija al hacer scroll (position: sticky) -->
+        <aside class="detail__aside">
+            <a class="btn btn--link detail__back" href="index.html#projects"><span class="label">← Índice</span></a>
+            <span class="label detail__meta">04 · Packaging · 2025</span>
+            <span class="subtitle">Sima</span>
+
+            <!-- Su código: una barra por capítulo, más gruesa cuanto más pesa -->
+            <div class="detail__code">
+                <div class="detail__bars">
+                    <div class="detail__bar detail__bar--s"></div>
+                    <div class="detail__bar detail__bar--m"></div>
+                    <div class="detail__bar detail__bar--m"></div>
+                    <div class="detail__bar detail__bar--m"></div>
+                </div>
+                <span class="label">Su código · 4 barras<br>una por capítulo</span>
+            </div>
+
+            <span class="micro detail__rail-title">Capítulos · grosor = peso</span>
+            <ul class="detail__rail">
+                <li>
+                    <a class="chapter-link chapter-link--20" href="#chapter-01">
+                        <span class="chapter-link__bar"></span>
+                        <span class="chapter-link__text">
+                            <span class="label">01 El encargo</span>
+                            <span class="micro">20%</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="chapter-link chapter-link--25" href="#chapter-02">
+                        <span class="chapter-link__bar"></span>
+                        <span class="chapter-link__text">
+                            <span class="label">02 El concepto</span>
+                            <span class="micro">25%</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="chapter-link chapter-link--30" href="#chapter-03">
+                        <span class="chapter-link__bar"></span>
+                        <span class="chapter-link__text">
+                            <span class="label">03 El envase</span>
+                            <span class="micro">30%</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="chapter-link chapter-link--25" href="#chapter-04">
+                        <span class="chapter-link__bar"></span>
+                        <span class="chapter-link__text">
+                            <span class="label">04 La caja</span>
+                            <span class="micro">25%</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- CONTENIDO DEL PROYECTO -->
+        <div class="detail__content">
+            <h1 class="display-xl">Sima</h1>
+
+            <div class="detail__intro">
+                <p class="body-l">Un sérum de plata creado a dos manos entre diseño de producto y diseño gráfico, y presentado a unos premios de diseño.</p>
+                <dl class="detail__facts">
+                    <div class="detail__fact"><dt class="label">Rol</dt><dd class="body">Diseño gráfico del envase y la caja</dd></div>
+                    <div class="detail__fact"><dt class="label">Año</dt><dd class="body">2025</dd></div>
+                    <div class="detail__fact"><dt class="label">Herramientas</dt><dd class="body">Illustrator · Photoshop</dd></div>
+                    <div class="detail__fact"><dt class="label">Duración</dt><dd class="body">4 semanas</dd></div>
+                    <div class="detail__fact"><dt class="label">Entregables</dt><dd class="body">Envase y caja</dd></div>
+                    <div class="detail__fact"><dt class="label">Render</dt><dd class="body">Un diseñador de producto</dd></div>
+                </dl>
+            </div>
+
+            <picture>
+                <source srcset="media/projects/project-04.avif" type="image/avif">
+                <source srcset="media/projects/project-04.webp" type="image/webp">
+                <img class="detail__hero" src="media/projects/project-04.jpg" alt="Frasco de sérum Sima junto a su caja Neutre">
+            </picture>
+
+            <!-- CAPÍTULOS -->
+
+            <section id="chapter-01" class="chapter chapter--20">
+                <div class="chapter__head">
+                    <span class="label">01</span>
+                    <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                    <span class="label">Peso 20%</span>
+                </div>
+                <h2 class="display-l">El encargo</h2>
+                <p class="body-l chapter__text">Crear desde cero un producto de cosmética, marca incluida. Lo hice junto a un diseñador de producto: él se encargó de la forma y del render, y yo de toda la parte gráfica.</p>
+            </section>
+
+            <section id="chapter-02" class="chapter chapter--25">
+                <div class="chapter__head">
+                    <span class="label">02</span>
+                    <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                    <span class="label">Peso 25%</span>
+                </div>
+                <h2 class="display-l">El concepto</h2>
+                <p class="body-l chapter__text">Decidimos hacer un sérum a base de plata. La forma del frasco imita los relieves de las minas de donde se saca la plata.</p>
+                <div class="chapter__images chapter__images--big">
+                    <picture>
+                        <source srcset="media/projects/sima/04.avif" type="image/avif">
+                        <source srcset="media/projects/sima/04.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/sima/04.jpg" alt="Frasco de Sima sobre una roca">
+                    </picture>
+                </div>
+            </section>
+
+            <section id="chapter-03" class="chapter chapter--30">
+                <div class="chapter__head">
+                    <span class="label">03</span>
+                    <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                    <span class="label">Peso 30%</span>
+                </div>
+                <h2 class="display-l">El envase</h2>
+                <p class="body-l chapter__text">Un frasco de vidrio esmerilado con formas orgánicas y un cuentagotas metálico, en tonos neutros que recuerdan a la roca.</p>
+                <div class="chapter__images chapter__images--two">
+                    <picture>
+                        <source srcset="media/projects/sima/02.avif" type="image/avif">
+                        <source srcset="media/projects/sima/02.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/sima/02.jpg" alt="Frasco de sérum con el cuentagotas suspendido">
+                    </picture>
+                    <picture>
+                        <source srcset="media/projects/sima/01.avif" type="image/avif">
+                        <source srcset="media/projects/sima/01.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/sima/01.jpg" alt="Frasco de Sima entre rocas">
+                    </picture>
+                </div>
+            </section>
+
+            <section id="chapter-04" class="chapter chapter--25">
+                <div class="chapter__head">
+                    <span class="label">04</span>
+                    <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                    <span class="label">Peso 25%</span>
+                </div>
+                <h2 class="display-l">La caja</h2>
+                <p class="body-l chapter__text">La caja lleva líneas topográficas, como un mapa del relieve de la mina, para que el frasco y la caja cuenten la misma historia.</p>
+                <div class="chapter__images chapter__images--big">
+                    <picture>
+                        <source srcset="media/projects/sima/03.avif" type="image/avif">
+                        <source srcset="media/projects/sima/03.webp" type="image/webp">
+                        <img class="chapter__image" src="media/projects/sima/03.jpg" alt="Cajas de Sima con líneas topográficas">
+                    </picture>
+                </div>
+            </section>
+
+            <!-- SIGUIENTE PROYECTO: mismo efecto de cortina que en la lista -->
+            <a class="next next--05" href="project-chocolate.html">
+                <div class="next__text">
+                    <span class="label">Siguiente · cuatro capítulos · pasa por encima para leer su código</span>
+                    <span class="title">05 · Chocolate Consum</span>
+                    <span class="btn next__button">Entrar →</span>
+                </div>
+                <div class="next__art">
+                    <div class="next__bars">
+                        <div class="next__bar next__bar--m"></div>
+                        <div class="next__bar next__bar--l"></div>
+                        <div class="next__bar next__bar--xl"></div>
+                        <div class="next__bar next__bar--l"></div>
+                    </div>
+                    <div class="next__reveal">
+                        <div class="next__bars">
+                            <div class="next__bar next__bar--m"></div>
+                            <div class="next__bar next__bar--l"></div>
+                            <div class="next__bar next__bar--xl"></div>
+                            <div class="next__bar next__bar--l"></div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+</body>
+
+</html>
