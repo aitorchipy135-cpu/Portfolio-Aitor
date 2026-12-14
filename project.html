@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+
+    <title>Nombre del proyecto · Aitor Pozo</title>
+    <meta name="description" content="Portfolio de diseño. La web es gris a propósito: el color lo pone cada proyecto.">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__block">
+            <a class="header__logo" href="index.html">
+                <img class="header__icon" src="media/logo-code.svg" alt="">
+                aitor pozo
+            </a>
+            <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
+                <ul class="header__nav">
+                    <li><a class="btn btn--link btn--current" href="index.html#projects">Proyectos</a></li>
+                    <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
+                    <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
+                    <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                </ul>
+
+                <div id="popup-menu" class="popup-menu">
+                    <a class="popup-menu__close" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
+                    <ul class="popup-menu__nav">
+                        <li><a class="btn btn--link" href="index.html#projects"><span class="title">Proyectos</span></a></li>
+                        <li><a class="btn btn--link" href="index.html#about"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
+                        <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="detail detail--01">
+
+        <!-- COLUMNA LATERAL: se queda fija al hacer scroll (position: sticky) -->
+        <aside class="detail__aside">
+            <a class="btn btn--link detail__back" href="index.html#projects"><span class="label">← Índice</span></a>
+            <span class="label detail__meta">01 · Web · 2026</span>
+            <span class="subtitle">Nombre del proyecto</span>
+
+            <!-- Su código: las mismas barras que tiene en la lista de proyectos -->
+            <div class="detail__code">
+                <div class="detail__bars">
+                    <div class="detail__bar detail__bar--s"></div>
+                    <div class="detail__bar detail__bar--l"></div>
+                    <div class="detail__bar detail__bar--l"></div>
+                    <div class="detail__bar detail__bar--m"></div>
+                </div>
+                <span class="label">Su código · 4 barras<br>una por capítulo</span>
+            </div>
+
+            <span class="micro detail__rail-title">Capítulos · grosor = peso</span>
+            <ul class="detail__rail">
+                    <li>
+                        <a class="chapter-link chapter-link--01" href="#chapter-01">
+                            <span class="chapter-link__bar"></span>
+                            <span class="chapter-link__text">
+                                <span class="label">01 Reto</span>
+                                <span class="micro">12%</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="chapter-link chapter-link--02" href="#chapter-02">
+                            <span class="chapter-link__bar"></span>
+                            <span class="chapter-link__text">
+                                <span class="label">02 Proceso</span>
+                                <span class="micro">34%</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="chapter-link chapter-link--03" href="#chapter-03">
+                            <span class="chapter-link__bar"></span>
+                            <span class="chapter-link__text">
+                                <span class="label">03 Solución</span>
+                                <span class="micro">30%</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="chapter-link chapter-link--04" href="#chapter-04">
+                            <span class="chapter-link__bar"></span>
+                            <span class="chapter-link__text">
+                                <span class="label">04 Resultado</span>
+                                <span class="micro">24%</span>
+                            </span>
+                        </a>
+                    </li>
+            </ul>
+        </aside>
+
+        <!-- CONTENIDO DEL PROYECTO -->
+        <div class="detail__content">
+            <h1 class="display-xl">Nombre del<br>proyecto</h1>
+
+            <div class="detail__intro">
+                <p class="body-l">Una web con cuatro capítulos: no hubo una investigación aparte, así que su código tiene cuatro barras.</p>
+                <dl class="detail__facts">
+                    <div class="detail__fact"><dt class="label">Rol</dt><dd class="body">Diseño y desarrollo</dd></div>
+                    <div class="detail__fact"><dt class="label">Año</dt><dd class="body">2026</dd></div>
+                    <div class="detail__fact"><dt class="label">Herramientas</dt><dd class="body">Figma · Webflow</dd></div>
+                    <div class="detail__fact"><dt class="label">Duración</dt><dd class="body">10 semanas</dd></div>
+                </dl>
+            </div>
+
+            <picture>
+                <source srcset="media/projects/project-01.avif" type="image/avif">
+                <source srcset="media/projects/project-01.webp" type="image/webp">
+                <img class="detail__hero" src="media/projects/project-01.jpg" alt="">
+            </picture>
+
+            <!-- CAPÍTULOS -->
+
+                <section id="chapter-01" class="chapter chapter--01">
+                    <div class="chapter__head">
+                        <span class="label">01</span>
+                        <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                        <span class="label">Peso 12%</span>
+                    </div>
+                    <h2 class="display-l">Reto</h2>
+                    <p class="body-l chapter__text">Qué había que conseguir y para quién, en dos frases.</p>
+                </section>
+
+                <section id="chapter-02" class="chapter chapter--02">
+                    <div class="chapter__head">
+                        <span class="label">02</span>
+                        <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                        <span class="label">Peso 34%</span>
+                    </div>
+                    <h2 class="display-l">Proceso</h2>
+                    <p class="body-l chapter__text">Bocetos, versiones descartadas y pruebas con usuarios.</p>
+                    <div class="chapter__images">
+                        <picture>
+                            <source srcset="media/project/process-01.avif" type="image/avif">
+                            <source srcset="media/project/process-01.webp" type="image/webp">
+                            <img class="chapter__image" src="media/project/process-01.jpg" alt="">
+                        </picture>
+                        <picture>
+                            <source srcset="media/project/process-02.avif" type="image/avif">
+                            <source srcset="media/project/process-02.webp" type="image/webp">
+                            <img class="chapter__image" src="media/project/process-02.jpg" alt="">
+                        </picture>
+                        <picture>
+                            <source srcset="media/project/process-03.avif" type="image/avif">
+                            <source srcset="media/project/process-03.webp" type="image/webp">
+                            <img class="chapter__image" src="media/project/process-03.jpg" alt="">
+                        </picture>
+                    </div>
+                </section>
+
+                <section id="chapter-03" class="chapter chapter--03">
+                    <div class="chapter__head">
+                        <span class="label">03</span>
+                        <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                        <span class="label">Peso 30%</span>
+                    </div>
+                    <h2 class="display-l">Solución</h2>
+                    <p class="body-l chapter__text">La web final y las decisiones que la sostienen.</p>
+                    <div class="chapter__images chapter__images--big">
+                        <picture>
+                            <source srcset="media/project/solution.avif" type="image/avif">
+                            <source srcset="media/project/solution.webp" type="image/webp">
+                            <img class="chapter__image" src="media/project/solution.jpg" alt="">
+                        </picture>
+                    </div>
+                </section>
+
+                <section id="chapter-04" class="chapter chapter--04">
+                    <div class="chapter__head">
+                        <span class="label">04</span>
+                        <span class="chapter__weight"><span class="chapter__fill"></span></span>
+                        <span class="label">Peso 24%</span>
+                    </div>
+                    <h2 class="display-l">Resultado</h2>
+                    <p class="body-l chapter__text">Lo que pasó al publicarla.</p>
+                    <ul class="chapter__stats">
+                        <li class="chapter__stat"><span class="title">+40%</span><span class="label">Más visitas</span></li>
+                        <li class="chapter__stat"><span class="title">3 min</span><span class="label">Tiempo medio</span></li>
+                        <li class="chapter__stat"><span class="title">12</span><span class="label">Pantallas</span></li>
+                    </ul>
+                </section>
+
+            <!-- SIGUIENTE PROYECTO: mismo efecto de cortina que en la lista -->
+            <a class="next next--02" href="project.html">
+                <div class="next__text">
+                    <span class="label">Siguiente · pasa por encima para leer su código</span>
+                    <span class="title">02 · Nombre del proyecto</span>
+                    <span class="btn next__button">Entrar →</span>
+                </div>
+                <div class="next__art">
+                    <div class="next__bars">
+                        <div class="next__bar next__bar--l"></div>
+                        <div class="next__bar next__bar--xl"></div>
+                        <div class="next__bar next__bar--m"></div>
+                    </div>
+                    <div class="next__reveal">
+                        <div class="next__bars">
+                            <div class="next__bar next__bar--l"></div>
+                            <div class="next__bar next__bar--xl"></div>
+                            <div class="next__bar next__bar--m"></div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+</body>
+
+</html>

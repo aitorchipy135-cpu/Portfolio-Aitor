@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+
+    <title>Contacto · Aitor Pozo</title>
+    <meta name="description" content="Portfolio de diseño. La web es gris a propósito: el color lo pone cada proyecto.">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__block">
+            <a class="header__logo" href="index.html">
+                <img class="header__icon" src="media/logo-code.svg" alt="">
+                aitor pozo
+            </a>
+            <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
+                <ul class="header__nav">
+                    <li><a class="btn btn--link" href="index.html#projects">Proyectos</a></li>
+                    <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
+                    <li><a class="btn btn--link btn--current" href="contact.html">Contacto</a></li>
+                    <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                </ul>
+
+                <div id="popup-menu" class="popup-menu">
+                    <a class="popup-menu__close" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
+                    <ul class="popup-menu__nav">
+                        <li><a class="btn btn--link" href="index.html#projects"><span class="title">Proyectos</span></a></li>
+                        <li><a class="btn btn--link" href="index.html#about"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
+                        <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contact">
+
+        <!-- COLUMNA IZQUIERDA: texto y formulario -->
+        <div class="contact__intro">
+            <span class="label contact__eyebrow">Contacto · código 13</span>
+            <h1 class="display-l">hagamos el<br>código 13</h1>
+            <p class="body-l contact__text">Mis 12 proyectos ya tienen color. El 13 lo hacemos juntos: cuéntame tu idea y elige tú el color.</p>
+
+            <!-- El formulario aún no envía nada: falta conectarlo (con JS o un servicio de formularios) -->
+            <form class="form" action="#">
+                <div class="form__row">
+                    <label class="form__field">
+                        <span class="label">01 · Nombre</span>
+                        <input class="form__input" type="text" name="name" placeholder="Cómo te llamas" required>
+                    </label>
+                    <label class="form__field">
+                        <span class="label">02 · Email</span>
+                        <input class="form__input" type="email" name="email" placeholder="tu@email.com" required>
+                    </label>
+                </div>
+
+                <!-- Chips: cada uno es un checkbox escondido + su label con forma de botón -->
+                <fieldset class="form__group">
+                    <legend class="label">03 · Qué hacemos</legend>
+                    <div class="form__options">
+                        <input class="form__check" type="checkbox" id="type-web" name="type" value="Web">
+                        <label class="btn btn--chip" for="type-web">Web</label>
+                        <input class="form__check" type="checkbox" id="type-branding" name="type" value="Branding">
+                        <label class="btn btn--chip" for="type-branding">Branding</label>
+                        <input class="form__check" type="checkbox" id="type-ui" name="type" value="UI">
+                        <label class="btn btn--chip" for="type-ui">UI</label>
+                        <input class="form__check" type="checkbox" id="type-motion" name="type" value="Motion">
+                        <label class="btn btn--chip" for="type-motion">Motion</label>
+                        <input class="form__check" type="checkbox" id="type-illustration" name="type" value="Ilustración">
+                        <label class="btn btn--chip" for="type-illustration">Ilustración</label>
+                        <input class="form__check" type="checkbox" id="type-other" name="type" value="Otra cosa">
+                        <label class="btn btn--chip" for="type-other">Otra cosa</label>
+                    </div>
+                </fieldset>
+
+                <label class="form__field">
+                    <span class="label">04 · Cuéntame</span>
+                    <textarea class="form__input form__textarea" name="message" rows="2" placeholder="La idea, el plazo, lo que se te ocurra"></textarea>
+                </label>
+
+                <!-- Colores: igual que los chips pero con radio (solo se puede elegir uno) -->
+                <fieldset class="form__group">
+                    <legend class="label">05 · El color · ninguno está aún en mi paleta</legend>
+                    <div class="form__options">
+                        <input class="form__check" type="radio" id="color-01" name="color" value="#FF3D7F" aria-label="#FF3D7F">
+                        <label class="btn btn--color form__swatch--01" for="color-01"></label>
+                        <input class="form__check" type="radio" id="color-02" name="color" value="#3D5AFE" aria-label="#3D5AFE">
+                        <label class="btn btn--color form__swatch--02" for="color-02"></label>
+                        <input class="form__check" type="radio" id="color-03" name="color" value="#00C2A8" aria-label="#00C2A8">
+                        <label class="btn btn--color form__swatch--03" for="color-03"></label>
+                        <input class="form__check" type="radio" id="color-04" name="color" value="#FFC800" aria-label="#FFC800">
+                        <label class="btn btn--color form__swatch--04" for="color-04"></label>
+                        <input class="form__check" type="radio" id="color-05" name="color" value="#8C52FF" aria-label="#8C52FF">
+                        <label class="btn btn--color form__swatch--05" for="color-05"></label>
+                        <input class="form__check" type="radio" id="color-06" name="color" value="#FF5A36" aria-label="#FF5A36">
+                        <label class="btn btn--color form__swatch--06" for="color-06"></label>
+                    </div>
+                </fieldset>
+
+                <div class="form__foot">
+                    <button class="btn btn--primary" type="submit">Imprimir el código 13 →</button>
+                    <span class="label form__hint">Te respondo en 48 h</span>
+                </div>
+            </form>
+        </div>
+
+        <!-- COLUMNA DERECHA: la etiqueta del proyecto 13 -->
+        <aside class="code-tag">
+            <div class="code-tag__head">
+                <span class="label">Etiqueta · proyecto 13</span>
+                <span class="label code-tag__status">Vacío</span>
+            </div>
+
+            <!-- Barras en discontinua: el hueco del código que aún no existe -->
+            <div class="code-tag__bars">
+                    <div class="code-tag__bar code-tag__bar--m"></div>
+                    <div class="code-tag__bar code-tag__bar--xs"></div>
+                    <div class="code-tag__bar code-tag__bar--s"></div>
+                    <div class="code-tag__bar code-tag__bar--xl"></div>
+                    <div class="code-tag__bar code-tag__bar--xs"></div>
+                    <div class="code-tag__bar code-tag__bar--m"></div>
+                    <div class="code-tag__bar code-tag__bar--xs"></div>
+                    <div class="code-tag__bar code-tag__bar--xxl"></div>
+                    <div class="code-tag__bar code-tag__bar--s"></div>
+                    <div class="code-tag__bar code-tag__bar--xs"></div>
+                    <div class="code-tag__bar code-tag__bar--l"></div>
+                    <div class="code-tag__bar code-tag__bar--xs"></div>
+                    <div class="code-tag__bar code-tag__bar--s"></div>
+                    <div class="code-tag__bar code-tag__bar--m"></div>
+            </div>
+
+            <div class="code-tag__digits">
+                <span>13 ···· ·····</span>
+                <span class="label code-tag__count">0 barras</span>
+            </div>
+
+            <div class="code-tag__legend">
+                <span class="micro">▮ Nombre</span>
+                <span class="micro">▮ Email</span>
+                <span class="micro">▮ Tipo</span>
+                <span class="micro">▮ Mensaje</span>
+            </div>
+
+            <dl class="code-tag__lines">
+                <div class="code-tag__line"><dt class="label">De</dt><dd class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">Email</dt><dd class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">Tipo</dt><dd class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">Color</dt><dd class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">Mensaje</dt><dd class="body">—</dd></div>
+            </dl>
+
+            <div class="code-tag__palette">
+                <span class="micro">Mi paleta</span>
+                <span class="code-tag__color code-tag__color--01"></span>
+                <span class="code-tag__color code-tag__color--02"></span>
+                <span class="code-tag__color code-tag__color--03"></span>
+                <span class="code-tag__color code-tag__color--04"></span>
+                <span class="code-tag__color code-tag__color--05"></span>
+                <span class="code-tag__color code-tag__color--06"></span>
+                <span class="code-tag__color code-tag__color--07"></span>
+                <span class="code-tag__color code-tag__color--08"></span>
+                <span class="code-tag__color code-tag__color--09"></span>
+                <span class="code-tag__color code-tag__color--10"></span>
+                <span class="code-tag__color code-tag__color--11"></span>
+                <span class="code-tag__color code-tag__color--12"></span>
+                <span class="code-tag__color code-tag__color--13"></span>
+            </div>
+        </aside>
+    </main>
+</body>
+
+</html>
