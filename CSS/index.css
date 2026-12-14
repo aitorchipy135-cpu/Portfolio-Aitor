@@ -33,6 +33,14 @@
     --color-text-active: #000000; /* Fondo del botón primario al pulsarlo */
     --color-disabled-text: #646B71; /* Texto del botón primario desactivado */
 
+    /* Colores para elegir en contacto (el del proyecto 13) */
+    --color-pick-01: #FF3D7F;
+    --color-pick-02: #3D5AFE;
+    --color-pick-03: #00C2A8;
+    --color-pick-04: #FFC800;
+    --color-pick-05: #8C52FF;
+    --color-pick-06: #FF5A36;
+
     /* Ancho máximo de la web (1440px) */
     --size-canvas: 90rem;
 
@@ -1213,6 +1221,650 @@ p, .body {
         linear-gradient(225deg, var(--color-paper) 33%, transparent 33%) 0 0 / 14px 10px repeat-x;
 }
 
+/********************** DETALLE DE PROYECTO **********************/
+
+/* El color del proyecto se guarda en una variable, como en la lista */
+.detail {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--size-l);
+    max-width: var(--size-canvas);
+    margin: 0 auto;
+    padding: var(--size-l) var(--size-xl) 0;
+
+    &.detail--01 {
+        --project-color: var(--color-01);
+    }
+}
+
+/* Columna lateral: sticky hace que se quede pegada arriba al bajar */
+.detail__aside {
+    position: sticky;
+    top: var(--size-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+    width: 16.875rem;
+}
+
+.detail__back {
+    align-self: flex-start;
+    margin-bottom: var(--size-xs);
+}
+
+.detail__meta {
+    color: var(--color-subtext);
+}
+
+.detail__code {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-top: var(--size-xs);
+    padding: .625rem .75rem;
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface-hover);
+}
+
+.detail__bars {
+    display: flex;
+    gap: 3px;
+}
+
+.detail__bar {
+    height: 1.625rem;
+    background-color: var(--project-color);
+
+    &.detail__bar--s {
+        width: 2px;
+    }
+
+    &.detail__bar--m {
+        width: 5px;
+    }
+
+    &.detail__bar--l {
+        width: 6px;
+    }
+}
+
+.detail__rail-title {
+    margin-top: var(--size-m);
+}
+
+.detail__rail {
+    list-style: none;
+}
+
+/* Cada capítulo es una barra; su altura depende de lo que pesa */
+.chapter-link {
+    display: flex;
+    gap: .875rem;
+    margin-bottom: .625rem;
+    color: var(--color-text);
+    text-decoration: none;
+
+    &.chapter-link--01 {
+        height: 3.0625rem; /* 12% */
+    }
+
+    &.chapter-link--02 {
+        height: 8.6875rem; /* 34% */
+    }
+
+    &.chapter-link--03 {
+        height: 7.6875rem; /* 30% */
+    }
+
+    &.chapter-link--04 {
+        height: 6.125rem; /* 24% */
+    }
+}
+
+.chapter-link__bar {
+    width: 6.875rem;
+    height: 100%;
+    border-radius: var(--radius-s);
+    background-color: var(--color-off);
+    transition: width .35s, background-color .4s;
+}
+
+.chapter-link__text {
+    display: flex;
+    flex-direction: column;
+    gap: .125rem;
+}
+
+.chapter-link:hover .chapter-link__bar {
+    width: 8.25rem;
+    background-color: var(--project-color);
+}
+
+/* CONTENIDO */
+
+.detail__content {
+    flex: 1;
+    padding-left: var(--size-m);
+}
+
+.detail__intro {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--size-xl);
+    margin-top: var(--size-l);
+
+    & p {
+        width: 50%;
+    }
+}
+
+/* Ficha: 2 columnas con grid */
+.detail__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.125rem var(--size-m);
+    width: 50%;
+    padding-top: .875rem;
+    border-top: 1.5px solid var(--color-text);
+}
+
+.detail__fact {
+    display: flex;
+    flex-direction: column;
+    gap: .3125rem;
+
+    & dt {
+        color: var(--color-subtext);
+    }
+}
+
+.detail__hero {
+    display: block;
+    width: 100%;
+    height: 31.25rem;
+    margin-top: 2.75rem;
+    border-radius: var(--radius-m);
+    object-fit: cover;
+}
+
+/* CAPÍTULOS */
+
+.chapter {
+    margin-top: var(--size-xxl);
+
+    &.chapter--01 {
+        --chapter-weight: 12%;
+    }
+
+    &.chapter--02 {
+        --chapter-weight: 34%;
+    }
+
+    &.chapter--03 {
+        --chapter-weight: 30%;
+    }
+
+    &.chapter--04 {
+        --chapter-weight: 24%;
+    }
+}
+
+.chapter__head {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+    margin-bottom: var(--size-m);
+}
+
+/* Barra de peso: gris por fuera y se rellena con el color */
+.chapter__weight {
+    flex: 1;
+    height: .625rem;
+    border-radius: .3125rem;
+    overflow: hidden;
+    background-color: var(--color-surface-hover);
+}
+
+.chapter__fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background-color: var(--project-color);
+    transition: width .9s;
+}
+
+.chapter:hover .chapter__fill {
+    width: var(--chapter-weight);
+}
+
+.chapter__text {
+    max-width: 42.5rem;
+    margin-top: 1.25rem;
+}
+
+.chapter__images {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+
+    &.chapter__images--big {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chapter__image {
+    display: block;
+    width: 100%;
+    height: 18.75rem;
+    border-radius: var(--radius-m);
+    object-fit: cover;
+}
+
+.chapter__images--big .chapter__image {
+    height: 33.75rem;
+}
+
+.chapter__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+    list-style: none;
+}
+
+.chapter__stat {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    padding-top: .875rem;
+    border-top: 1.5px solid var(--color-text);
+
+    & .label {
+        color: var(--color-subtext);
+    }
+}
+
+/* SIGUIENTE PROYECTO */
+
+.next {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--size-l);
+    margin-top: var(--size-xxl);
+    padding: 1.75rem 0 6.25rem;
+    border-top: 1.5px solid var(--color-text);
+    color: var(--color-text);
+    text-decoration: none;
+
+    &.next--02 {
+        --next-color: var(--color-02);
+    }
+}
+
+.next__text {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+
+    & .label {
+        color: var(--color-subtext);
+    }
+}
+
+.next__button {
+    align-self: flex-start;
+    margin-top: .625rem;
+    background-color: var(--color-surface-hover);
+    color: var(--color-disabled-text);
+}
+
+.next__art {
+    position: relative;
+    width: 21.25rem;
+    height: 9.375rem;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background-color: var(--color-surface-hover);
+}
+
+.next__bars {
+    position: absolute;
+    top: 1.75rem;
+    left: 2.125rem;
+    height: 5.875rem;
+    display: flex;
+    gap: .625rem;
+}
+
+.next__bar {
+    background-color: #B5BBC1;
+
+    &.next__bar--m {
+        width: 2.625rem;
+    }
+
+    &.next__bar--l {
+        width: 3.5rem;
+    }
+
+    &.next__bar--xl {
+        width: 6.25rem;
+    }
+}
+
+/* La copia en color: altura 0 y crece al pasar el ratón */
+.next__reveal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    background-color: var(--next-color);
+
+    & .next__bar {
+        background-color: var(--color-text);
+    }
+}
+
+.next:hover .next__reveal {
+    height: 100%;
+    border-bottom: 3px solid var(--color-text);
+    transition: height 1s linear;
+}
+
+.next:hover .next__button {
+    background-color: var(--color-text);
+    color: var(--color-background);
+}
+
+/********************** CONTACTO **********************/
+
+.contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--size-xl);
+    max-width: var(--size-canvas);
+    margin: 0 auto;
+    padding: var(--size-l) var(--size-xl) var(--size-xxl);
+}
+
+.contact__intro {
+    width: 38.75rem;
+}
+
+.contact__eyebrow {
+    display: block;
+    margin-bottom: .625rem;
+    color: var(--color-subtext);
+}
+
+.contact__text {
+    margin-top: 1.375rem;
+    color: var(--color-text-hover);
+}
+
+/* FORMULARIO */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.375rem;
+    margin-top: 2.125rem;
+}
+
+.form__row {
+    display: flex;
+    gap: var(--size-m);
+
+    & .form__field {
+        width: 50%;
+    }
+}
+
+.form__field {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+
+    & .label {
+        color: var(--color-subtext);
+    }
+}
+
+/* Campos: solo una línea abajo, sin caja */
+.form__input {
+    padding: .375rem 0;
+    border: none;
+    border-bottom: 1.5px solid var(--color-idle);
+    background-color: transparent;
+    color: var(--color-text);
+    font: var(--font-body-l);
+
+    &::placeholder {
+        color: var(--color-idle);
+    }
+
+    /* Cuando escribes dentro, la línea se pone negra */
+    &:focus {
+        outline: none;
+        border-bottom-color: var(--color-text);
+    }
+}
+
+.form__textarea {
+    resize: none;
+}
+
+/* fieldset trae un borde y márgenes por defecto: se los quito */
+.form__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+    border: none;
+
+    & legend {
+        margin-bottom: var(--size-xs);
+        color: var(--color-subtext);
+    }
+}
+
+.form__options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-xs);
+}
+
+/* El checkbox/radio real está escondido, se ve su label */
+.form__check {
+    position: absolute;
+    opacity: 0;
+}
+
+/* + significa "el label que va justo después del input" */
+.form__check:checked + .btn--chip {
+    background-color: var(--color-text);
+    color: var(--color-background);
+}
+
+.form__check:checked + .btn--color {
+    border-color: var(--color-text);
+    transform: scale(1.12);
+}
+
+.form__swatch--01 {
+    background-color: var(--color-pick-01);
+}
+
+.form__swatch--02 {
+    background-color: var(--color-pick-02);
+}
+
+.form__swatch--03 {
+    background-color: var(--color-pick-03);
+}
+
+.form__swatch--04 {
+    background-color: var(--color-pick-04);
+}
+
+.form__swatch--05 {
+    background-color: var(--color-pick-05);
+}
+
+.form__swatch--06 {
+    background-color: var(--color-pick-06);
+}
+
+.form__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--size-s);
+    margin-top: var(--size-xxs);
+}
+
+.form__hint {
+    color: var(--color-subtext);
+}
+
+/* ETIQUETA DEL PROYECTO 13 */
+
+.code-tag {
+    flex: 1;
+    max-width: 38.5rem;
+    padding: var(--size-l) 2.5rem 1.875rem;
+    border-radius: .75rem;
+    background-color: var(--color-surface);
+    box-shadow: 0 1px 0 var(--color-line);
+}
+
+.code-tag__head, .code-tag__digits {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-tag__status {
+    color: #8A9096;
+}
+
+.code-tag__bars {
+    display: flex;
+    justify-content: space-between;
+    height: 18.125rem;
+    margin-top: var(--size-l);
+}
+
+.code-tag__bar {
+    border: 2px dashed #B5BBC1;
+    border-radius: var(--radius-s);
+    transition: background-color .4s, border-color .4s;
+
+    &.code-tag__bar--xs {
+        width: .4375rem;
+    }
+
+    &.code-tag__bar--s {
+        width: .875rem;
+    }
+
+    &.code-tag__bar--m {
+        width: 1.3125rem;
+    }
+
+    &.code-tag__bar--l {
+        width: 1.75rem;
+    }
+
+    &.code-tag__bar--xl {
+        width: 2.1875rem;
+    }
+
+    &.code-tag__bar--xxl {
+        width: 2.625rem;
+    }
+}
+
+/* Al pasar por la etiqueta las barras se rellenan en gris (borrador) */
+.code-tag:hover .code-tag__bar {
+    border-style: solid;
+    border-color: var(--color-off);
+    background-color: var(--color-off);
+}
+
+.code-tag__digits {
+    margin-top: var(--size-xs);
+    font: 400 1.375rem "IBM Plex Mono", monospace;
+    letter-spacing: .12em;
+}
+
+.code-tag__count {
+    color: #8A9096;
+    letter-spacing: 0;
+}
+
+.code-tag__legend {
+    display: flex;
+    gap: .875rem;
+    margin-top: .875rem;
+}
+
+.code-tag__lines {
+    margin-top: 1.875rem;
+    border-top: 1.5px solid var(--color-text);
+}
+
+.code-tag__line {
+    display: grid;
+    grid-template-columns: 6.875rem 1fr;
+    padding: .6875rem 0;
+    border-bottom: 1px solid var(--color-surface-hover);
+
+    & dt {
+        padding-top: .1875rem;
+        color: var(--color-subtext);
+    }
+
+    & dd {
+        color: var(--color-idle);
+    }
+}
+
+.code-tag__palette {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    margin-top: var(--size-xl);
+}
+
+.code-tag__color {
+    width: .875rem;
+    height: .875rem;
+    border-radius: .1875rem;
+
+    &.code-tag__color--01 { background-color: var(--color-01); }
+    &.code-tag__color--02 { background-color: var(--color-02); }
+    &.code-tag__color--03 { background-color: var(--color-03); }
+    &.code-tag__color--04 { background-color: var(--color-04); }
+    &.code-tag__color--05 { background-color: var(--color-05); }
+    &.code-tag__color--06 { background-color: var(--color-06); }
+    &.code-tag__color--07 { background-color: var(--color-07); }
+    &.code-tag__color--08 { background-color: var(--color-08); }
+    &.code-tag__color--09 { background-color: var(--color-09); }
+    &.code-tag__color--10 { background-color: var(--color-10); }
+    &.code-tag__color--11 { background-color: var(--color-11); }
+    &.code-tag__color--12 { background-color: var(--color-12); }
+
+    /* El hueco del 13: en discontinua porque aún no tiene color */
+    &.code-tag__color--13 {
+        border: 1.5px dashed #8A9096;
+    }
+}
+
 /********************** RESPONSIVE **********************/
 
 @media (max-width: 760px) {
@@ -1294,6 +1946,93 @@ p, .body {
 
     .ticket__buttons {
         flex-direction: column;
+    }
+    /* Detalle en móvil: la columna lateral pasa arriba y deja de ser sticky */
+    .detail {
+        flex-direction: column;
+        padding: var(--size-m) var(--size-s) 0;
+    }
+
+    .detail__aside {
+        position: static;
+        width: 100%;
+    }
+
+    .detail__rail-title, .detail__rail {
+        display: none;
+    }
+
+    .detail__content {
+        padding-left: 0;
+    }
+
+    .detail__intro {
+        flex-direction: column;
+        gap: var(--size-m);
+
+        & p {
+            width: 100%;
+        }
+    }
+
+    .detail__facts {
+        width: 100%;
+    }
+
+    .detail__hero {
+        height: 15rem;
+    }
+
+    .chapter {
+        margin-top: var(--size-xl);
+    }
+
+    .chapter__images, .chapter__stats {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter__images--big .chapter__image {
+        height: 18.75rem;
+    }
+
+    .next {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: var(--size-xl);
+    }
+
+    .next__art {
+        width: 100%;
+    }
+
+    /* Contacto en móvil: formulario arriba y etiqueta debajo */
+    .contact {
+        flex-direction: column;
+        padding: var(--size-m) var(--size-s) var(--size-xl);
+    }
+
+    .contact__intro, .code-tag {
+        width: 100%;
+    }
+
+    .form__row {
+        flex-direction: column;
+
+        & .form__field {
+            width: 100%;
+        }
+    }
+
+    .code-tag {
+        padding: var(--size-m) var(--size-s);
+    }
+
+    .code-tag__bars {
+        height: 10rem;
+    }
+
+    .code-tag__palette {
+        flex-wrap: wrap;
     }
 }
 
