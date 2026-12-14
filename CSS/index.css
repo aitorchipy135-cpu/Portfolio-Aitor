@@ -338,6 +338,13 @@ p, .body {
 
 /********************** HEADER **********************/
 
+.intro {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 100svh;
+}
+
 .header {
     border-bottom: 1px solid var(--color-line);
 }
@@ -723,6 +730,7 @@ p, .body {
 .project__name {
     color: var(--color-disabled-text);
     transition: transform .35s;
+    
 }
 
 .project__category {
@@ -1180,7 +1188,7 @@ p, .body {
     }
 }
 
-/* Al pasar por el ticket el código se pinta con los 3 colores */
+/* Al pasar por el ticket se pinta con los 3 colores */
 .ticket:hover .ticket__bar--01 {
     background-color: var(--color-04);
 }
