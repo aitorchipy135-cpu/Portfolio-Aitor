@@ -1,0 +1,139 @@
+# Portfolio · Aitor Pozo
+
+Portfolio personal maquetado con **HTML y CSS** (sin frameworks), a partir del diseño de la PEC 3.
+
+> La web es gris a propósito: el color lo pone cada proyecto.
+
+- **Repositorio:** https://github.com/aitorchipy135-cpu/Portfolio-Aitor
+- **Diseño de referencia (PEC 3):** capturas en [`docs/diseno/`](docs/diseno/) y todas juntas en [`docs/diseno/diseno-portfolio.pdf`](docs/diseno/diseno-portfolio.pdf)
+
+---
+
+## Páginas maquetadas
+
+| Página | Archivo | Qué contiene |
+|---|---|---|
+| Inicio | `index.html` | Cabecera, hero con el nombre, código de barras, lista de proyectos y sección «Sobre mí» (todo en una sola página) |
+| Detalle de proyecto (×7) | `project-<nombre>.html` | Ficha del proyecto, capítulos con su peso, imágenes y enlace al siguiente proyecto |
+| Contacto | `contact.html` | Formulario «hagamos el código 08» y la etiqueta del proyecto 08 |
+
+Las 7 páginas de proyecto:
+
+| Nº | Proyecto | Archivo | Disciplina |
+|---|---|---|---|
+| 01 | Jugadores no deseados | `project-jugadores-no-deseados.html` | Editorial · 2026 |
+| 02 | App de delivery | `project-app-delivery.html` | UI · 2024 |
+| 03 | Juegaterapia | `project-juegaterapia.html` | Campaña · 2023 |
+| 04 | Sima | `project-sima.html` | Packaging · 2025 |
+| 05 | Chocolate Consum | `project-chocolate.html` | Packaging · 2023 |
+| 06 | Melones Bollo | `project-melones-bollo.html` | Branding · 2024 |
+| 07 | No te despiertes | `project-no-te-despiertes.html` | Web 3D · 2026 |
+
+## Navegación
+
+```mermaid
+flowchart TD
+    index["index.html<br/>Hero · Código de barras"]
+    lista["#projects<br/>Lista de proyectos"]
+    about["#about<br/>Sobre mí"]
+    contact["contact.html<br/>Código 08"]
+
+    index --> lista
+    index --> about
+
+    subgraph detalle["Páginas de proyecto (Siguiente →)"]
+        p1["01 · Jugadores no deseados"] --> p2["02 · App de delivery"]
+        p2 --> p3["03 · Juegaterapia"]
+        p3 --> p4["04 · Sima"]
+        p4 --> p5["05 · Chocolate Consum"]
+        p5 --> p6["06 · Melones Bollo"]
+        p6 --> p7["07 · No te despiertes"]
+        p7 --> p1
+    end
+
+    lista -->|clic en una fila| detalle
+    detalle -->|← Índice| lista
+    lista -->|¿El código 08? Hablemos| contact
+    about -->|¿Hablamos? → código 08| contact
+    index -->|grupo 08 del código| contact
+    p7 -.->|Ver la web ↗| vercel(["no-te-despiertes.vercel.app"])
+```
+
+Además, en **todas las páginas**:
+
+- La **cabecera** lleva a Proyectos (`index.html#projects`), Sobre mí (`index.html#about`) y Contacto (`contact.html`). En móvil, el menú se abre en una capa a pantalla completa (`#popup-menu`).
+- El **footer** repite la navegación y enlaza a email, LinkedIn y GitHub. «Volver arriba ↑» sube a la cabecera (`#top`).
+
+## Componentes creados
+
+Todos siguen la metodología **BEM** (bloque, `__elemento`, `--modificador`).
+
+| Componente | Clase | Dónde | Detalle |
+|---|---|---|---|
+| Botones | `.btn` | Todas | Variantes `--primary`, `--secondary`, `--link`, `--chip`, `--color`, `--selected`, `--current` y `--disabled`, con estados hover, active y disabled |
+| Cabecera | `.header` | Todas | Logo con mini código de barras, navegación y botón «Hablemos» |
+| Menú móvil | `.popup-menu` | Todas | Se abre con `:target`, sin JavaScript |
+| Intro | `.intro` | Inicio | Cabecera, hero y código de barras ocupan toda la pantalla (`min-height: 100svh`) |
+| Hero | `.hero` | Inicio | Nombre en grande, frase y estado |
+| Código de barras | `.code` | Inicio | Un grupo de barras por proyecto. Al pasar el ratón, el grupo se pinta y crece y los demás se apagan |
+| Lista de proyectos | `.projects` / `.project` | Inicio | Filas con número, nombre, categoría y mini código. Al pasar el ratón aparece una vista previa con efecto «cortina» (la foto pasa de gris a color) |
+| Sobre mí | `.about` / `.ticket` | Inicio | Polaroid con tres franjas que se colorean, y un ticket cuyas líneas despliegan su frase al pasar el ratón |
+| Detalle de proyecto | `.detail` | Proyectos | Columna lateral fija (`position: sticky`) con el índice de capítulos y ficha en `<dl>` |
+| Capítulo | `.chapter` / `.chapter-link` | Proyectos | Barra de peso que se rellena al pasar el ratón (`--chapter-weight`) e imágenes en 1, 2 o 3 columnas |
+| Siguiente proyecto | `.next` | Proyectos | Tarjeta con el mismo efecto cortina que la lista |
+| Formulario | `.form` | Contacto | Campos con línea inferior; chips (checkbox) y colores (radio) hechos con `:checked + label` |
+| Etiqueta del proyecto 08 | `.code-tag` | Contacto | Código en discontinua, datos y paleta |
+| Footer | `.footer` | Todas | Llamada a contacto, cuatro columnas de información y código de cierre con los colores de los 7 proyectos |
+
+### Organización del CSS (`css/index.css`)
+
+1. **`:root`:** todos los colores, tamaños, radios y tipografías como custom properties. Cada proyecto tiene su color (`--color-01` … `--color-07`).
+2. **Base:** reset y elementos generales.
+3. **Textos:** clases reutilizables (`.display-xl`, `.title`, `.subtitle`, `.quote`, `.body`, `.label`…).
+4. **Botones**, y después una sección por componente, en el mismo orden que la web.
+5. **Responsive:** `@media (max-width: 1024px)` para tablet y `@media (max-width: 760px)` para móvil.
+
+Las medidas están en `rem` (los `px` solo se usan en los `@media`). No hay ningún `!important` ni selectores con ID.
+
+## Cambios respecto al diseño
+
+| En el diseño | En la web | Por qué |
+|---|---|---|
+| Proyectos y Sobre mí eran páginas separadas | Son secciones de `index.html` y el menú baja hasta ellas | Navegación más rápida: casi todo en una página |
+| La home terminaba con tres enlaces (Proyectos →, Sobre mí →, Contacto →) | Se quitan; las secciones vienen justo debajo | Ya no hacen falta al estar todo en una página |
+| 12 proyectos de ejemplo y «código 13» | 7 proyectos reales y «código 08» | Se quitaron los proyectos vacíos; el siguiente proyecto, el que haríamos juntos, es el 08 |
+| «Nombre Apellido» y datos de ejemplo | Nombre, datos, textos e imágenes reales | Contenido definitivo |
+| La línea del escáner seguía al ratón (JavaScript) | Efecto «cortina» con CSS al pasar el ratón | Maquetación solo con HTML y CSS |
+| Contadores, filtros por año y «Has visto X de 12» funcionaban | Se ven, pero aún no funcionan | Necesitan JavaScript (carpeta `js/` preparada) |
+| Las franjas de la foto y las secciones del ticket se quedaban marcadas al leerlas | Se marcan solo mientras el ratón está encima | Recordar lo leído necesita JavaScript |
+| El formulario generaba el código de barras mientras escribías | Etiqueta estática con el hueco del código | Necesita JavaScript; el formulario aún no envía |
+| Detalle: el índice seguía el scroll y había un selector de proyectos de ejemplo | Índice con enlaces a cada capítulo; sin selector | Cada proyecto tiene ya su propia página |
+| Detalle: capítulos fijos (Reto, Proceso, Solución, Resultado) | Capítulos según el tipo de proyecto | Cada disciplina se cuenta mejor con sus propios pasos |
+| Sin footer | Footer en todas las páginas | Datos de contacto y navegación al final de cada página |
+| Solo escritorio y móvil | Se añade un punto de corte de tablet (1024 px) | Entre 760 y 1024 px no cabían dos columnas |
+
+## Estructura de carpetas
+
+```
+├── index.html
+├── contact.html
+├── project-*.html          (7 páginas de proyecto)
+├── css/
+│   └── index.css
+├── js/
+│   └── index.js            (preparado, aún vacío)
+├── media/
+│   ├── favicon.svg, favicon.png, apple-touch-icon.png
+│   ├── og-image.jpg        (imagen para compartir)
+│   ├── logo-code.svg
+│   ├── about/              (foto de Sobre mí)
+│   └── projects/           (portada de cada proyecto y una carpeta con su galería)
+└── docs/
+    └── diseno/             (capturas del diseño de referencia)
+```
+
+Las imágenes de foto usan `<picture>` con versiones **AVIF**, **WebP** y **JPG** de respaldo. Los SVG van con `<img>`.
+
+## SEO
+
+Cada página tiene un `title` y una `description` propios, favicon y etiquetas **Open Graph** y Twitter para que el enlace se vea bien al compartirlo. Hay un solo `h1` por página.
