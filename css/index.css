@@ -15,18 +15,13 @@
     --color-text: #15171A; /* Texto, botones, escáner */
     --color-subtext:#4E555C; /* Metadatos */
 
-    --color-01:#FF6A2B; /* WEB */
-    --color-02: #9CC9FF; /* BRANDING */
-    --color-03: #7ED6B5; /* UI */
-    --color-04: #F2C14E; /* WEB */
-    --color-05: #C79BF2; /* MOTION */
-    --color-06: #F28B9B; /* BRANDING */
-    --color-07: #5FB3A9; /* UI */
-    --color-08: #B8D86B; /* WEB */
-    --color-09: #8FA6F7; /* Ilustration */
-    --color-10: #F4A261; /* Motion */
-    --color-11: #6FC3E8; /* Web */
-    --color-12: #D9A0C9; /* UI */
+    --color-01: #FF6A2B; /* Jugadores no deseados */
+    --color-02: #9CC9FF; /* App de delivery */
+    --color-03: #7ED6B5; /* Juegaterapia */
+    --color-04: #F2C14E; /* Sima */
+    --color-05: #C79BF2; /* Chocolate Consum */
+    --color-06: #F28B9B; /* Melones Bollo */
+    --color-07: #5FB3A9; /* No te despiertes */
 
     /* Colores de los estados de los botones */
     --color-text-hover: #2B2F34; /* Fondo del botón primario en hover */
@@ -34,7 +29,7 @@
     --color-text-active: #000000; /* Fondo del botón primario al pulsarlo */
     --color-disabled-text: #646B71; /* Texto del botón primario desactivado */
 
-    /* Colores para elegir en contacto (el del proyecto 13) */
+    /* Colores para elegir en contacto (el del proyecto 08) */
     --color-pick-01: #FF3D7F;
     --color-pick-02: #3D5AFE;
     --color-pick-03: #00C2A8;
@@ -536,11 +531,6 @@ p, .body {
     &.code__group--05 { --group-color: var(--color-05); }
     &.code__group--06 { --group-color: var(--color-06); }
     &.code__group--07 { --group-color: var(--color-07); }
-    &.code__group--08 { --group-color: var(--color-08); }
-    &.code__group--09 { --group-color: var(--color-09); }
-    &.code__group--10 { --group-color: var(--color-10); }
-    &.code__group--11 { --group-color: var(--color-11); }
-    &.code__group--12 { --group-color: var(--color-12); }
 }
 
 .code__bar {
@@ -566,8 +556,8 @@ p, .body {
     transition: color .3s;
 }
 
-/* El 13 es el proyecto que aún no existe: solo contorno */
-.code__group--13 .code__bar {
+/* El 08 es el proyecto que aún no existe: solo contorno */
+.code__group--new .code__bar {
     background-color: transparent;
     border: .09375rem dashed var(--color-disabled-text);
 }
@@ -601,13 +591,13 @@ p, .body {
     color: var(--color-text);
 }
 
-/* El 13 no tiene relleno, así que lo dejo transparente */
-.code__bars:hover .code__group--13 .code__bar {
+/* El 08 no tiene relleno, así que lo dejo transparente */
+.code__bars:hover .code__group--new .code__bar {
     background-color: transparent;
 }
 
-/* 3. El 13 se marca en negro al pasar por encima */
-.code__group--13:hover .code__bar {
+/* 3. El 08 se marca en negro al pasar por encima */
+.code__group--new:hover .code__bar {
     border-color: var(--color-text);
 }
 
@@ -744,11 +734,6 @@ p, .body {
     &.project--05 { --project-color: var(--color-05); }
     &.project--06 { --project-color: var(--color-06); }
     &.project--07 { --project-color: var(--color-07); }
-    &.project--08 { --project-color: var(--color-08); }
-    &.project--09 { --project-color: var(--color-09); }
-    &.project--10 { --project-color: var(--color-10); }
-    &.project--11 { --project-color: var(--color-11); }
-    &.project--12 { --project-color: var(--color-12); }
 }
 
 .project__name {
@@ -1857,7 +1842,7 @@ p, .body {
     color: var(--color-subtext);
 }
 
-/* ETIQUETA DEL PROYECTO 13 */
+/* ETIQUETA DEL PROYECTO 08 */
 
 .code-tag {
     flex: 1;
@@ -1979,16 +1964,164 @@ p, .body {
     &.code-tag__color--05 { background-color: var(--color-05); }
     &.code-tag__color--06 { background-color: var(--color-06); }
     &.code-tag__color--07 { background-color: var(--color-07); }
-    &.code-tag__color--08 { background-color: var(--color-08); }
-    &.code-tag__color--09 { background-color: var(--color-09); }
-    &.code-tag__color--10 { background-color: var(--color-10); }
-    &.code-tag__color--11 { background-color: var(--color-11); }
-    &.code-tag__color--12 { background-color: var(--color-12); }
 
-    /* El hueco del 13: en discontinua porque aún no tiene color */
-    &.code-tag__color--13 {
+    /* El hueco del 08: en discontinua porque aún no tiene color */
+    &.code-tag__color--new {
         border: .09375rem dashed var(--color-dash);
     }
+}
+
+/********************** FOOTER **********************/
+
+/* La línea de arriba ocupa todo el ancho, el contenido se queda centrado */
+.footer {
+    border-top: .0625rem solid var(--color-line);
+}
+
+.footer__block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xl);
+    max-width: var(--size-canvas);
+    margin: 0 auto;
+    padding: var(--size-xl) var(--size-xl) var(--size-l);
+}
+
+.footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--size-l);
+}
+
+.footer__eyebrow {
+    display: block;
+    margin-bottom: var(--size-xs);
+    color: var(--color-subtext);
+}
+
+.footer__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--size-s);
+}
+
+/* Email grande con subrayado al pasar el ratón */
+.footer__mail {
+    border-bottom: .125rem solid transparent;
+    transition: border-color .2s;
+
+    &:hover {
+        border-bottom-color: var(--color-text);
+    }
+}
+
+/* Cuatro columnas con grid; en móvil pasan a dos y luego a una */
+.footer__columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: var(--size-l);
+    padding-top: var(--size-m);
+    border-top: .09375rem dashed var(--color-dash);
+}
+
+.footer__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+
+    & p {
+        color: var(--color-subtext);
+    }
+}
+
+.footer__label {
+    color: var(--color-subtext);
+}
+
+.footer__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    list-style: none;
+}
+
+/* CÓDIGO DE CIERRE: una barra por proyecto, como en la hero */
+.footer__code {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--size-xs);
+    height: 3.5rem;
+}
+
+.footer__bar {
+    height: 2.5rem;
+    background-color: var(--color-off);
+    transition: height .3s, background-color .4s;
+
+    /* El grosor es cuánto crece cada barra para llenar el ancho */
+    &.footer__bar--s {
+        flex: 1;
+    }
+
+    &.footer__bar--m {
+        flex: 2;
+    }
+
+    &.footer__bar--l {
+        flex: 3;
+    }
+
+    &.footer__bar--01 { --bar-color: var(--color-01); }
+    &.footer__bar--02 { --bar-color: var(--color-02); }
+    &.footer__bar--03 { --bar-color: var(--color-03); }
+    &.footer__bar--04 { --bar-color: var(--color-04); }
+    &.footer__bar--05 { --bar-color: var(--color-05); }
+    &.footer__bar--06 { --bar-color: var(--color-06); }
+    &.footer__bar--07 { --bar-color: var(--color-07); }
+
+    /* El 08 aún no existe: solo el contorno */
+    &.footer__bar--new {
+        border: .09375rem dashed var(--color-dash);
+        background-color: transparent;
+    }
+}
+
+/* Al pasar por el código, cada barra toma su color y crece */
+.footer__code:hover .footer__bar {
+    height: 3.5rem;
+    background-color: var(--bar-color);
+}
+
+.footer__code:hover .footer__bar--new {
+    background-color: transparent;
+    border-color: var(--color-text);
+}
+
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--size-s);
+    color: var(--color-subtext);
+}
+
+.footer__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--size-s);
+    color: var(--color-text);
+    font: var(--font-label);
+    font-weight: 500;
+    font-size: .875rem;
+    text-decoration: none;
+}
+
+.footer__icon {
+    height: 1.125rem;
 }
 
 /********************** RESPONSIVE **********************/
@@ -2000,7 +2133,11 @@ p, .body {
         overflow-x: auto;
     }
 
-    /* Proyectos: solo la lista, sin panel ni vista previa */
+    /* Proyectos: el título puede bajar de línea y sin panel ni vista previa */
+    .projects__heading {
+        flex-wrap: wrap;
+    }
+
     .projects__panel, .project__preview {
         display: none;
     }
@@ -2052,6 +2189,11 @@ p, .body {
 
     .detail__facts {
         width: 100%;
+    }
+
+    /* Footer: dos columnas de información */
+    .footer__columns {
+        grid-template-columns: 1fr 1fr;
     }
 
     /* Contacto: formulario arriba y etiqueta debajo */
@@ -2196,6 +2338,23 @@ p, .body {
 
     .code-tag__palette {
         flex-wrap: wrap;
+    }
+    /* Footer en móvil: todo en una columna */
+    .footer__block {
+        padding: var(--size-l) var(--size-s);
+    }
+
+    .footer__actions {
+        align-items: flex-start;
+    }
+
+    .footer__columns {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 
