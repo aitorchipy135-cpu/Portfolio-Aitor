@@ -10,7 +10,8 @@
     --color-surface: #F4F5F6; /* Tarjetas y etiquetas */
     --color-line: #C9CED3; /* Bordes y divisores */
     --color-off: #C3C9CE; /* Lo que aún no se ha leído */
-    --color-idle:#A4AAB0; /* Placeholder, /12 */
+    --color-idle:#A4AAB0; /* Botones desactivados y líneas */
+    --color-muted: #646B71; /* Texto secundario suave (contraste 4.5:1 sobre el fondo) */
     --color-text: #15171A; /* Texto, botones, escáner */
     --color-subtext:#4E555C; /* Metadatos */
 
@@ -40,6 +41,23 @@
     --color-pick-04: #FFC800;
     --color-pick-05: #8C52FF;
     --color-pick-06: #FF5A36;
+
+    /* Colores de detalle (sombras, celo, bordes discontinuos) */
+    --color-white: #FFFFFF; /* Texto sobre la foto */
+    --color-white-soft: rgba(255, 255, 255, .75); /* Líneas entre franjas de la foto */
+    --color-paper-soft: rgba(250, 250, 248, .85); /* Etiquetas sobre la foto */
+    --color-tape: rgba(195, 201, 206, .8); /* Celo de la polaroid */
+    --color-dash: #8A9096; /* Bordes discontinuos */
+    --color-ghost: #B5BBC1; /* Barras en gris del siguiente proyecto */
+    --color-hover-soft: rgba(21, 23, 26, .04); /* Fondo muy suave al pasar el ratón */
+    --color-shadow-s: rgba(21, 23, 26, .06); /* Sombras */
+    --color-shadow-m: rgba(21, 23, 26, .08);
+    --color-shadow-l: rgba(21, 23, 26, .10);
+
+    /* Colores de las secciones de Sobre mí con transparencia (subrayado) */
+    --color-03-light: #7ED6B566;
+    --color-04-light: #F2C14E66;
+    --color-06-light: #F28B9B66;
 
     /* Ancho máximo de la web (1440px) */
     --size-canvas: 90rem;
@@ -197,13 +215,13 @@ p, .body {
 
         &:hover {
             background-color: var(--color-text-hover);
-            box-shadow: 0 0 0 3px var(--color-off);
+            box-shadow: 0 0 0 .1875rem var(--color-off);
         }
 
         &:active {
             background-color: var(--color-text-active);
             box-shadow: none;
-            transform: translateY(1px);
+            transform: translateY(.0625rem);
         }
 
         &:disabled, &.btn--disabled {
@@ -215,7 +233,7 @@ p, .body {
     &.btn--secondary {
         background-color: transparent;
         color: var(--color-text);
-        border: 1.5px solid var(--color-text);
+        border: .09375rem solid var(--color-text);
 
         &:hover {
             background-color: var(--color-surface-hover);
@@ -238,7 +256,7 @@ p, .body {
         min-height: auto;
         background-color: transparent;
         color: var(--color-text);
-        border: 1.5px solid var(--color-text);
+        border: .09375rem solid var(--color-text);
         border-radius: var(--radius-xl);
         font: var(--font-label);
 
@@ -265,12 +283,12 @@ p, .body {
     }
 
     &.btn--link {
-        padding: 0 0 3px;
+        padding: 0 0 .1875rem;
         min-height: auto;
         background-color: transparent;
         color: var(--color-text);
         border-radius: 0;
-        border-bottom: 2px solid transparent;
+        border-bottom: .125rem solid transparent;
         font-weight: 800;
 
         &:hover {
@@ -284,7 +302,7 @@ p, .body {
 
         &:active {
             border-bottom-color: var(--color-text);
-            transform: translateX(4px);
+            transform: translateX(.25rem);
         }
 
         &:disabled, &.btn--disabled {
@@ -299,8 +317,8 @@ p, .body {
         min-height: auto;
         padding: 0;
         border-radius: var(--radius-circle);
-        border: 3px solid transparent;
-        box-shadow: inset 0 0 0 3px var(--color-surface);
+        border: .1875rem solid transparent;
+        box-shadow: inset 0 0 0 .1875rem var(--color-surface);
 
         &:hover {
             border-color: var(--color-idle);
@@ -336,17 +354,21 @@ p, .body {
     }
 }
 
-/********************** HEADER **********************/
+/********************** INTRO **********************/
 
+/* Caja que envuelve cabecera, hero y código de barras.
+   min-height: 100vh = como mínimo, el alto de la pantalla */
 .intro {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    min-width: 100svh;
+    min-height: 100svh; /* en móvil, sin contar la barra del navegador */
 }
 
+/********************** HEADER **********************/
+
 .header {
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: .0625rem solid var(--color-line);
 }
 
 .header__block {
@@ -428,6 +450,7 @@ p, .body {
 }
 
 .hero {
+    width: 100%;
     max-width: var(--size-canvas);
     margin: 0 auto;
     padding: var(--size-xl) var(--size-xl) 0;
@@ -456,9 +479,10 @@ p, .body {
 /********************** CÓDIGO DE BARRAS **********************/
 
 .code {
+    width: 100%;
     max-width: var(--size-canvas);
-    margin: 0 auto;
-    padding: var(--size-xxl) var(--size-xl) 0;
+    margin: auto auto 0; /* margin-top: auto lo empuja abajo del todo */
+    padding: var(--size-xxl) var(--size-xl) var(--size-l);
 }
 
 .code__head, .code__foot {
@@ -488,7 +512,7 @@ p, .body {
     margin: 0 auto;
 }
 
-/* Separación entre proyectos: 7px a cada lado */
+/* Separación entre proyectos: .4375rem a cada lado */
 .code__group, .code__guard {
     padding: 0 var(--group-gap);
 }
@@ -545,7 +569,7 @@ p, .body {
 /* El 13 es el proyecto que aún no existe: solo contorno */
 .code__group--13 .code__bar {
     background-color: transparent;
-    border: 1.5px dashed var(--color-disabled-text);
+    border: .09375rem dashed var(--color-disabled-text);
 }
 
 /* INTERACCIÓN */
@@ -565,7 +589,7 @@ p, .body {
 }
 
 .code__bars:hover .code__group .code__num {
-    color: var(--color-idle);
+    color: var(--color-muted);
 }
 
 /* ...menos el que tiene el ratón encima, que recupera su color */
@@ -619,7 +643,7 @@ p, .body {
 }
 
 .projects__total {
-    color: var(--color-idle);
+    color: var(--color-muted);
 }
 
 .projects__tools {
@@ -662,7 +686,7 @@ p, .body {
 
 .projects__list {
     width: 50%;
-    border-top: 1.5px solid var(--color-text);
+    border-top: .09375rem solid var(--color-text);
 }
 
 .projects__panel {
@@ -697,7 +721,7 @@ p, .body {
     gap: var(--size-s);
     margin-top: var(--size-l);
     padding-top: var(--size-s);
-    border-top: 1px solid var(--color-line);
+    border-top: .0625rem solid var(--color-line);
 }
 
 .projects__note {
@@ -710,8 +734,8 @@ p, .body {
     display: grid;
     grid-template-columns: 3.25rem 1fr 10.625rem 6rem;
     align-items: center;
-    height: 2.875rem;
-    border-bottom: 1px solid var(--color-line);
+    min-height: 2.875rem;
+    border-bottom: .0625rem solid var(--color-line);
 
     &.project--01 { --project-color: var(--color-01); }
     &.project--02 { --project-color: var(--color-02); }
@@ -803,7 +827,7 @@ p, .body {
     width: 100%;
     height: 0;
     overflow: hidden;
-    border-bottom: 3px solid var(--color-text);
+    border-bottom: .1875rem solid var(--color-text);
 }
 
 .project__info {
@@ -825,7 +849,7 @@ p, .body {
 .project:hover .project__name {
     color: var(--color-text);
     font-weight: 800;
-    transform: translateX(10px);
+    transform: translateX(.625rem);
 }
 
 /* 2. El mini código se estira y coge el color del proyecto */
@@ -868,7 +892,7 @@ p, .body {
     display: flex;
     flex-direction: column;
     gap: var(--size-xs);
-    width: 31.25rem;
+    width: 36rem;
 }
 
 .about__quote {
@@ -886,10 +910,10 @@ p, .body {
     width: 25rem;
     margin: var(--size-xl) 0 0 2.875rem;
     padding: 1.25rem 1.25rem 0;
-    height: 32.5rem;
+    min-height: 32.5rem;
     background-color: var(--color-paper);
     transform: rotate(-4deg);
-    box-shadow: 0 2px 0 rgba(21, 23, 26, .06), 0 18px 30px rgba(21, 23, 26, .10);
+    box-shadow: 0 .125rem 0 var(--color-shadow-s), 0 1.125rem 1.875rem var(--color-shadow-l);
 }
 
 /* Celo de arriba */
@@ -900,7 +924,7 @@ p, .body {
     margin-left: -2.1875rem;
     width: 4.375rem;
     height: 1.75rem;
-    background-color: rgba(195, 201, 206, .8);
+    background-color: var(--color-tape);
     transform: rotate(3deg);
 }
 
@@ -935,7 +959,7 @@ p, .body {
     }
 }
 
-/* Franjas de la foto (420px / 3 = 140px cada una) */
+/* Franjas de la foto (26.25rem / 3 = 8.75rem cada una) */
 .about__zone {
     position: relative;
     height: 8.75rem;
@@ -946,12 +970,12 @@ p, .body {
 
     &.about__zone--02 {
         --zone-color: var(--color-03);
-        border-top: 1.5px dashed rgba(255, 255, 255, .75);
+        border-top: .09375rem dashed var(--color-white-soft);
     }
 
     &.about__zone--03 {
         --zone-color: var(--color-06);
-        border-top: 1.5px dashed rgba(255, 255, 255, .75);
+        border-top: .09375rem dashed var(--color-white-soft);
     }
 }
 
@@ -972,7 +996,7 @@ p, .body {
     z-index: 1;
     padding: .1875rem var(--size-xs);
     border-radius: .1875rem;
-    background-color: rgba(250, 250, 248, .85);
+    background-color: var(--color-paper-soft);
     transition: background-color .6s;
 }
 
@@ -980,7 +1004,7 @@ p, .body {
     position: absolute;
     left: .875rem;
     bottom: .75rem;
-    color: #FFFFFF;
+    color: var(--color-white);
 }
 
 .about__caption {
@@ -997,7 +1021,7 @@ p, .body {
 /* Interacción de la foto: al pasar por una franja se pinta */
 .about__zone:hover .about__reveal {
     height: 100%;
-    border-bottom: 2px solid var(--color-text);
+    border-bottom: .125rem solid var(--color-text);
     transition: height .6s linear;
 }
 
@@ -1016,7 +1040,7 @@ p, .body {
     font: var(--font-label);
     text-transform: uppercase;
     transform: rotate(1.2deg);
-    box-shadow: 0 2px 0 rgba(21, 23, 26, .06), 0 18px 30px rgba(21, 23, 26, .08);
+    box-shadow: 0 .125rem 0 var(--color-shadow-s), 0 1.125rem 1.875rem var(--color-shadow-m);
 }
 
 .ticket__head {
@@ -1034,7 +1058,7 @@ p, .body {
 /* Línea discontinua que separa las partes */
 .ticket__divider {
     margin: var(--size-s) 0 .375rem;
-    border-top: 1.5px dashed #8A9096;
+    border-top: .09375rem dashed var(--color-dash);
 }
 
 /* Cada sección tiene su color, el mismo que su franja de la foto */
@@ -1047,17 +1071,17 @@ p, .body {
 
     &.ticket__section--01 {
         --zone-color: var(--color-04);
-        --zone-light: #F2C14E66;
+        --zone-light: var(--color-04-light);
     }
 
     &.ticket__section--02 {
         --zone-color: var(--color-03);
-        --zone-light: #7ED6B566;
+        --zone-light: var(--color-03-light);
     }
 
     &.ticket__section--03 {
         --zone-color: var(--color-06);
-        --zone-light: #F28B9B66;
+        --zone-light: var(--color-06-light);
     }
 }
 
@@ -1090,9 +1114,9 @@ p, .body {
 .ticket__dots {
     flex: 1;
     position: relative;
-    top: -3px;
+    top: -.1875rem;
     margin: 0 var(--size-xs);
-    border-bottom: 1px dotted var(--color-idle);
+    border-bottom: .0625rem dotted var(--color-idle);
 }
 
 .ticket__value {
@@ -1112,7 +1136,7 @@ p, .body {
 
 /* Interacción del ticket */
 .ticket__section:hover {
-    background-color: rgba(21, 23, 26, .04);
+    background-color: var(--color-hover-soft);
     border-left-color: var(--zone-color);
 }
 
@@ -1158,7 +1182,7 @@ p, .body {
 .ticket__bars {
     display: flex;
     align-items: flex-start;
-    gap: 2px;
+    gap: .125rem;
     height: 4rem;
 }
 
@@ -1168,19 +1192,19 @@ p, .body {
     transition: background-color .8s;
 
     &.ticket__bar--xs {
-        width: 2px;
+        width: .125rem;
     }
 
     &.ticket__bar--s {
-        width: 4px;
+        width: .25rem;
     }
 
     &.ticket__bar--m {
-        width: 6px;
+        width: .375rem;
     }
 
     &.ticket__bar--l {
-        width: 8px;
+        width: .5rem;
     }
 
     &.ticket__bar--tall {
@@ -1225,8 +1249,8 @@ p, .body {
     right: 0;
     bottom: -0.625rem;
     height: .625rem;
-    background: linear-gradient(135deg, var(--color-paper) 33%, transparent 33%) 0 0 / 14px 10px repeat-x,
-        linear-gradient(225deg, var(--color-paper) 33%, transparent 33%) 0 0 / 14px 10px repeat-x;
+    background: linear-gradient(135deg, var(--color-paper) 33%, transparent 33%) 0 0 / .875rem .625rem repeat-x,
+        linear-gradient(225deg, var(--color-paper) 33%, transparent 33%) 0 0 / .875rem .625rem repeat-x;
 }
 
 /********************** DETALLE DE PROYECTO **********************/
@@ -1300,7 +1324,7 @@ p, .body {
 
 .detail__bars {
     display: flex;
-    gap: 3px;
+    gap: .1875rem;
 }
 
 .detail__bar {
@@ -1308,15 +1332,15 @@ p, .body {
     background-color: var(--project-color);
 
     &.detail__bar--s {
-        width: 2px;
+        width: .125rem;
     }
 
     &.detail__bar--m {
-        width: 5px;
+        width: .3125rem;
     }
 
     &.detail__bar--l {
-        width: 6px;
+        width: .375rem;
     }
 }
 
@@ -1409,7 +1433,7 @@ p, .body {
     gap: 1.125rem var(--size-m);
     width: 50%;
     padding-top: .875rem;
-    border-top: 1.5px solid var(--color-text);
+    border-top: .09375rem solid var(--color-text);
 }
 
 .detail__fact {
@@ -1556,7 +1580,7 @@ p, .body {
     flex-direction: column;
     gap: .375rem;
     padding-top: .875rem;
-    border-top: 1.5px solid var(--color-text);
+    border-top: .09375rem solid var(--color-text);
 
     & .label {
         color: var(--color-subtext);
@@ -1572,7 +1596,7 @@ p, .body {
     gap: var(--size-l);
     margin-top: var(--size-xxl);
     padding: 1.75rem 0 6.25rem;
-    border-top: 1.5px solid var(--color-text);
+    border-top: .09375rem solid var(--color-text);
     color: var(--color-text);
     text-decoration: none;
 
@@ -1641,7 +1665,7 @@ p, .body {
 }
 
 .next__bar {
-    background-color: #B5BBC1;
+    background-color: var(--color-ghost);
 
     &.next__bar--m {
         width: 2.625rem;
@@ -1673,7 +1697,7 @@ p, .body {
 
 .next:hover .next__reveal {
     height: 100%;
-    border-bottom: 3px solid var(--color-text);
+    border-bottom: .1875rem solid var(--color-text);
     transition: height 1s linear;
 }
 
@@ -1741,13 +1765,13 @@ p, .body {
 .form__input {
     padding: .375rem 0;
     border: none;
-    border-bottom: 1.5px solid var(--color-idle);
+    border-bottom: .09375rem solid var(--color-idle);
     background-color: transparent;
     color: var(--color-text);
     font: var(--font-body-l);
 
     &::placeholder {
-        color: var(--color-idle);
+        color: var(--color-muted);
     }
 
     /* Cuando escribes dentro, la línea se pone negra */
@@ -1841,7 +1865,7 @@ p, .body {
     padding: var(--size-l) 2.5rem 1.875rem;
     border-radius: .75rem;
     background-color: var(--color-surface);
-    box-shadow: 0 1px 0 var(--color-line);
+    box-shadow: 0 .0625rem 0 var(--color-line);
 }
 
 .code-tag__head, .code-tag__digits {
@@ -1851,7 +1875,7 @@ p, .body {
 }
 
 .code-tag__status {
-    color: #8A9096;
+    color: var(--color-muted);
 }
 
 .code-tag__bars {
@@ -1862,7 +1886,7 @@ p, .body {
 }
 
 .code-tag__bar {
-    border: 2px dashed #B5BBC1;
+    border: .125rem dashed var(--color-ghost);
     border-radius: var(--radius-s);
     transition: background-color .4s, border-color .4s;
 
@@ -1905,7 +1929,7 @@ p, .body {
 }
 
 .code-tag__count {
-    color: #8A9096;
+    color: var(--color-muted);
     letter-spacing: 0;
 }
 
@@ -1917,14 +1941,14 @@ p, .body {
 
 .code-tag__lines {
     margin-top: 1.875rem;
-    border-top: 1.5px solid var(--color-text);
+    border-top: .09375rem solid var(--color-text);
 }
 
 .code-tag__line {
     display: grid;
     grid-template-columns: 6.875rem 1fr;
     padding: .6875rem 0;
-    border-bottom: 1px solid var(--color-surface-hover);
+    border-bottom: .0625rem solid var(--color-surface-hover);
 
     & dt {
         padding-top: .1875rem;
@@ -1932,7 +1956,7 @@ p, .body {
     }
 
     & dd {
-        color: var(--color-idle);
+        color: var(--color-muted);
     }
 }
 
@@ -1963,11 +1987,83 @@ p, .body {
 
     /* El hueco del 13: en discontinua porque aún no tiene color */
     &.code-tag__color--13 {
-        border: 1.5px dashed #8A9096;
+        border: .09375rem dashed var(--color-dash);
     }
 }
 
 /********************** RESPONSIVE **********************/
+
+/* TABLET: entre 760 y 1024px no caben dos columnas */
+@media (max-width: 1024px) {
+    /* El código de barras se puede deslizar si no cabe */
+    .code__bars {
+        overflow-x: auto;
+    }
+
+    /* Proyectos: solo la lista, sin panel ni vista previa */
+    .projects__panel, .project__preview {
+        display: none;
+    }
+
+    .projects__list {
+        width: 100%;
+    }
+
+    /* Sobre mí: la polaroid arriba y el ticket debajo */
+    .about__block {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .about__intro {
+        width: 100%;
+    }
+
+    .ticket {
+        margin: var(--size-l) 0 0;
+    }
+
+    /* Detalle: la columna lateral pasa arriba y deja de ser sticky */
+    .detail {
+        flex-direction: column;
+    }
+
+    .detail__aside {
+        position: static;
+        width: 100%;
+    }
+
+    .detail__rail-title, .detail__rail {
+        display: none;
+    }
+
+    .detail__content {
+        padding-left: 0;
+    }
+
+    .detail__intro {
+        flex-direction: column;
+        gap: var(--size-m);
+
+        & p {
+            width: 100%;
+        }
+    }
+
+    .detail__facts {
+        width: 100%;
+    }
+
+    /* Contacto: formulario arriba y etiqueta debajo */
+    .contact {
+        flex-direction: column;
+    }
+
+    .contact__intro, .code-tag {
+        width: 100%;
+        max-width: none;
+    }
+}
 
 @media (max-width: 760px) {
     .header__block {
@@ -1987,21 +2083,13 @@ p, .body {
         padding: var(--size-xl) var(--size-s) 0;
     }
 
-    .code__bars {
-        overflow-x: auto;
-    }
-
-    /* Proyectos en móvil: solo la lista, sin panel ni vista previa */
+    /* Proyectos en móvil: sin la columna de categoría */
     .projects {
         padding: var(--size-xl) var(--size-s);
     }
 
-    .projects__panel, .project__preview, .project__category {
+    .project__category {
         display: none;
-    }
-
-    .projects__list {
-        width: 100%;
     }
 
     .projects__heading, .projects__filters {
@@ -2035,7 +2123,7 @@ p, .body {
     .about__polaroid {
         width: 90%;
         max-width: 25rem;
-        height: auto;
+        min-height: auto;
         margin: var(--size-l) auto 0;
         padding-bottom: var(--size-s);
     }
@@ -2051,34 +2139,12 @@ p, .body {
     }
     /* Detalle en móvil: la columna lateral pasa arriba y deja de ser sticky */
     .detail {
-        flex-direction: column;
         padding: var(--size-m) var(--size-s) 0;
     }
 
-    .detail__aside {
-        position: static;
-        width: 100%;
-    }
-
-    .detail__rail-title, .detail__rail {
-        display: none;
-    }
-
-    .detail__content {
-        padding-left: 0;
-    }
-
-    .detail__intro {
-        flex-direction: column;
-        gap: var(--size-m);
-
-        & p {
-            width: 100%;
-        }
-    }
-
-    .detail__facts {
-        width: 100%;
+    /* El título más pequeño para que quepan palabras largas como "Juegaterapia" */
+    .detail__content h1 {
+        font: var(--font-display-l);
     }
 
     .detail__hero {
@@ -2109,12 +2175,7 @@ p, .body {
 
     /* Contacto en móvil: formulario arriba y etiqueta debajo */
     .contact {
-        flex-direction: column;
         padding: var(--size-m) var(--size-s) var(--size-xl);
-    }
-
-    .contact__intro, .code-tag {
-        width: 100%;
     }
 
     .form__row {
