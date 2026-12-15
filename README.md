@@ -4,6 +4,7 @@ Portfolio personal maquetado con **HTML y CSS** (sin frameworks), a partir del d
 
 > La web es gris a propósito: el color lo pone cada proyecto.
 
+- **Web publicada:** https://portfolio-aitor.vercel.app (Vercel, se actualiza con cada cambio en `main`)
 - **Repositorio:** https://github.com/aitorchipy135-cpu/Portfolio-Aitor
 - **Diseño de referencia (PEC 3):** capturas en [`docs/diseno/`](docs/diseno/) y todas juntas en [`docs/diseno/diseno-portfolio.pdf`](docs/diseno/diseno-portfolio.pdf)
 
@@ -133,6 +134,8 @@ Las medidas están en `rem` (los `px` solo se usan en los `@media`). No hay ning
 ```
 
 Las imágenes de foto usan `<picture>` con versiones **AVIF**, **WebP** y **JPG** de respaldo. Los SVG van con `<img>`.
+
+Los iconos (menú, cerrar, flechas, infinito…) son de **[Remix Icon](https://remixicon.com/)** 4.9.1, cargado desde jsDelivr: `<i class="ri-arrow-right-line" aria-hidden="true"></i>`. Los que solo decoran llevan `aria-hidden="true"`.
 
 ## SEO
 
