@@ -629,7 +629,16 @@ p, .body {
     width: 9.375rem;
     height: .625rem;
     border-radius: var(--radius-l);
+    overflow: hidden;
     background-color: var(--color-line);
+}
+
+/* Relleno de la barra: el JavaScript le cambia el ancho según los proyectos vistos */
+.projects__counter-fill {
+    width: 0;
+    height: 100%;
+    background-color: var(--color-text);
+    transition: width .6s;
 }
 
 .projects__total {
@@ -666,6 +675,40 @@ p, .body {
     width: .375rem;
     height: 1.875rem;
     background-color: var(--color-off);
+    transition: background-color .4s;
+
+    &.projects__seen-bar--01 {
+        --bar-color: var(--color-01);
+    }
+
+    &.projects__seen-bar--02 {
+        --bar-color: var(--color-02);
+    }
+
+    &.projects__seen-bar--03 {
+        --bar-color: var(--color-03);
+    }
+
+    &.projects__seen-bar--04 {
+        --bar-color: var(--color-04);
+    }
+
+    &.projects__seen-bar--05 {
+        --bar-color: var(--color-05);
+    }
+
+    &.projects__seen-bar--06 {
+        --bar-color: var(--color-06);
+    }
+
+    &.projects__seen-bar--07 {
+        --bar-color: var(--color-07);
+    }
+
+    /* Proyecto visto: la barra toma su color (la clase la pone el JavaScript) */
+    &.projects__seen-bar--seen {
+        background-color: var(--bar-color);
+    }
 }
 
 /* Lista a la izquierda y panel a la derecha */
@@ -856,6 +899,15 @@ p, .body {
 .project:hover .project__reveal {
     height: 100%;
     transition: height 1.2s linear;
+}
+
+/* Proyecto visto (la clase project--seen la pone el JavaScript) */
+.project--seen .project__name {
+    color: var(--color-text);
+}
+
+.project--seen .project__bar {
+    background-color: var(--project-color);
 }
 
 /********************** SOBRE MÍ **********************/
