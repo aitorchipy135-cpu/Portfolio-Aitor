@@ -96,6 +96,59 @@ Todos siguen la metodología **BEM** (bloque, `__elemento`, `--modificador`).
 
 Las medidas están en `rem` (los `px` solo se usan en los `@media`). No hay ningún `!important` ni selectores con ID.
 
+## JavaScript (PEC 05)
+
+Todo el JavaScript está en un solo archivo externo, `js/index.js`, enlazado en las 9 páginas con `defer`. No hay ningún `onclick` en el HTML: todos los eventos se añaden con `addEventListener`.
+
+### Interacciones
+
+| # | Interacción | Dónde aparece | Cómo funciona |
+|---|---|---|---|
+| 1 | **Hora en tiempo real** | Inicio (hero: «Valencia · 17:42:05 · Disponible…») | `new Date()` + `toLocaleTimeString` con la zona `Europe/Madrid`; se escribe con `textContent` y se repite cada segundo con `setInterval` |
+| 2 | **Proyectos vistos** y botón **Reiniciar** | Se apunta en las 7 páginas de proyecto y se muestra en el inicio | Cada página de proyecto guarda su número en `localStorage` (como texto, con `JSON.stringify`). El inicio lee la lista (`JSON.parse`), escribe «Has visto X de 7» y el número grande, rellena la barra y pone en color las filas y barritas vistas con `classList.add`. «Reiniciar» (evento `click`) borra la lista y recarga la página |
+| 3 | **Menú móvil** | Las 9 páginas, en pantallas de menos de 760 px | `click` en ☰ añade la clase `popup-menu--open`; la X o cualquier enlace del menú la quitan |
+| 4 | **Filtros por año** | Inicio, lista de proyectos | `click` en un año: marca ese botón (`btn--selected`) y recorre las filas comparando su `data-year`; las de otro año reciben `project--hidden` |
+| 5 | **Acordeón del ticket** | Inicio, Sobre mí | `click` en una línea del ticket alterna la clase `ticket__line--open` con `classList.toggle` y despliega su frase |
+
+### Cómo se reparten el trabajo HTML, CSS y JS
+
+- **HTML:** pone los «ganchos»: ids (`hero-time`, `seen-count`, `menu-open`…) y atributos `data-` (`data-project`, `data-year`).
+- **CSS:** decide cómo se ve cada estado con clases modificador (`project--seen`, `project--hidden`, `popup-menu--open`, `ticket__line--open`).
+- **JS:** solo escucha eventos, guarda datos y pone o quita esas clases. Nunca da estilos directamente, salvo el ancho de la barra del contador.
+
+### Flujo de las interacciones
+
+```mermaid
+flowchart TD
+    carga([Se carga una página]) --> hora{¿Hay #hero-time?}
+    hora -->|sí, inicio| reloj[Escribe la hora y la repite cada segundo]
+    carga --> proyecto{¿Es una página de proyecto?}
+    proyecto -->|sí| guardar[Añade su número a seenProjects en localStorage]
+    carga --> inicio{¿Hay #seen-count?}
+    inicio -->|sí, inicio| pintar[Lee la lista y pinta contador, barra, filas y barritas]
+    pintar --> reiniciar[[clic en Reiniciar]] --> borrar[Borra la lista y recarga]
+
+    menu[[clic en ☰]] --> abierto[Añade popup-menu--open]
+    cerrar[[clic en X o en un enlace]] --> cerrado[Quita popup-menu--open]
+
+    filtro[[clic en un año]] --> marcar[Marca ese botón]
+    marcar --> filas[Oculta las filas de otros años con project--hidden]
+
+    linea[[clic en una línea del ticket]] --> toggle[Abre o cierra su frase con toggle]
+```
+
+### Bloques pendientes de la PEC 4 que ya funcionan
+
+- **Contador de proyectos vistos** («00 /07», la barra, «Has visto X de 7», las barritas y «Reiniciar»): antes era solo maqueta.
+- **Filtros por año** de la lista de proyectos: antes los botones no hacían nada.
+- **Menú móvil:** antes se abría con un truco de CSS (`:target`); ahora es JavaScript.
+- **Ticket de Sobre mí:** antes las frases solo salían al pasar el ratón (no funcionaba en móvil); ahora es un acordeón que se abre con un clic o un toque.
+
+### Pendiente para la entrega final
+
+- La etiqueta del código 08 en contacto, rellenada mientras se escribe en el formulario.
+- Que las franjas de la foto de Sobre mí se queden marcadas al leerlas.
+
 ## Cambios respecto al diseño
 
 | En el diseño | En la web | Por qué |
@@ -105,8 +158,8 @@ Las medidas están en `rem` (los `px` solo se usan en los `@media`). No hay ning
 | 12 proyectos de ejemplo y «código 13» | 7 proyectos reales y «código 08» | Se quitaron los proyectos vacíos; el siguiente proyecto, el que haríamos juntos, es el 08 |
 | «Nombre Apellido» y datos de ejemplo | Nombre, datos, textos e imágenes reales | Contenido definitivo |
 | La línea del escáner seguía al ratón (JavaScript) | Efecto «cortina» con CSS al pasar el ratón | Maquetación solo con HTML y CSS |
-| Contadores, filtros por año y «Has visto X de 12» funcionaban | Se ven, pero aún no funcionan | Necesitan JavaScript (carpeta `js/` preparada) |
-| Las franjas de la foto y las secciones del ticket se quedaban marcadas al leerlas | Se marcan solo mientras el ratón está encima | Recordar lo leído necesita JavaScript |
+| Contadores, filtros por año y «Has visto X de 12» | Funcionan con JavaScript, con 7 proyectos | Ver la sección JavaScript |
+| Las franjas de la foto y las secciones del ticket se quedaban marcadas al leerlas | Las líneas del ticket se abren con un clic (acordeón); las franjas de la foto, al pasar el ratón | La foto queda pendiente para la entrega final |
 | El formulario generaba el código de barras mientras escribías | Etiqueta estática con el hueco del código | Necesita JavaScript; el formulario aún no envía |
 | Detalle: el índice seguía el scroll y había un selector de proyectos de ejemplo | Índice con enlaces a cada capítulo; sin selector | Cada proyecto tiene ya su propia página |
 | Detalle: capítulos fijos (Reto, Proceso, Solución, Resultado) | Capítulos según el tipo de proyecto | Cada disciplina se cuenta mejor con sus propios pasos |
@@ -129,7 +182,7 @@ He hecho este portfolio con ayuda de **Claude**, la IA de Anthropic. Así es com
 - Las decisiones de estructura y contenido: casi todo en una sola página, una página por proyecto, quitar los proyectos vacíos y pasar del «código 13» al «código 08», el footer, mis datos y las fotos de mis proyectos.
 - Revisar el resultado y señalar fallos para corregirlos (flechas de texto en lugar de iconos, el botón «Hablemos» del menú móvil, tamaños que no encajaban con el diseño…).
 - Cambios a mano en el código: la caja `.intro`, mis datos en el ticket de Sobre mí y el enlace «Hablemos» del menú.
-- El JavaScript de la hora: la IA me explicó los pasos con la documentación de MDN y lo escribí yo en `js/index.js`.
+- El JavaScript (`js/index.js`): la IA me preparó los ganchos de HTML y CSS. Para cada interacción me dio pautas paso a paso con la documentación de MDN y después su solución, que comparé con lo mío. En el código marqué con comentarios las partes en las que me ayudó.
 
 **Cómo la he usado para aprender**
 En cada parte le pedí que me explicara cómo funcionaba y por qué. Cuando algo me parecía demasiado avanzado, le pedí una forma más sencilla de hacerlo, que pudiera entender y explicar.
