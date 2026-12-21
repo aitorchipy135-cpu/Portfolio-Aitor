@@ -1,3 +1,5 @@
+//HORA ACTUAL 
+
 const heroTime = document.getElementById('hero-time');
 
 function updateTime() {
@@ -17,7 +19,7 @@ function updateTime() {
     setInterval(updateTime, 1000);
 }
 
-
+//REINICIO Y COLOR EN LOS PROYECTOS
 
 let seen = []
 
@@ -54,3 +56,48 @@ if (seenCount) {
     })
 }
 
+//MENU MOVIL
+
+const popupMenu = document.getElementById('popup-menu')
+const menuOpen = document.getElementById('menu-open')
+const menuClose = document.getElementById('menu-close')
+const menuLinks = document.querySelectorAll('.popup-menu__nav a')
+
+menuOpen.addEventListener('click', function () {
+    popupMenu.classList.add('popup-menu--open')
+})
+
+menuClose.addEventListener('click', function () {
+    popupMenu.classList.remove('popup-menu--open')
+})
+
+menuLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+        popupMenu.classList.remove('popup-menu--open')
+    })
+})
+
+
+// FILTRO AÑOS
+
+const yearFilters = document.querySelectorAll('.projects__filter')
+const projectRows = document.querySelectorAll('.project')
+
+yearFilters.forEach(function (filter) {
+    filter.addEventListener('click', function () {
+        const year = filter.textContent
+
+        yearFilters.forEach(function (button) {
+            button.classList.remove('btn--selected')
+        });
+        filter.classList.add('btn--selected')
+
+        projectRows.forEach(function (row) {
+            if (year === 'Todos' || row.dataset.year === year) { //Ayuda de la IA
+                row.classList.remove('project--hidden')
+            } else {
+                row.classList.add('project--hidden')
+            }
+        })
+    })
+})
