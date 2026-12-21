@@ -204,8 +204,8 @@
                 <div class="projects__heading">
                     <h2 class="display-xl">proyectos</h2>
                     <div class="projects__counter">
-                        <span class="display-xl">00</span>
-                        <div class="projects__counter-bar"></div>
+                        <span id="seen-number" class="display-xl">00</span>
+                        <div class="projects__counter-bar"><div id="seen-fill" class="projects__counter-fill"></div></div>
                     </div>
                     <span class="display-xl projects__total">/07</span>
                 </div>
@@ -220,17 +220,17 @@
                         <button class="btn btn--chip">2023</button>
                     </div>
                     <div class="projects__progress">
-                        <span class="label projects__tools-label">Has visto 0 de 7</span>
+                        <span class="label projects__tools-label">Has visto <span id="seen-count">0</span> de 7</span>
                         <div class="projects__seen">
-                        <div class="projects__seen-bar"></div>
-                        <div class="projects__seen-bar"></div>
-                        <div class="projects__seen-bar"></div>
-                        <div class="projects__seen-bar"></div>
-                        <div class="projects__seen-bar"></div>
-                        <div class="projects__seen-bar"></div>
-                        <div class="projects__seen-bar"></div>
+                        <div class="projects__seen-bar projects__seen-bar--01"></div>
+                        <div class="projects__seen-bar projects__seen-bar--02"></div>
+                        <div class="projects__seen-bar projects__seen-bar--03"></div>
+                        <div class="projects__seen-bar projects__seen-bar--04"></div>
+                        <div class="projects__seen-bar projects__seen-bar--05"></div>
+                        <div class="projects__seen-bar projects__seen-bar--06"></div>
+                        <div class="projects__seen-bar projects__seen-bar--07"></div>
                         </div>
-                        <button class="btn btn--chip">Reiniciar</button>
+                        <button id="seen-reset" class="btn btn--chip">Reiniciar</button>
                     </div>
                 </div>
 
