@@ -402,6 +402,14 @@ p, .body {
     font-size: 1.5rem;
 }
 
+/* Los botones del menú (abrir y cerrar) sin el aspecto de botón del navegador */
+.header__menu, .popup-menu__close {
+    border: none;
+    background-color: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
 /* Botón Hablemos escrito también sin anidar, por si el navegador no entiende el & */
 .header__nav .btn--primary {
     background-color: var(--color-text);
@@ -424,7 +432,8 @@ p, .body {
     padding: var(--size-xl) var(--size-m);
     z-index: 10;
 
-    &:target {
+    /* La clase popup-menu--open la pone y la quita el JavaScript */
+    &.popup-menu--open {
         display: flex;
     }
 }
@@ -787,6 +796,12 @@ p, .body {
     &.project--05 { --project-color: var(--color-05); }
     &.project--06 { --project-color: var(--color-06); }
     &.project--07 { --project-color: var(--color-07); }
+}
+
+/* Proyecto oculto por el filtro de año (la clase la pone el JavaScript).
+   Va después de .project para ganarle al display: grid */
+.project--hidden {
+    display: none;
 }
 
 .project__name {
@@ -1157,6 +1172,7 @@ p, .body {
 
 .ticket__line {
     padding: var(--size-xxs) 0;
+    cursor: pointer;
 }
 
 /* Fila: nombre ...... valor */
@@ -1203,11 +1219,12 @@ p, .body {
 /* Subrayado tipo rotulador: degradado que empieza a mitad de la línea */
 /* [IA] Subrayado de rotulador propuesto por la IA: un degradado transparente hasta el 55 %
    y de color desde ahí. */
-.ticket__line:hover {
+.ticket__line--open {
     background: linear-gradient(transparent 55%, var(--zone-light) 55%);
 }
 
-.ticket__line:hover .ticket__detail {
+/* Acordeón: la clase ticket__line--open la pone y la quita el JavaScript al hacer clic */
+.ticket__line--open .ticket__detail {
     max-height: 2.5rem;
     opacity: 1;
     padding-top: .1875rem;
