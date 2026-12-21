@@ -122,6 +122,7 @@ He hecho este portfolio con ayuda de **Claude**, la IA de Anthropic. Así es com
 - Propuso las técnicas más complejas del CSS. Están marcadas con un comentario `[IA]` en `css/index.css`, con una explicación de cada una (efecto cortina, `position: sticky`, `:checked + label`, `:target`…).
 - Hizo casi todo el responsive: los puntos de corte de tablet y móvil y qué cambia en cada uno.
 - Redactó los textos de los proyectos a partir de lo que yo le conté de cada uno.
+- El diseño de referencia (PEC 3) lo hicimos con Claude en un lienzo de diseño, como permitía esa entrega.
 
 **Lo que decidí e hice yo**
 - Las variables de `:root` (nombres y valores) y las normas del código: escrito como mi proyecto Neuron, metodología BEM, clases en inglés y comentarios en español, y `<picture>` con AVIF y WebP.
