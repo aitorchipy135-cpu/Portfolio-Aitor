@@ -1219,12 +1219,12 @@ p, .body {
 /* Subrayado tipo rotulador: degradado que empieza a mitad de la línea */
 /* [IA] Subrayado de rotulador propuesto por la IA: un degradado transparente hasta el 55 %
    y de color desde ahí. */
-.ticket__line--open {
+.ticket__line:hover, .ticket__line--open {
     background: linear-gradient(transparent 55%, var(--zone-light) 55%);
 }
 
-/* Acordeón: la clase ticket__line--open la pone y la quita el JavaScript al hacer clic */
-.ticket__line--open .ticket__detail {
+/* La frase sale al pasar el ratón; ticket__line--open queda preparada para el acordeón con JavaScript */
+.ticket__line:hover .ticket__detail, .ticket__line--open .ticket__detail {
     max-height: 2.5rem;
     opacity: 1;
     padding-top: .1875rem;

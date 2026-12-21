@@ -108,12 +108,13 @@ Todo el JavaScript está en un solo archivo externo, `js/index.js`, enlazado en 
 | 2 | **Proyectos vistos** y botón **Reiniciar** | Se apunta en las 7 páginas de proyecto y se muestra en el inicio | Cada página de proyecto guarda su número en `localStorage` (como texto, con `JSON.stringify`). El inicio lee la lista (`JSON.parse`), escribe «Has visto X de 7» y el número grande, rellena la barra y pone en color las filas y barritas vistas con `classList.add`. «Reiniciar» (evento `click`) borra la lista y recarga la página |
 | 3 | **Menú móvil** | Las 9 páginas, en pantallas de menos de 760 px | `click` en ☰ añade la clase `popup-menu--open`; la X o cualquier enlace del menú la quitan |
 | 4 | **Filtros por año** | Inicio, lista de proyectos | `click` en un año: marca ese botón (`btn--selected`) y recorre las filas comparando su `data-year`; las de otro año reciben `project--hidden` |
-| 5 | **Acordeón del ticket** | Inicio, Sobre mí | `click` en una línea del ticket alterna la clase `ticket__line--open` con `classList.toggle` y despliega su frase |
+
+Capturas de cada interacción en [`docs/capturas/`](docs/capturas/): hora, proyectos vistos, filtro por año y menú móvil cerrado y abierto.
 
 ### Cómo se reparten el trabajo HTML, CSS y JS
 
 - **HTML:** pone los «ganchos»: ids (`hero-time`, `seen-count`, `menu-open`…) y atributos `data-` (`data-project`, `data-year`).
-- **CSS:** decide cómo se ve cada estado con clases modificador (`project--seen`, `project--hidden`, `popup-menu--open`, `ticket__line--open`).
+- **CSS:** decide cómo se ve cada estado con clases modificador (`project--seen`, `project--hidden`, `popup-menu--open`).
 - **JS:** solo escucha eventos, guarda datos y pone o quita esas clases. Nunca da estilos directamente, salvo el ancho de la barra del contador.
 
 ### Flujo de las interacciones
@@ -133,8 +134,6 @@ flowchart TD
 
     filtro[[clic en un año]] --> marcar[Marca ese botón]
     marcar --> filas[Oculta las filas de otros años con project--hidden]
-
-    linea[[clic en una línea del ticket]] --> toggle[Abre o cierra su frase con toggle]
 ```
 
 ### Bloques pendientes de la PEC 4 que ya funcionan
@@ -142,10 +141,10 @@ flowchart TD
 - **Contador de proyectos vistos** («00 /07», la barra, «Has visto X de 7», las barritas y «Reiniciar»): antes era solo maqueta.
 - **Filtros por año** de la lista de proyectos: antes los botones no hacían nada.
 - **Menú móvil:** antes se abría con un truco de CSS (`:target`); ahora es JavaScript.
-- **Ticket de Sobre mí:** antes las frases solo salían al pasar el ratón (no funcionaba en móvil); ahora es un acordeón que se abre con un clic o un toque.
 
 ### Pendiente para la entrega final
 
+- **Acordeón en el ticket de Sobre mí:** que cada línea se abra con un clic o un toque (ahora solo con el ratón encima, y en móvil no funciona). El HTML y el CSS ya están preparados (`ticket__line--open`).
 - La etiqueta del código 08 en contacto, rellenada mientras se escribe en el formulario.
 - Que las franjas de la foto de Sobre mí se queden marcadas al leerlas.
 
@@ -159,7 +158,7 @@ flowchart TD
 | «Nombre Apellido» y datos de ejemplo | Nombre, datos, textos e imágenes reales | Contenido definitivo |
 | La línea del escáner seguía al ratón (JavaScript) | Efecto «cortina» con CSS al pasar el ratón | Maquetación solo con HTML y CSS |
 | Contadores, filtros por año y «Has visto X de 12» | Funcionan con JavaScript, con 7 proyectos | Ver la sección JavaScript |
-| Las franjas de la foto y las secciones del ticket se quedaban marcadas al leerlas | Las líneas del ticket se abren con un clic (acordeón); las franjas de la foto, al pasar el ratón | La foto queda pendiente para la entrega final |
+| Las franjas de la foto y las secciones del ticket se quedaban marcadas al leerlas | Se marcan solo mientras el ratón está encima | Pendiente para la entrega final (acordeón del ticket) |
 | El formulario generaba el código de barras mientras escribías | Etiqueta estática con el hueco del código | Necesita JavaScript; el formulario aún no envía |
 | Detalle: el índice seguía el scroll y había un selector de proyectos de ejemplo | Índice con enlaces a cada capítulo; sin selector | Cada proyecto tiene ya su propia página |
 | Detalle: capítulos fijos (Reto, Proceso, Solución, Resultado) | Capítulos según el tipo de proyecto | Cada disciplina se cuenta mejor con sus propios pasos |
