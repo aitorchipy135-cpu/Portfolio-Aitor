@@ -113,6 +113,26 @@ Las medidas están en `rem` (los `px` solo se usan en los `@media`). No hay ning
 | Sin footer | Footer en todas las páginas | Datos de contacto y navegación al final de cada página |
 | Solo escritorio y móvil | Se añade un punto de corte de tablet (1024 px) | Entre 760 y 1024 px no cabían dos columnas |
 
+## Uso de IA
+
+He hecho este portfolio con ayuda de **Claude**, la IA de Anthropic. Así es como la he usado:
+
+**Lo que hizo la IA**
+- Escribió la mayor parte del código HTML y CSS a partir de mis indicaciones. Por eso muchos commits llevan «Co-Authored-By: Claude» y algunos suben páginas enteras de golpe: la IA trabajaba en una copia del proyecto y subía el resultado al repositorio.
+- Propuso las técnicas más complejas del CSS. Están marcadas con un comentario `[IA]` en `css/index.css`, con una explicación de cada una (efecto cortina, `position: sticky`, `:checked + label`, `:target`…).
+- Hizo casi todo el responsive: los puntos de corte de tablet y móvil y qué cambia en cada uno.
+- Redactó los textos de los proyectos a partir de lo que yo le conté de cada uno.
+
+**Lo que decidí e hice yo**
+- Las variables de `:root` (nombres y valores) y las normas del código: escrito como mi proyecto Neuron, metodología BEM, clases en inglés y comentarios en español, nivel de principiante, y `<picture>` con AVIF y WebP.
+- Las decisiones de estructura y contenido: casi todo en una sola página, una página por proyecto, quitar los proyectos vacíos y pasar del «código 13» al «código 08», el footer, mis datos y las fotos de mis proyectos.
+- Revisar el resultado y señalar fallos para corregirlos (flechas de texto en lugar de iconos, el botón «Hablemos» del menú móvil, tamaños que no encajaban con el diseño…).
+- Cambios a mano en el código: la caja `.intro`, mis datos en el ticket de Sobre mí y el enlace «Hablemos» del menú.
+- El JavaScript de la hora: la IA me explicó los pasos con la documentación de MDN y lo escribí yo en `js/index.js`.
+
+**Cómo la he usado para aprender**
+En cada parte le pedí que me explicara cómo funcionaba y por qué. Cuando algo me parecía demasiado avanzado, le pedí una forma más sencilla de hacerlo, que pudiera entender y explicar.
+
 ## Estructura de carpetas
 
 ```
