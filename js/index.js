@@ -12,7 +12,7 @@ function updateTime() {
 
      heroTime.innerHTML = time
 }
-    if (heroTime) {
+    if (heroTime) { //Me dijo la IA que tenia que ponerlo
     updateTime();
     setInterval(updateTime, 1000);
 }
@@ -30,7 +30,7 @@ const projectPage = document.getElementById('project-page')
 if (projectPage) {
     const number = projectPage.dataset.project;
 
-    if (!seen.includes(number)) {
+    if (!seen.includes(number)) { //la exclamación me dijo la IA que tenia que ponerla
         seen.push(number)
         localStorage.setItem('seenProjects', JSON.stringify(seen))
     }
@@ -53,3 +53,4 @@ if (seenCount) {
         location.reload()
     })
 }
+
