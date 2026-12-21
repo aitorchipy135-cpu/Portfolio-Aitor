@@ -12,8 +12,10 @@ function updateTime() {
 
      heroTime.innerHTML = time
 }
-     updateTime()
-     setInterval(updateTime, 1000);
+    if (heroTime) {
+    updateTime();
+    setInterval(updateTime, 1000);
+}
 
 
 
