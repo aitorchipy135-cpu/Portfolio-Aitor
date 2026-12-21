@@ -124,7 +124,7 @@ He hecho este portfolio con ayuda de **Claude**, la IA de Anthropic. Así es com
 - Redactó los textos de los proyectos a partir de lo que yo le conté de cada uno.
 
 **Lo que decidí e hice yo**
-- Las variables de `:root` (nombres y valores) y las normas del código: escrito como mi proyecto Neuron, metodología BEM, clases en inglés y comentarios en español, nivel de principiante, y `<picture>` con AVIF y WebP.
+- Las variables de `:root` (nombres y valores) y las normas del código: escrito como mi proyecto Neuron, metodología BEM, clases en inglés y comentarios en español, y `<picture>` con AVIF y WebP.
 - Las decisiones de estructura y contenido: casi todo en una sola página, una página por proyecto, quitar los proyectos vacíos y pasar del «código 13» al «código 08», el footer, mis datos y las fotos de mis proyectos.
 - Revisar el resultado y señalar fallos para corregirlos (flechas de texto en lugar de iconos, el botón «Hablemos» del menú móvil, tamaños que no encajaban con el diseño…).
 - Cambios a mano en el código: la caja `.intro`, mis datos en el ticket de Sobre mí y el enlace «Hablemos» del menú.
