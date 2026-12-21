@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&family=Fraunces:ital,wght@1,500&family=IBM+Plex+Mono:wght@200;400;500&display=swap');
 
+/* [IA] Los nombres y valores de las variables los decidí yo. Los clamp() de las fuentes
+   (tamaño fluido entre móvil y escritorio) los calculó la IA. */
 :root {
 
 
@@ -353,6 +355,8 @@ p, .body {
 
 /* Caja que envuelve cabecera, hero y código de barras.
    min-height: 100vh = como mínimo, el alto de la pantalla */
+/* [IA] Propuesto por la IA: envolver cabecera, hero y código en una caja flex en columna
+   con min-height: 100svh y empujar el código abajo con margin-top: auto. */
 .intro {
     display: flex;
     flex-direction: column;
@@ -406,6 +410,8 @@ p, .body {
 
 /********************** POPUP **********************/
 
+/* [IA] Idea de la IA: abrir el menú móvil sin JavaScript con :target
+   (el enlace apunta a #popup-menu y el CSS lo muestra). */
 .popup-menu {
     position: fixed;
     width: 100vw;
@@ -565,6 +571,8 @@ p, .body {
 /* INTERACCIÓN */
 
 /* 1. El proyecto que tiene el ratón encima crece */
+/* [IA] Interacción del código de barras propuesta por la IA: el grupo bajo el ratón crece
+   y se pinta, y los demás se apagan (regla general + regla más concreta que la sobrescribe). */
 .code__group:hover .code__bar {
     height: var(--bar-height-hover);
 }
@@ -770,6 +778,8 @@ p, .body {
     min-height: 2.875rem;
     border-bottom: .0625rem solid var(--color-line);
 
+    /* [IA] Patrón propuesto por la IA: cada modificador guarda el color de su proyecto en una
+       variable local (--project-color) y el resto de reglas la usan. */
     &.project--01 { --project-color: var(--color-01); }
     &.project--02 { --project-color: var(--color-02); }
     &.project--03 { --project-color: var(--color-03); }
@@ -814,6 +824,8 @@ p, .body {
 }
 
 /* Vista previa: va encima del panel vacío y está escondida hasta el hover */
+/* [IA] Truco propuesto por la IA: la vista previa va DENTRO de cada fila, porque :hover
+   solo puede afectar a los hijos del elemento. */
 .project__preview {
     position: absolute;
     top: 0;
@@ -848,6 +860,9 @@ p, .body {
 }
 
 /* La copia en color empieza con altura 0 y crece hacia abajo: es el escáner */
+/* [IA] Efecto "cortina" propuesto por la IA: copia en color encima de la foto gris, con
+   height: 0 y overflow: hidden; al pasar el ratón crece a 100%. La transition solo está
+   en :hover para que al salir vuelva de golpe. */
 .project__reveal {
     position: absolute;
     top: 0;
@@ -973,6 +988,8 @@ p, .body {
 }
 
 /* Las 4 fotos miden lo mismo y están una encima de otra */
+/* [IA] Idea de la IA: cuatro copias de la misma foto apiladas; cada franja desplaza la
+   suya hacia arriba (top negativo) para enseñar solo su trozo. */
 .about__image {
     position: absolute;
     top: 0;
@@ -1148,6 +1165,8 @@ p, .body {
     align-items: baseline;
 }
 
+/* [IA] Puntitos de ticket propuestos por la IA: un span con flex: 1 que ocupa el hueco
+   entre nombre y valor, con border-bottom: dotted. */
 .ticket__dots {
     flex: 1;
     position: relative;
@@ -1182,6 +1201,8 @@ p, .body {
 }
 
 /* Subrayado tipo rotulador: degradado que empieza a mitad de la línea */
+/* [IA] Subrayado de rotulador propuesto por la IA: un degradado transparente hasta el 55 %
+   y de color desde ahí. */
 .ticket__line:hover {
     background: linear-gradient(transparent 55%, var(--zone-light) 55%);
 }
@@ -1280,6 +1301,7 @@ p, .body {
 }
 
 /* Zigzag: dos degradados en diagonal que se repiten en horizontal */
+/* [IA] Borde en zigzag hecho por la IA con dos linear-gradient en diagonal repetidos. */
 .ticket__edge {
     position: absolute;
     left: 0;
@@ -1331,6 +1353,8 @@ p, .body {
 }
 
 /* Columna lateral: sticky hace que se quede pegada arriba al bajar */
+/* [IA] Propuesto por la IA: position: sticky para que la columna lateral se quede pegada
+   arriba mientras bajas. */
 .detail__aside {
     position: sticky;
     top: var(--size-l);
@@ -1718,6 +1742,7 @@ p, .body {
 }
 
 /* La copia en color: altura 0 y crece al pasar el ratón */
+/* [IA] Mismo efecto cortina que la lista de proyectos, propuesto por la IA. */
 .next__reveal {
     position: absolute;
     top: 0;
@@ -1843,6 +1868,8 @@ p, .body {
 }
 
 /* El checkbox/radio real está escondido, se ve su label */
+/* [IA] Truco propuesto por la IA: checkbox y radio escondidos con opacity: 0 y su label
+   con forma de botón; :checked + label pinta el label que va justo después. */
 .form__check {
     position: absolute;
     opacity: 0;
@@ -2177,6 +2204,10 @@ p, .body {
 }
 
 /********************** RESPONSIVE **********************/
+
+/* [IA] Casi todo el responsive lo hizo la IA: los dos puntos de corte (1024px tablet y
+   760px móvil), qué se apila, qué se esconde y los tamaños de cada pantalla. Yo revisé el
+   resultado y señalé los fallos que veía. */
 
 /* TABLET: entre 760 y 1024px no caben dos columnas */
 @media (max-width: 1024px) {
