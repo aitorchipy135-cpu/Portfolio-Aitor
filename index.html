@@ -38,7 +38,7 @@
                 <img class="header__icon" src="media/logo-code.svg" alt="">
                 aitor pozo
             </a>
-            <nav><a class="header__menu" href="#popup-menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></a>
+            <nav><button id="menu-open" class="header__menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></button>
                 <ul class="header__nav">
                     <li><a class="btn btn--link" href="#projects">Proyectos</a></li>
                     <li><a class="btn btn--link" href="#about">Sobre mí</a></li>
@@ -47,7 +47,7 @@
                 </ul>
 
                 <div id="popup-menu" class="popup-menu">
-                    <a class="popup-menu__close" href="#" aria-label="Cerrar menú"><i class="ri-close-line"></i></a>
+                    <button id="menu-close" class="popup-menu__close" aria-label="Cerrar menú"><i class="ri-close-line"></i></button>
                     <ul class="popup-menu__nav">
                         <li><a class="btn btn--link" href="#projects"><span class="title">Proyectos</span></a></li>
                         <li><a class="btn btn--link" href="#about"><span class="title">Sobre mí</span></a></li>
@@ -213,11 +213,11 @@
                 <div class="projects__tools">
                     <div class="projects__filters">
                         <span class="label projects__tools-label">Año</span>
-                        <button class="btn btn--chip btn--selected">Todos</button>
-                        <button class="btn btn--chip">2026</button>
-                        <button class="btn btn--chip">2025</button>
-                        <button class="btn btn--chip">2024</button>
-                        <button class="btn btn--chip">2023</button>
+                        <button class="btn btn--chip projects__filter btn--selected">Todos</button>
+                        <button class="btn btn--chip projects__filter">2026</button>
+                        <button class="btn btn--chip projects__filter">2025</button>
+                        <button class="btn btn--chip projects__filter">2024</button>
+                        <button class="btn btn--chip projects__filter">2023</button>
                     </div>
                     <div class="projects__progress">
                          <span class="label projects__tools-label">Has visto <span id="seen-count">0</span> de 7</span>
@@ -237,7 +237,7 @@
                 <div class="projects__content">
                     <ul class="projects__list">
                     <li>
-                        <a class="project project--01" href="project-jugadores-no-deseados.html">
+                        <a class="project project--01" data-year="2026" href="project-jugadores-no-deseados.html">
                             <span class="label">01</span>
                             <span class="body-l project__name">Jugadores no deseados</span>
                             <span class="label project__category">Editorial · 2026</span>
@@ -277,7 +277,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--02" href="project-app-delivery.html">
+                        <a class="project project--02" data-year="2024" href="project-app-delivery.html">
                             <span class="label">02</span>
                             <span class="body-l project__name">App de delivery</span>
                             <span class="label project__category">UI · 2024</span>
@@ -317,7 +317,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--03" href="project-juegaterapia.html">
+                        <a class="project project--03" data-year="2023" href="project-juegaterapia.html">
                             <span class="label">03</span>
                             <span class="body-l project__name">Juegaterapia</span>
                             <span class="label project__category">Campaña · 2023</span>
@@ -357,7 +357,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--04" href="project-sima.html">
+                        <a class="project project--04" data-year="2025" href="project-sima.html">
                             <span class="label">04</span>
                             <span class="body-l project__name">Sima</span>
                             <span class="label project__category">Packaging · 2025</span>
@@ -397,7 +397,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--05" href="project-chocolate.html">
+                        <a class="project project--05" data-year="2023" href="project-chocolate.html">
                             <span class="label">05</span>
                             <span class="body-l project__name">Chocolate Consum</span>
                             <span class="label project__category">Packaging · 2023</span>
@@ -437,7 +437,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--06" href="project-melones-bollo.html">
+                        <a class="project project--06" data-year="2024" href="project-melones-bollo.html">
                             <span class="label">06</span>
                             <span class="body-l project__name">Melones Bollo</span>
                             <span class="label project__category">Branding · 2024</span>
@@ -477,7 +477,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--07" href="project-no-te-despiertes.html">
+                        <a class="project project--07" data-year="2026" href="project-no-te-despiertes.html">
                             <span class="label">07</span>
                             <span class="body-l project__name">No te despiertes</span>
                             <span class="label project__category">Web 3D · 2026</span>
