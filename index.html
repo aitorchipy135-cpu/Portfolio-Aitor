@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Preconnect: el navegador abre la conexión con los servidores externos antes de pedir los archivos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&family=Fraunces:ital,wght@1,500&family=IBM+Plex+Mono:wght@200;400;500&display=swap">
     <link rel="stylesheet" href="css/index.css">
     <script src="js/index.js" defer></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
@@ -34,25 +39,25 @@
     <div class="intro">
     <header id="top" class="header">
         <div class="header__block">
-            <a class="header__logo" href="index.html">
-                <img class="header__icon" src="media/logo-code.svg" alt="">
+            <a class="header__logo" href="index.html" title="Ir a la página de inicio">
+                <img class="header__icon" src="media/logo-code.svg" alt="Logo de Aitor Pozo, un código de barras">
                 aitor pozo
             </a>
-            <nav><button id="menu-open" class="header__menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></button>
+            <nav><button type="button" id="menu-open" class="header__menu" aria-label="Abrir menú" title="Abrir menú"><i class="ri-menu-line"></i></button>
                 <ul class="header__nav">
-                    <li><a class="btn btn--link" href="#projects">Proyectos</a></li>
-                    <li><a class="btn btn--link" href="#about">Sobre mí</a></li>
-                    <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
-                    <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                    <li><a class="btn btn--link" href="#projects" title="Ir a la lista de proyectos">Proyectos</a></li>
+                    <li><a class="btn btn--link" href="#about" title="Ir a Sobre mí">Sobre mí</a></li>
+                    <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto">Contacto</a></li>
+                    <li><a class="btn btn--primary" href="contact.html" title="Ir a la página de contacto">Hablemos</a></li>
                 </ul>
 
                 <div id="popup-menu" class="popup-menu">
-                    <button id="menu-close" class="popup-menu__close" aria-label="Cerrar menú"><i class="ri-close-line"></i></button>
+                    <button type="button" id="menu-close" class="popup-menu__close" aria-label="Cerrar menú" title="Cerrar menú"><i class="ri-close-line"></i></button>
                     <ul class="popup-menu__nav">
-                        <li><a class="btn btn--link" href="#projects"><span class="title">Proyectos</span></a></li>
-                        <li><a class="btn btn--link" href="#about"><span class="title">Sobre mí</span></a></li>
-                        <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
-                        <li><a class="btn btn--link" href="contact.html"><span class="title">Hablemos</span></a></li>
+                        <li><a class="btn btn--link" href="#projects" title="Ir a la lista de proyectos"><span class="title">Proyectos</span></a></li>
+                        <li><a class="btn btn--link" href="#about" title="Ir a Sobre mí"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto"><span class="title">Contacto</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto"><span class="title">Hablemos</span></a></li>
                     </ul>
                 </div>
             </nav>
@@ -82,7 +87,7 @@
                         <div class="code__bar code__bar--guard"></div>
                         <div class="code__bar code__bar--guard"></div>
                     </div>
-                    <a class="code__group code__group--jugadores-no-deseados" href="#projects">
+                    <a class="code__group code__group--jugadores-no-deseados" href="#projects" title="Ir al proyecto Jugadores no deseados">
                         <div class="code__lines">
                             <div class="code__bar code__bar--s"></div>
                             <div class="code__bar code__bar--xs"></div>
@@ -93,7 +98,7 @@
                         </div>
                         <span class="label code__num">01</span>
                     </a>
-                    <a class="code__group code__group--app-delivery" href="#projects">
+                    <a class="code__group code__group--app-delivery" href="#projects" title="Ir al proyecto App de delivery">
                         <div class="code__lines">
                             <div class="code__bar code__bar--xs"></div>
                             <div class="code__bar code__bar--s"></div>
@@ -105,7 +110,7 @@
                         </div>
                         <span class="label code__num">02</span>
                     </a>
-                    <a class="code__group code__group--juegaterapia" href="#projects">
+                    <a class="code__group code__group--juegaterapia" href="#projects" title="Ir al proyecto Juegaterapia">
                         <div class="code__lines">
                             <div class="code__bar code__bar--xs"></div>
                             <div class="code__bar code__bar--s"></div>
@@ -118,7 +123,7 @@
                         </div>
                         <span class="label code__num">03</span>
                     </a>
-                    <a class="code__group code__group--sima" href="#projects">
+                    <a class="code__group code__group--sima" href="#projects" title="Ir al proyecto Sima">
                         <div class="code__lines">
                             <div class="code__bar code__bar--xs"></div>
                             <div class="code__bar code__bar--s"></div>
@@ -137,7 +142,7 @@
                         <div class="code__bar code__bar--guard"></div>
                     </div>
 
-                    <a class="code__group code__group--chocolate" href="#projects">
+                    <a class="code__group code__group--chocolate" href="#projects" title="Ir al proyecto Chocolate Consum">
                         <div class="code__lines">
                             <div class="code__bar code__bar--l"></div>
                             <div class="code__bar code__bar--s"></div>
@@ -148,7 +153,7 @@
                         </div>
                         <span class="label code__num">05</span>
                     </a>
-                    <a class="code__group code__group--melones-bollo" href="#projects">
+                    <a class="code__group code__group--melones-bollo" href="#projects" title="Ir al proyecto Melones Bollo">
                         <div class="code__lines">
                             <div class="code__bar code__bar--m"></div>
                             <div class="code__bar code__bar--s"></div>
@@ -161,7 +166,7 @@
                         <span class="label code__num">06</span>
                     </a>
 
-                    <a class="code__group code__group--no-te-despiertes" href="#projects">
+                    <a class="code__group code__group--no-te-despiertes" href="#projects" title="Ir al proyecto No te despiertes">
                         <div class="code__lines">
                             <div class="code__bar code__bar--m"></div>
                             <div class="code__bar code__bar--xs"></div>
@@ -178,7 +183,7 @@
                         <div class="code__bar code__bar--guard"></div>
                         <div class="code__bar code__bar--guard"></div>
                     </div>
-                    <a class="code__group code__group--new" href="contact.html">
+                    <a class="code__group code__group--new" href="contact.html" title="Ir a contacto">
                         <div class="code__lines">
                             <div class="code__bar code__bar--s"></div>
                             <div class="code__bar code__bar--xs"></div>
@@ -203,21 +208,24 @@
 
                 <div class="projects__heading">
                     <h2 class="display-xl">proyectos</h2>
-                    <div class="projects__counter">
-                        <span id="seen-number" class="display-xl">00</span>
-                        <div class="projects__counter-bar"><div id="seen-fill" class="projects__counter-fill"></div></div>
+                    <!-- Contador y total juntos, para que al bajar de línea no se separen -->
+                    <div class="projects__score">
+                        <div class="projects__counter">
+                            <span id="seen-number" class="display-xl">00</span>
+                            <div class="projects__counter-bar"><div id="seen-fill" class="projects__counter-fill"></div></div>
+                        </div>
+                        <span class="display-xl projects__total">/07</span>
                     </div>
-                    <span class="display-xl projects__total">/07</span>
                 </div>
 
                 <div class="projects__tools">
                     <div class="projects__filters">
                         <span class="label projects__tools-label">Año</span>
-                        <button class="btn btn--chip projects__filter btn--selected">Todos</button>
-                        <button class="btn btn--chip projects__filter">2026</button>
-                        <button class="btn btn--chip projects__filter">2025</button>
-                        <button class="btn btn--chip projects__filter">2024</button>
-                        <button class="btn btn--chip projects__filter">2023</button>
+                        <button type="button" class="btn btn--chip projects__filter btn--selected" title="Ver todos los proyectos">Todos</button>
+                        <button type="button" class="btn btn--chip projects__filter" title="Ver solo los proyectos de 2026">2026</button>
+                        <button type="button" class="btn btn--chip projects__filter" title="Ver solo los proyectos de 2025">2025</button>
+                        <button type="button" class="btn btn--chip projects__filter" title="Ver solo los proyectos de 2024">2024</button>
+                        <button type="button" class="btn btn--chip projects__filter" title="Ver solo los proyectos de 2023">2023</button>
                     </div>
                     <div class="projects__progress">
                          <span class="label projects__tools-label">Has visto <span id="seen-count">0</span> de 7</span>
@@ -230,14 +238,14 @@
                                 <div class="projects__seen-bar projects__seen-bar--melones-bollo"></div>
                                 <div class="projects__seen-bar projects__seen-bar--no-te-despiertes"></div>
                             </div>
-                        <button id="seen-reset" class="btn btn--chip">Reiniciar</button>
+                        <button type="button" id="seen-reset" class="btn btn--chip" title="Reiniciar los proyectos vistos">Reiniciar</button>
                     </div>
                 </div>
 
                 <div class="projects__content">
                     <ul class="projects__list">
                     <li>
-                        <a class="project project--jugadores-no-deseados" data-year="2026" href="project-jugadores-no-deseados.html">
+                        <a class="project project--jugadores-no-deseados" data-year="2026" href="project-jugadores-no-deseados.html" title="Ver el proyecto Jugadores no deseados">
                             <span class="label">01</span>
                             <span class="body-l project__name">Jugadores no deseados</span>
                             <span class="label project__category">Editorial · 2026</span>
@@ -256,13 +264,13 @@
                                     <picture>
                                         <source srcset="media/projects/jugadores-no-deseados.avif" type="image/avif">
                                         <source srcset="media/projects/jugadores-no-deseados.webp" type="image/webp">
-                                        <img class="project__image project__image--grey" src="media/projects/jugadores-no-deseados.jpg" alt="">
+                                        <img class="project__image project__image--grey" src="media/projects/jugadores-no-deseados.jpg" alt="Portada del proyecto Jugadores no deseados en gris" loading="lazy">
                                     </picture>
                                     <div class="project__reveal">
                                         <picture>
                                             <source srcset="media/projects/jugadores-no-deseados.avif" type="image/avif">
                                             <source srcset="media/projects/jugadores-no-deseados.webp" type="image/webp">
-                                            <img class="project__image" src="media/projects/jugadores-no-deseados.jpg" alt="Libro de Jugadores no deseados apoyado sobre una rejilla metálica">
+                                            <img class="project__image" src="media/projects/jugadores-no-deseados.jpg" alt="Libro de Jugadores no deseados apoyado sobre una rejilla metálica" loading="lazy">
                                         </picture>
                                     </div>
                                 </div>
@@ -277,7 +285,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--app-delivery" data-year="2024" href="project-app-delivery.html">
+                        <a class="project project--app-delivery" data-year="2024" href="project-app-delivery.html" title="Ver el proyecto App de delivery">
                             <span class="label">02</span>
                             <span class="body-l project__name">App de delivery</span>
                             <span class="label project__category">UI · 2024</span>
@@ -294,15 +302,19 @@
                             <div class="project__preview">
                                 <div class="project__picture">
                                     <picture>
+                                        <source media="(max-width: 760px)" srcset="media/projects/app-delivery-mobile.avif" type="image/avif">
+                                        <source media="(max-width: 760px)" srcset="media/projects/app-delivery-mobile.webp" type="image/webp">
                                         <source srcset="media/projects/app-delivery.avif" type="image/avif">
                                         <source srcset="media/projects/app-delivery.webp" type="image/webp">
-                                        <img class="project__image project__image--grey" src="media/projects/app-delivery.jpg" alt="">
+                                        <img class="project__image project__image--grey" src="media/projects/app-delivery.jpg" alt="Portada del proyecto App de delivery en gris" loading="lazy">
                                     </picture>
                                     <div class="project__reveal">
                                         <picture>
+                                            <source media="(max-width: 760px)" srcset="media/projects/app-delivery-mobile.avif" type="image/avif">
+                                            <source media="(max-width: 760px)" srcset="media/projects/app-delivery-mobile.webp" type="image/webp">
                                             <source srcset="media/projects/app-delivery.avif" type="image/avif">
                                             <source srcset="media/projects/app-delivery.webp" type="image/webp">
-                                            <img class="project__image" src="media/projects/app-delivery.jpg" alt="Varias pantallas de la app de comida a domicilio en amarillo y magenta">
+                                            <img class="project__image" src="media/projects/app-delivery.jpg" alt="Varias pantallas de la app de comida a domicilio en amarillo y magenta" loading="lazy">
                                         </picture>
                                     </div>
                                 </div>
@@ -317,7 +329,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--juegaterapia" data-year="2023" href="project-juegaterapia.html">
+                        <a class="project project--juegaterapia" data-year="2023" href="project-juegaterapia.html" title="Ver el proyecto Juegaterapia">
                             <span class="label">03</span>
                             <span class="body-l project__name">Juegaterapia</span>
                             <span class="label project__category">Campaña · 2023</span>
@@ -334,15 +346,19 @@
                             <div class="project__preview">
                                 <div class="project__picture">
                                     <picture>
+                                        <source media="(max-width: 760px)" srcset="media/projects/juegaterapia-mobile.avif" type="image/avif">
+                                        <source media="(max-width: 760px)" srcset="media/projects/juegaterapia-mobile.webp" type="image/webp">
                                         <source srcset="media/projects/juegaterapia.avif" type="image/avif">
                                         <source srcset="media/projects/juegaterapia.webp" type="image/webp">
-                                        <img class="project__image project__image--grey" src="media/projects/juegaterapia.jpg" alt="">
+                                        <img class="project__image project__image--grey" src="media/projects/juegaterapia.jpg" alt="Portada del proyecto Juegaterapia en gris" loading="lazy">
                                     </picture>
                                     <div class="project__reveal">
                                         <picture>
+                                            <source media="(max-width: 760px)" srcset="media/projects/juegaterapia-mobile.avif" type="image/avif">
+                                            <source media="(max-width: 760px)" srcset="media/projects/juegaterapia-mobile.webp" type="image/webp">
                                             <source srcset="media/projects/juegaterapia.avif" type="image/avif">
                                             <source srcset="media/projects/juegaterapia.webp" type="image/webp">
-                                            <img class="project__image" src="media/projects/juegaterapia.jpg" alt="Cartel de Juegaterapia en una marquesina de autobús">
+                                            <img class="project__image" src="media/projects/juegaterapia.jpg" alt="Cartel de Juegaterapia en una marquesina de autobús" loading="lazy">
                                         </picture>
                                     </div>
                                 </div>
@@ -357,7 +373,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--sima" data-year="2025" href="project-sima.html">
+                        <a class="project project--sima" data-year="2025" href="project-sima.html" title="Ver el proyecto Sima">
                             <span class="label">04</span>
                             <span class="body-l project__name">Sima</span>
                             <span class="label project__category">Packaging · 2025</span>
@@ -374,15 +390,19 @@
                             <div class="project__preview">
                                 <div class="project__picture">
                                     <picture>
+                                        <source media="(max-width: 760px)" srcset="media/projects/sima-mobile.avif" type="image/avif">
+                                        <source media="(max-width: 760px)" srcset="media/projects/sima-mobile.webp" type="image/webp">
                                         <source srcset="media/projects/sima.avif" type="image/avif">
                                         <source srcset="media/projects/sima.webp" type="image/webp">
-                                        <img class="project__image project__image--grey" src="media/projects/sima.jpg" alt="">
+                                        <img class="project__image project__image--grey" src="media/projects/sima.jpg" alt="Portada del proyecto Sima en gris" loading="lazy">
                                     </picture>
                                     <div class="project__reveal">
                                         <picture>
+                                            <source media="(max-width: 760px)" srcset="media/projects/sima-mobile.avif" type="image/avif">
+                                            <source media="(max-width: 760px)" srcset="media/projects/sima-mobile.webp" type="image/webp">
                                             <source srcset="media/projects/sima.avif" type="image/avif">
                                             <source srcset="media/projects/sima.webp" type="image/webp">
-                                            <img class="project__image" src="media/projects/sima.jpg" alt="Frasco de sérum Sima junto a su caja Neutre">
+                                            <img class="project__image" src="media/projects/sima.jpg" alt="Frasco de sérum Sima junto a su caja Neutre" loading="lazy">
                                         </picture>
                                     </div>
                                 </div>
@@ -397,7 +417,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--chocolate" data-year="2023" href="project-chocolate.html">
+                        <a class="project project--chocolate" data-year="2023" href="project-chocolate.html" title="Ver el proyecto Chocolate Consum">
                             <span class="label">05</span>
                             <span class="body-l project__name">Chocolate Consum</span>
                             <span class="label project__category">Packaging · 2023</span>
@@ -414,15 +434,19 @@
                             <div class="project__preview">
                                 <div class="project__picture">
                                     <picture>
+                                        <source media="(max-width: 760px)" srcset="media/projects/chocolate-mobile.avif" type="image/avif">
+                                        <source media="(max-width: 760px)" srcset="media/projects/chocolate-mobile.webp" type="image/webp">
                                         <source srcset="media/projects/chocolate.avif" type="image/avif">
                                         <source srcset="media/projects/chocolate.webp" type="image/webp">
-                                        <img class="project__image project__image--grey" src="media/projects/chocolate.jpg" alt="">
+                                        <img class="project__image project__image--grey" src="media/projects/chocolate.jpg" alt="Portada del proyecto Chocolate Consum en gris" loading="lazy">
                                     </picture>
                                     <div class="project__reveal">
                                         <picture>
+                                            <source media="(max-width: 760px)" srcset="media/projects/chocolate-mobile.avif" type="image/avif">
+                                            <source media="(max-width: 760px)" srcset="media/projects/chocolate-mobile.webp" type="image/webp">
                                             <source srcset="media/projects/chocolate.avif" type="image/avif">
                                             <source srcset="media/projects/chocolate.webp" type="image/webp">
-                                            <img class="project__image" src="media/projects/chocolate.jpg" alt="Tres tabletas de chocolate Consum: vainilla, 45 % y 72 %">
+                                            <img class="project__image" src="media/projects/chocolate.jpg" alt="Tres tabletas de chocolate Consum: vainilla, 45 % y 72 %" loading="lazy">
                                         </picture>
                                     </div>
                                 </div>
@@ -437,7 +461,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--melones-bollo" data-year="2024" href="project-melones-bollo.html">
+                        <a class="project project--melones-bollo" data-year="2024" href="project-melones-bollo.html" title="Ver el proyecto Melones Bollo">
                             <span class="label">06</span>
                             <span class="body-l project__name">Melones Bollo</span>
                             <span class="label project__category">Branding · 2024</span>
@@ -454,15 +478,19 @@
                             <div class="project__preview">
                                 <div class="project__picture">
                                     <picture>
+                                        <source media="(max-width: 760px)" srcset="media/projects/melones-bollo-mobile.avif" type="image/avif">
+                                        <source media="(max-width: 760px)" srcset="media/projects/melones-bollo-mobile.webp" type="image/webp">
                                         <source srcset="media/projects/melones-bollo.avif" type="image/avif">
                                         <source srcset="media/projects/melones-bollo.webp" type="image/webp">
-                                        <img class="project__image project__image--grey" src="media/projects/melones-bollo.jpg" alt="">
+                                        <img class="project__image project__image--grey" src="media/projects/melones-bollo.jpg" alt="Portada del proyecto Melones Bollo en gris" loading="lazy">
                                     </picture>
                                     <div class="project__reveal">
                                         <picture>
+                                            <source media="(max-width: 760px)" srcset="media/projects/melones-bollo-mobile.avif" type="image/avif">
+                                            <source media="(max-width: 760px)" srcset="media/projects/melones-bollo-mobile.webp" type="image/webp">
                                             <source srcset="media/projects/melones-bollo.avif" type="image/avif">
                                             <source srcset="media/projects/melones-bollo.webp" type="image/webp">
-                                            <img class="project__image" src="media/projects/melones-bollo.jpg" alt="Tarjetas de visita de la marca Bollo en blanco y negro">
+                                            <img class="project__image" src="media/projects/melones-bollo.jpg" alt="Tarjetas de visita de la marca Bollo en blanco y negro" loading="lazy">
                                         </picture>
                                     </div>
                                 </div>
@@ -477,7 +505,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="project project--no-te-despiertes" data-year="2026" href="project-no-te-despiertes.html">
+                        <a class="project project--no-te-despiertes" data-year="2026" href="project-no-te-despiertes.html" title="Ver el proyecto No te despiertes">
                             <span class="label">07</span>
                             <span class="body-l project__name">No te despiertes</span>
                             <span class="label project__category">Web 3D · 2026</span>
@@ -494,15 +522,19 @@
                             <div class="project__preview">
                                 <div class="project__picture">
                                     <picture>
+                                        <source media="(max-width: 760px)" srcset="media/projects/no-te-despiertes-mobile.avif" type="image/avif">
+                                        <source media="(max-width: 760px)" srcset="media/projects/no-te-despiertes-mobile.webp" type="image/webp">
                                         <source srcset="media/projects/no-te-despiertes.avif" type="image/avif">
                                         <source srcset="media/projects/no-te-despiertes.webp" type="image/webp">
-                                        <img class="project__image project__image--grey" src="media/projects/no-te-despiertes.jpg" alt="">
+                                        <img class="project__image project__image--grey" src="media/projects/no-te-despiertes.jpg" alt="Portada del proyecto No te despiertes en gris" loading="lazy">
                                     </picture>
                                     <div class="project__reveal">
                                         <picture>
+                                            <source media="(max-width: 760px)" srcset="media/projects/no-te-despiertes-mobile.avif" type="image/avif">
+                                            <source media="(max-width: 760px)" srcset="media/projects/no-te-despiertes-mobile.webp" type="image/webp">
                                             <source srcset="media/projects/no-te-despiertes.avif" type="image/avif">
                                             <source srcset="media/projects/no-te-despiertes.webp" type="image/webp">
-                                            <img class="project__image" src="media/projects/no-te-despiertes.jpg" alt="Portada de la web No te despiertes: una cama sobre una isla flotante entre nubes rosas">
+                                            <img class="project__image" src="media/projects/no-te-despiertes.jpg" alt="Portada de la web No te despiertes: una cama sobre una isla flotante entre nubes rosas" loading="lazy">
                                         </picture>
                                     </div>
                                 </div>
@@ -532,7 +564,7 @@
 
                 <div class="projects__foot">
                     <span class="label projects__note">Todo empieza gris · cada proyecto que lees se queda con su color</span>
-                    <a class="btn btn--link" href="contact.html"><span class="label">¿El código 08? Hablemos <i class="ri-arrow-right-line" aria-hidden="true"></i></span></a>
+                    <a class="btn btn--link" href="contact.html" title="Ir a la página de contacto"><span class="label">¿El código 08? Hablemos <i class="ri-arrow-right-line" aria-hidden="true"></i></span></a>
                 </div>
 
             </div>
@@ -557,7 +589,7 @@
                             <picture>
                         <source srcset="media/about/photo.avif" type="image/avif">
                         <source srcset="media/about/photo.webp" type="image/webp">
-                        <img class="about__image about__image--grey" src="media/about/photo.jpg" alt="">
+                        <img class="about__image about__image--grey" src="media/about/photo.jpg" alt="Foto de Aitor Pozo en gris" loading="lazy">
                     </picture>
                             <!-- Tres franjas: cada una tiene la foto en color escondida -->
                     <div class="about__zone about__zone--quien">
@@ -566,7 +598,7 @@
                             <picture>
                                 <source srcset="media/about/photo.avif" type="image/avif">
                                 <source srcset="media/about/photo.webp" type="image/webp">
-                                <img class="about__image about__image--quien" src="media/about/photo.jpg" alt="">
+                                <img class="about__image about__image--quien" src="media/about/photo.jpg" alt="Foto de Aitor Pozo con la franja de quién soy" loading="lazy">
                             </picture>
                         </div>
                     </div>
@@ -576,7 +608,7 @@
                             <picture>
                                 <source srcset="media/about/photo.avif" type="image/avif">
                                 <source srcset="media/about/photo.webp" type="image/webp">
-                                <img class="about__image about__image--como" src="media/about/photo.jpg" alt="">
+                                <img class="about__image about__image--como" src="media/about/photo.jpg" alt="Foto de Aitor Pozo con la franja de cómo trabajo" loading="lazy">
                             </picture>
                         </div>
                     </div>
@@ -586,11 +618,10 @@
                             <picture>
                                 <source srcset="media/about/photo.avif" type="image/avif">
                                 <source srcset="media/about/photo.webp" type="image/webp">
-                                <img class="about__image about__image--busco" src="media/about/photo.jpg" alt="">
+                                <img class="about__image about__image--busco" src="media/about/photo.jpg" alt="Foto de Aitor Pozo con la franja de qué busco" loading="lazy">
                             </picture>
                         </div>
                     </div>
-                            <span class="label about__placeholder">[ Tu foto aquí ]</span>
                         </div>
                         <div class="about__caption">
                             <span class="quote">yo, 2026</span>
@@ -615,35 +646,35 @@
                         </div>
                         <ul class="ticket__list">
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Nombre">
                                     <span>Nombre</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">Aitor Pozo</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Puedes llamarme por mi nombre, sin más.</p>
                             </li>
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Edad">
                                     <span>Edad</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">26</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Nací en 2000, a tiempo para crecer con internet.</p>
                             </li>
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Estudios">
                                     <span>Estudios</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">CEI · 2024–26</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Diseño digital: UX/UI, web y motion.</p>
                             </li>
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Ciudad">
                                     <span>Ciudad</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">Valencia</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Y en remoto, sin problema.</p>
                             </li>
                         </ul>
@@ -656,35 +687,35 @@
                         </div>
                         <ul class="ticket__list">
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Matcha diario">
                                     <span>Matcha diario</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">x3</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Uno para abrir Figma, otro a media mañana y uno «de emergencia».</p>
                             </li>
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Bocetos a lápiz">
                                     <span>Bocetos a lápiz</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">Siempre</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Ninguna idea entra en el ordenador sin pasar antes por papel.</p>
                             </li>
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Herramientas">
                                     <span>Herramientas</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">Figma · AE · Código</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Figma, After Effects, HTML/CSS y algo de JavaScript.</p>
                             </li>
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Música de fondo">
                                     <span>Música de fondo</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">100%</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Sin música no hay concentración.</p>
                             </li>
                         </ul>
@@ -697,27 +728,27 @@
                         </div>
                         <ul class="ticket__list">
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Prácticas / 1er empleo">
                                     <span>Prácticas / 1er empleo</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">2027</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Estudios o equipos donde diseñar y aprender a la vez.</p>
                             </li>
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Proyectos con color">
                                     <span>Proyectos con color</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value"><i class="ri-infinity-line" role="img" aria-label="Infinito"></i></span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Marcas, webs o festivales con ganas de jugar.</p>
                             </li>
                             <li class="ticket__line">
-                                <div class="ticket__row">
+                                <button class="ticket__row" type="button" title="Ver el detalle de Gente curiosa">
                                     <span>Gente curiosa</span>
                                     <span class="ticket__dots"></span>
                                     <span class="ticket__value">Prioritario</span>
-                                </div>
+                                </button>
                                 <p class="ticket__detail">Lo que más me importa es con quién trabajo.</p>
                             </li>
                         </ul>
@@ -769,8 +800,8 @@
                     </div>
 
                     <div class="ticket__buttons">
-                        <a class="btn btn--primary" href="contact.html">¿Hablamos? <i class="ri-arrow-right-line" aria-hidden="true"></i> código 08</a>
-                        <a class="btn btn--secondary" href="#">CV <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+                        <a class="btn btn--primary" href="contact.html" title="Ir a la página de contacto">¿Hablamos? <i class="ri-arrow-right-line" aria-hidden="true"></i> código 08</a>
+                        <a class="btn btn--secondary" href="#" title="Descargar el CV de Aitor">CV <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
                     </div>
 
                     <!-- Borde de abajo en zigzag, como un ticket cortado -->
@@ -790,11 +821,11 @@
             <div class="footer__top">
                 <div class="footer__intro">
                     <span class="label footer__eyebrow">Fin del ticket · código 08</span>
-                    <p class="display-l footer__title">¿hacemos el<br>código 08?</p>
+                    <p class="display-l footer__title"><span class="line">¿hacemos el</span><span class="line">código 08?</span></p>
                 </div>
                 <div class="footer__actions">
-                    <a class="footer__mail subtitle" href="mailto:aitorchipy135@gmail.com">aitorchipy135@gmail.com</a>
-                    <a class="btn btn--primary" href="contact.html">Hablemos <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <a class="footer__mail subtitle" href="mailto:aitorchipy135@gmail.com" title="Escribir un correo a Aitor">aitorchipy135@gmail.com</a>
+                    <a class="btn btn--primary" href="contact.html" title="Ir a la página de contacto">Hablemos <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </div>
             </div>
 
@@ -803,22 +834,22 @@
                 <div class="footer__column">
                     <span class="label footer__label">Navegación</span>
                     <ul class="footer__list">
-                        <li><a class="btn btn--link" href="index.html#projects">Proyectos</a></li>
-                        <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
-                        <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
+                        <li><a class="btn btn--link" href="index.html#projects" title="Ir a la lista de proyectos">Proyectos</a></li>
+                        <li><a class="btn btn--link" href="index.html#about" title="Ir a Sobre mí">Sobre mí</a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto">Contacto</a></li>
                     </ul>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Redes</span>
                     <ul class="footer__list">
-                        <li><a class="btn btn--link" href="https://www.linkedin.com/in/aitor-pozo-ya%C3%B1ez-1b35a8266/" target="_blank">LinkedIn <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
-                        <li><a class="btn btn--link" href="https://github.com/aitorchipy135-cpu" target="_blank">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
-                        <li><a class="btn btn--link" href="mailto:aitorchipy135@gmail.com">Email <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="https://www.linkedin.com/in/aitor-pozo-ya%C3%B1ez-1b35a8266/" target="_blank" title="Perfil de LinkedIn de Aitor (se abre en una pestaña nueva)" rel="noreferrer">LinkedIn <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="https://github.com/aitorchipy135-cpu" target="_blank" title="Perfil de GitHub de Aitor (se abre en una pestaña nueva)" rel="noreferrer">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="mailto:aitorchipy135@gmail.com" title="Escribir un correo a Aitor">Email <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
                     </ul>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Dónde</span>
-                    <p class="body">Valencia, España.<br>Y en remoto, sin problema.</p>
+                    <p class="body"><span class="line">Valencia, España.</span><span class="line">Y en remoto, sin problema.</span></p>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Ahora</span>
@@ -839,12 +870,12 @@
             </div>
 
             <div class="footer__bottom">
-                <a class="footer__logo" href="index.html">
-                    <img class="footer__icon" src="media/logo-code.svg" alt="">
+                <a class="footer__logo" href="index.html" title="Ir a la página de inicio">
+                    <img class="footer__icon" src="media/logo-code.svg" alt="Logo de Aitor Pozo, un código de barras" loading="lazy">
                     aitor pozo
                 </a>
                 <span class="label">© 2026 Aitor Pozo</span>
-                <a class="btn btn--link" href="#top"><span class="label">Volver arriba <i class="ri-arrow-up-line" aria-hidden="true"></i></span></a>
+                <a class="btn btn--link" href="#top" title="Volver al inicio de la página"><span class="label">Volver arriba <i class="ri-arrow-up-line" aria-hidden="true"></i></span></a>
             </div>
         </div>
     </footer>

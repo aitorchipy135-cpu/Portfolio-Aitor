@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Preconnect: el navegador abre la conexión con los servidores externos antes de pedir los archivos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&family=Fraunces:ital,wght@1,500&family=IBM+Plex+Mono:wght@200;400;500&display=swap">
     <link rel="stylesheet" href="css/index.css">
     <script src="js/index.js" defer></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
@@ -33,25 +38,25 @@
 <body>
     <header id="top" class="header">
         <div class="header__block">
-            <a class="header__logo" href="index.html">
-                <img class="header__icon" src="media/logo-code.svg" alt="">
+            <a class="header__logo" href="index.html" title="Ir a la página de inicio">
+                <img class="header__icon" src="media/logo-code.svg" alt="Logo de Aitor Pozo, un código de barras">
                 aitor pozo
             </a>
-            <nav><button id="menu-open" class="header__menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></button>
+            <nav><button type="button" id="menu-open" class="header__menu" aria-label="Abrir menú" title="Abrir menú"><i class="ri-menu-line"></i></button>
                 <ul class="header__nav">
-                    <li><a class="btn btn--link" href="index.html#projects">Proyectos</a></li>
-                    <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
-                    <li><a class="btn btn--link btn--current" href="contact.html">Contacto</a></li>
-                    <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                    <li><a class="btn btn--link" href="index.html#projects" title="Ir a la lista de proyectos">Proyectos</a></li>
+                    <li><a class="btn btn--link" href="index.html#about" title="Ir a Sobre mí">Sobre mí</a></li>
+                    <li><a class="btn btn--link btn--current" href="contact.html" title="Ir a la página de contacto">Contacto</a></li>
+                    <li><a class="btn btn--primary" href="contact.html" title="Ir a la página de contacto">Hablemos</a></li>
                 </ul>
 
                 <div id="popup-menu" class="popup-menu">
-                    <button id="menu-close" class="popup-menu__close" aria-label="Cerrar menú"><i class="ri-close-line"></i></button>
+                    <button type="button" id="menu-close" class="popup-menu__close" aria-label="Cerrar menú" title="Cerrar menú"><i class="ri-close-line"></i></button>
                     <ul class="popup-menu__nav">
-                        <li><a class="btn btn--link" href="index.html#projects"><span class="title">Proyectos</span></a></li>
-                        <li><a class="btn btn--link" href="index.html#about"><span class="title">Sobre mí</span></a></li>
-                        <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
-                        <li><a class="btn btn--link" href="contact.html"><span class="title">Hablemos</span></a></li>
+                        <li><a class="btn btn--link" href="index.html#projects" title="Ir a la lista de proyectos"><span class="title">Proyectos</span></a></li>
+                        <li><a class="btn btn--link" href="index.html#about" title="Ir a Sobre mí"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto"><span class="title">Contacto</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto"><span class="title">Hablemos</span></a></li>
                     </ul>
                 </div>
             </nav>
@@ -63,11 +68,11 @@
         <!-- COLUMNA IZQUIERDA: texto y formulario -->
         <div class="contact__intro">
             <span class="label contact__eyebrow">Contacto · código 08</span>
-            <h1 class="display-l">hagamos el<br>código 08</h1>
+            <h1 class="display-l"><span class="line">hagamos el</span><span class="line">código 08</span></h1>
             <p class="body-l contact__text">Mis 7 proyectos ya tienen color. El 8 lo hacemos juntos: cuéntame tu idea y elige tú el color.</p>
 
             <!-- El formulario aún no envía nada: falta conectarlo (con JS o un servicio de formularios) -->
-            <form class="form" action="#">
+            <form class="form" action="mailto:aitorchipy135@gmail.com" method="post" enctype="text/plain">
                 <div class="form__row">
                     <label class="form__field">
                         <span class="label">01 · Nombre</span>
@@ -107,23 +112,23 @@
                 <fieldset class="form__group">
                     <legend class="label">05 · El color · ninguno está aún en mi paleta</legend>
                     <div class="form__options">
-                        <input class="form__check" type="radio" id="color-rosa" name="color" value="#FF3D7F" aria-label="#FF3D7F">
+                        <input class="form__check" type="radio" id="color-rosa" name="color" value="#FF3D7F" aria-label="Rosa">
                         <label class="btn btn--color form__swatch--rosa" for="color-rosa"></label>
-                        <input class="form__check" type="radio" id="color-azul" name="color" value="#3D5AFE" aria-label="#3D5AFE">
+                        <input class="form__check" type="radio" id="color-azul" name="color" value="#3D5AFE" aria-label="Azul">
                         <label class="btn btn--color form__swatch--azul" for="color-azul"></label>
-                        <input class="form__check" type="radio" id="color-turquesa" name="color" value="#00C2A8" aria-label="#00C2A8">
+                        <input class="form__check" type="radio" id="color-turquesa" name="color" value="#00C2A8" aria-label="Turquesa">
                         <label class="btn btn--color form__swatch--turquesa" for="color-turquesa"></label>
-                        <input class="form__check" type="radio" id="color-amarillo" name="color" value="#FFC800" aria-label="#FFC800">
+                        <input class="form__check" type="radio" id="color-amarillo" name="color" value="#FFC800" aria-label="Amarillo">
                         <label class="btn btn--color form__swatch--amarillo" for="color-amarillo"></label>
-                        <input class="form__check" type="radio" id="color-violeta" name="color" value="#8C52FF" aria-label="#8C52FF">
+                        <input class="form__check" type="radio" id="color-violeta" name="color" value="#8C52FF" aria-label="Violeta">
                         <label class="btn btn--color form__swatch--violeta" for="color-violeta"></label>
-                        <input class="form__check" type="radio" id="color-naranja" name="color" value="#FF5A36" aria-label="#FF5A36">
+                        <input class="form__check" type="radio" id="color-naranja" name="color" value="#FF5A36" aria-label="Naranja">
                         <label class="btn btn--color form__swatch--naranja" for="color-naranja"></label>
                     </div>
                 </fieldset>
 
                 <div class="form__foot">
-                    <button class="btn btn--primary" type="submit">Imprimir el código 08 <i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+                    <button class="btn btn--primary" type="submit" title="Imprimir el código 08">Imprimir el código 08 <i class="ri-arrow-right-line" aria-hidden="true"></i></button>
                     <span class="label form__hint">Te respondo en 48 h</span>
                 </div>
             </form>
@@ -197,11 +202,11 @@
             <div class="footer__top">
                 <div class="footer__intro">
                     <span class="label footer__eyebrow">Fin del ticket · código 08</span>
-                    <p class="display-l footer__title">¿hacemos el<br>código 08?</p>
+                    <p class="display-l footer__title"><span class="line">¿hacemos el</span><span class="line">código 08?</span></p>
                 </div>
                 <div class="footer__actions">
-                    <a class="footer__mail subtitle" href="mailto:aitorchipy135@gmail.com">aitorchipy135@gmail.com</a>
-                    <a class="btn btn--primary" href="contact.html">Hablemos <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <a class="footer__mail subtitle" href="mailto:aitorchipy135@gmail.com" title="Escribir un correo a Aitor">aitorchipy135@gmail.com</a>
+                    <a class="btn btn--primary" href="contact.html" title="Ir a la página de contacto">Hablemos <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </div>
             </div>
 
@@ -210,22 +215,22 @@
                 <div class="footer__column">
                     <span class="label footer__label">Navegación</span>
                     <ul class="footer__list">
-                        <li><a class="btn btn--link" href="index.html#projects">Proyectos</a></li>
-                        <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
-                        <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
+                        <li><a class="btn btn--link" href="index.html#projects" title="Ir a la lista de proyectos">Proyectos</a></li>
+                        <li><a class="btn btn--link" href="index.html#about" title="Ir a Sobre mí">Sobre mí</a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto">Contacto</a></li>
                     </ul>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Redes</span>
                     <ul class="footer__list">
-                        <li><a class="btn btn--link" href="https://www.linkedin.com/in/aitor-pozo-ya%C3%B1ez-1b35a8266/" target="_blank">LinkedIn <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
-                        <li><a class="btn btn--link" href="https://github.com/aitorchipy135-cpu" target="_blank">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
-                        <li><a class="btn btn--link" href="mailto:aitorchipy135@gmail.com">Email <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="https://www.linkedin.com/in/aitor-pozo-ya%C3%B1ez-1b35a8266/" target="_blank" title="Perfil de LinkedIn de Aitor (se abre en una pestaña nueva)" rel="noreferrer">LinkedIn <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="https://github.com/aitorchipy135-cpu" target="_blank" title="Perfil de GitHub de Aitor (se abre en una pestaña nueva)" rel="noreferrer">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="mailto:aitorchipy135@gmail.com" title="Escribir un correo a Aitor">Email <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
                     </ul>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Dónde</span>
-                    <p class="body">Valencia, España.<br>Y en remoto, sin problema.</p>
+                    <p class="body"><span class="line">Valencia, España.</span><span class="line">Y en remoto, sin problema.</span></p>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Ahora</span>
@@ -246,12 +251,12 @@
             </div>
 
             <div class="footer__bottom">
-                <a class="footer__logo" href="index.html">
-                    <img class="footer__icon" src="media/logo-code.svg" alt="">
+                <a class="footer__logo" href="index.html" title="Ir a la página de inicio">
+                    <img class="footer__icon" src="media/logo-code.svg" alt="Logo de Aitor Pozo, un código de barras" loading="lazy">
                     aitor pozo
                 </a>
                 <span class="label">© 2026 Aitor Pozo · Hecho a mano con HTML y CSS</span>
-                <a class="btn btn--link" href="#top"><span class="label">Volver arriba <i class="ri-arrow-up-line" aria-hidden="true"></i></span></a>
+                <a class="btn btn--link" href="#top" title="Volver al inicio de la página"><span class="label">Volver arriba <i class="ri-arrow-up-line" aria-hidden="true"></i></span></a>
             </div>
         </div>
     </footer>

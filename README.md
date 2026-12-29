@@ -148,6 +148,23 @@ flowchart TD
 - La etiqueta del código 08 en contacto, rellenada mientras se escribe en el formulario.
 - Que las franjas de la foto de Sobre mí se queden marcadas al leerlas.
 
+## Entrega final: repaso con la rúbrica
+
+Cambios hechos para la entrega final (rama `entrega-final`). La IA hizo el repaso de la rúbrica y estos cambios de HTML y CSS; el JavaScript lo escribo yo.
+
+- **Clases sin números:** `project--01` → `project--sima`, `chapter--25` → `chapter--m` (peso del capítulo), `form__swatch--01` → `form__swatch--rosa`… El JS usa ahora `data-project="sima"`.
+- **Sin `<br>`:** los saltos de línea son `<span class="line">` con `display: block`.
+- **Enlaces y botones:** todos llevan `title`; los que abren pestaña nueva llevan `rel="noreferrer"`; los botones llevan `type`.
+- **Formulario:** `action="mailto:…"` y `method="post"` (abre el correo con los datos, sin servidor).
+- **Imágenes:** `alt` en todas, `loading="lazy"` en las que no se ven al entrar y `<source media="(max-width: 760px)">` con una versión más pequeña (1080 px) de las fotos grandes. La foto vertical del libro abierto ya no se estira a todo el ancho, para que no se pixele.
+- **Optimización:** `preconnect` a Google Fonts y jsDelivr; las fuentes pasan del `@import` del CSS a un `<link>` en el HTML; márgenes y paddings en *shorthand*.
+- **Accesibilidad:** `:active` en todo lo que se pulsa, contorno con `:focus-visible` para el teclado, contraste del botón «Entrar» del siguiente proyecto y filas del ticket de 24 px de alto mínimo.
+- **Acordeón del ticket:** cada fila es ahora un `<button>` (lo que ejecuta JavaScript tiene que ser un botón).
+- **Filtro por año en el contenedor:** el CSS ya esconde las filas según `data-year` de `.projects__list`, para que el JS solo cambie el contenedor.
+- **Otros:** se quita el texto «[ Tu foto aquí ]» que quedaba encima de la foto; el contador «00 /07» ya no se parte en dos líneas en tablet.
+
+**Lighthouse** (en local, móvil y escritorio): Rendimiento 98–100, Accesibilidad 100, SEO 100. Prácticas recomendadas 96 en local solo porque el entorno de pruebas bloquea la CDN de los iconos; en Vercel no pasa.
+
 ## Cambios respecto al diseño
 
 | En el diseño | En la web | Por qué |
