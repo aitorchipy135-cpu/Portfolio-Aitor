@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Preconnect: el navegador abre la conexión con los servidores externos antes de pedir los archivos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&family=Fraunces:ital,wght@1,500&family=IBM+Plex+Mono:wght@200;400;500&display=swap">
     <link rel="stylesheet" href="css/index.css">
     <script src="js/index.js" defer></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
@@ -33,36 +38,36 @@
 <body>
     <header id="top" class="header">
         <div class="header__block">
-            <a class="header__logo" href="index.html">
-                <img class="header__icon" src="media/logo-code.svg" alt="">
+            <a class="header__logo" href="index.html" title="Ir a la página de inicio">
+                <img class="header__icon" src="media/logo-code.svg" alt="Logo de Aitor Pozo, un código de barras">
                 aitor pozo
             </a>
-            <nav><button id="menu-open" class="header__menu" aria-label="Abrir menú"><i class="ri-menu-line"></i></button>
+            <nav><button type="button" id="menu-open" class="header__menu" aria-label="Abrir menú" title="Abrir menú"><i class="ri-menu-line"></i></button>
                 <ul class="header__nav">
-                    <li><a class="btn btn--link btn--current" href="index.html#projects">Proyectos</a></li>
-                    <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
-                    <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
-                    <li><a class="btn btn--primary" href="contact.html">Hablemos</a></li>
+                    <li><a class="btn btn--link btn--current" href="index.html#projects" title="Ir a la lista de proyectos">Proyectos</a></li>
+                    <li><a class="btn btn--link" href="index.html#about" title="Ir a Sobre mí">Sobre mí</a></li>
+                    <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto">Contacto</a></li>
+                    <li><a class="btn btn--primary" href="contact.html" title="Ir a la página de contacto">Hablemos</a></li>
                 </ul>
 
                 <div id="popup-menu" class="popup-menu">
-                    <button id="menu-close" class="popup-menu__close" aria-label="Cerrar menú"><i class="ri-close-line"></i></button>
+                    <button type="button" id="menu-close" class="popup-menu__close" aria-label="Cerrar menú" title="Cerrar menú"><i class="ri-close-line"></i></button>
                     <ul class="popup-menu__nav">
-                        <li><a class="btn btn--link" href="index.html#projects"><span class="title">Proyectos</span></a></li>
-                        <li><a class="btn btn--link" href="index.html#about"><span class="title">Sobre mí</span></a></li>
-                        <li><a class="btn btn--link" href="contact.html"><span class="title">Contacto</span></a></li>
-                        <li><a class="btn btn--link" href="contact.html"><span class="title">Hablemos</span></a></li>
+                        <li><a class="btn btn--link" href="index.html#projects" title="Ir a la lista de proyectos"><span class="title">Proyectos</span></a></li>
+                        <li><a class="btn btn--link" href="index.html#about" title="Ir a Sobre mí"><span class="title">Sobre mí</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto"><span class="title">Contacto</span></a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto"><span class="title">Hablemos</span></a></li>
                     </ul>
                 </div>
             </nav>
         </div>
     </header>
 
-    <main id="project-page" class="detail detail--04" data-project="04">
+    <main id="project-page" class="detail detail--sima" data-project="sima">
 
         <!-- COLUMNA LATERAL: se queda fija al hacer scroll (position: sticky) -->
         <aside class="detail__aside">
-            <a class="btn btn--link detail__back" href="index.html#projects"><span class="label"><i class="ri-arrow-left-line" aria-hidden="true"></i> Índice</span></a>
+            <a class="btn btn--link detail__back" href="index.html#projects" title="Ir a la lista de proyectos"><span class="label"><i class="ri-arrow-left-line" aria-hidden="true"></i> Índice</span></a>
             <span class="label detail__meta">04 · Packaging · 2025</span>
             <span class="subtitle">Sima</span>
 
@@ -74,13 +79,13 @@
                     <div class="detail__bar detail__bar--m"></div>
                     <div class="detail__bar detail__bar--m"></div>
                 </div>
-                <span class="label">Su código · 4 barras<br>una por capítulo</span>
+                <span class="label"><span class="line">Su código · 4 barras</span><span class="line">una por capítulo</span></span>
             </div>
 
             <span class="micro detail__rail-title">Capítulos · grosor = peso</span>
             <ul class="detail__rail">
                 <li>
-                    <a class="chapter-link chapter-link--20" href="#chapter-01">
+                    <a class="chapter-link chapter-link--s" href="#chapter-01" title="Ir al capítulo 01 El encargo">
                         <span class="chapter-link__bar"></span>
                         <span class="chapter-link__text">
                             <span class="label">01 El encargo</span>
@@ -89,7 +94,7 @@
                     </a>
                 </li>
                 <li>
-                    <a class="chapter-link chapter-link--25" href="#chapter-02">
+                    <a class="chapter-link chapter-link--m" href="#chapter-02" title="Ir al capítulo 02 El concepto">
                         <span class="chapter-link__bar"></span>
                         <span class="chapter-link__text">
                             <span class="label">02 El concepto</span>
@@ -98,7 +103,7 @@
                     </a>
                 </li>
                 <li>
-                    <a class="chapter-link chapter-link--30" href="#chapter-03">
+                    <a class="chapter-link chapter-link--l" href="#chapter-03" title="Ir al capítulo 03 El envase">
                         <span class="chapter-link__bar"></span>
                         <span class="chapter-link__text">
                             <span class="label">03 El envase</span>
@@ -107,7 +112,7 @@
                     </a>
                 </li>
                 <li>
-                    <a class="chapter-link chapter-link--25" href="#chapter-04">
+                    <a class="chapter-link chapter-link--m" href="#chapter-04" title="Ir al capítulo 04 La caja">
                         <span class="chapter-link__bar"></span>
                         <span class="chapter-link__text">
                             <span class="label">04 La caja</span>
@@ -135,14 +140,16 @@
             </div>
 
             <picture>
+                <source media="(max-width: 760px)" srcset="media/projects/sima-mobile.avif" type="image/avif">
+                <source media="(max-width: 760px)" srcset="media/projects/sima-mobile.webp" type="image/webp">
                 <source srcset="media/projects/sima.avif" type="image/avif">
                 <source srcset="media/projects/sima.webp" type="image/webp">
-                <img class="detail__hero" src="media/projects/sima.jpg" alt="Frasco de sérum Sima junto a su caja Neutre">
+                <img class="detail__hero" src="media/projects/sima.jpg" alt="Frasco de sérum Sima junto a su caja Neutre" loading="lazy">
             </picture>
 
             <!-- CAPÍTULOS -->
 
-            <section id="chapter-01" class="chapter chapter--20">
+            <section id="chapter-01" class="chapter chapter--s">
                 <div class="chapter__head">
                     <span class="label">01</span>
                     <span class="chapter__weight"><span class="chapter__fill"></span></span>
@@ -152,7 +159,7 @@
                 <p class="body-l chapter__text">Crear desde cero un producto de cosmética, marca incluida. Lo hice junto a un diseñador de producto: él se encargó de la forma y del render, y yo de toda la parte gráfica.</p>
             </section>
 
-            <section id="chapter-02" class="chapter chapter--25">
+            <section id="chapter-02" class="chapter chapter--m">
                 <div class="chapter__head">
                     <span class="label">02</span>
                     <span class="chapter__weight"><span class="chapter__fill"></span></span>
@@ -162,14 +169,16 @@
                 <p class="body-l chapter__text">Decidimos hacer un sérum a base de plata. La forma del frasco imita los relieves de las minas de donde se saca la plata.</p>
                 <div class="chapter__images chapter__images--big">
                     <picture>
+                        <source media="(max-width: 760px)" srcset="media/projects/sima/frasco-roca-mobile.avif" type="image/avif">
+                        <source media="(max-width: 760px)" srcset="media/projects/sima/frasco-roca-mobile.webp" type="image/webp">
                         <source srcset="media/projects/sima/frasco-roca.avif" type="image/avif">
                         <source srcset="media/projects/sima/frasco-roca.webp" type="image/webp">
-                        <img class="chapter__image" src="media/projects/sima/frasco-roca.jpg" alt="Frasco de Sima sobre una roca">
+                        <img class="chapter__image" src="media/projects/sima/frasco-roca.jpg" alt="Frasco de Sima sobre una roca" loading="lazy">
                     </picture>
                 </div>
             </section>
 
-            <section id="chapter-03" class="chapter chapter--30">
+            <section id="chapter-03" class="chapter chapter--l">
                 <div class="chapter__head">
                     <span class="label">03</span>
                     <span class="chapter__weight"><span class="chapter__fill"></span></span>
@@ -181,17 +190,17 @@
                     <picture>
                         <source srcset="media/projects/sima/frasco-cuentagotas.avif" type="image/avif">
                         <source srcset="media/projects/sima/frasco-cuentagotas.webp" type="image/webp">
-                        <img class="chapter__image" src="media/projects/sima/frasco-cuentagotas.jpg" alt="Frasco de sérum con el cuentagotas suspendido">
+                        <img class="chapter__image" src="media/projects/sima/frasco-cuentagotas.jpg" alt="Frasco de sérum con el cuentagotas suspendido" loading="lazy">
                     </picture>
                     <picture>
                         <source srcset="media/projects/sima/frasco-rocas.avif" type="image/avif">
                         <source srcset="media/projects/sima/frasco-rocas.webp" type="image/webp">
-                        <img class="chapter__image" src="media/projects/sima/frasco-rocas.jpg" alt="Frasco de Sima entre rocas">
+                        <img class="chapter__image" src="media/projects/sima/frasco-rocas.jpg" alt="Frasco de Sima entre rocas" loading="lazy">
                     </picture>
                 </div>
             </section>
 
-            <section id="chapter-04" class="chapter chapter--25">
+            <section id="chapter-04" class="chapter chapter--m">
                 <div class="chapter__head">
                     <span class="label">04</span>
                     <span class="chapter__weight"><span class="chapter__fill"></span></span>
@@ -201,15 +210,17 @@
                 <p class="body-l chapter__text">La caja lleva líneas topográficas, como un mapa del relieve de la mina, para que el frasco y la caja cuenten la misma historia.</p>
                 <div class="chapter__images chapter__images--big">
                     <picture>
+                        <source media="(max-width: 760px)" srcset="media/projects/sima/cajas-mobile.avif" type="image/avif">
+                        <source media="(max-width: 760px)" srcset="media/projects/sima/cajas-mobile.webp" type="image/webp">
                         <source srcset="media/projects/sima/cajas.avif" type="image/avif">
                         <source srcset="media/projects/sima/cajas.webp" type="image/webp">
-                        <img class="chapter__image" src="media/projects/sima/cajas.jpg" alt="Cajas de Sima con líneas topográficas">
+                        <img class="chapter__image" src="media/projects/sima/cajas.jpg" alt="Cajas de Sima con líneas topográficas" loading="lazy">
                     </picture>
                 </div>
             </section>
 
             <!-- SIGUIENTE PROYECTO: mismo efecto de cortina que en la lista -->
-            <a class="next next--05" href="project-chocolate.html">
+            <a class="next next--chocolate" href="project-chocolate.html" title="Ir al siguiente proyecto: Chocolate Consum">
                 <div class="next__text">
                     <span class="label">Siguiente · cuatro capítulos · pasa por encima para leer su código</span>
                     <span class="title">05 · Chocolate Consum</span>
@@ -244,11 +255,11 @@
             <div class="footer__top">
                 <div class="footer__intro">
                     <span class="label footer__eyebrow">Fin del ticket · código 08</span>
-                    <p class="display-l footer__title">¿hacemos el<br>código 08?</p>
+                    <p class="display-l footer__title"><span class="line">¿hacemos el</span><span class="line">código 08?</span></p>
                 </div>
                 <div class="footer__actions">
-                    <a class="footer__mail subtitle" href="mailto:aitorchipy135@gmail.com">aitorchipy135@gmail.com</a>
-                    <a class="btn btn--primary" href="contact.html">Hablemos <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <a class="footer__mail subtitle" href="mailto:aitorchipy135@gmail.com" title="Escribir un correo a Aitor">aitorchipy135@gmail.com</a>
+                    <a class="btn btn--primary" href="contact.html" title="Ir a la página de contacto">Hablemos <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </div>
             </div>
 
@@ -257,22 +268,22 @@
                 <div class="footer__column">
                     <span class="label footer__label">Navegación</span>
                     <ul class="footer__list">
-                        <li><a class="btn btn--link" href="index.html#projects">Proyectos</a></li>
-                        <li><a class="btn btn--link" href="index.html#about">Sobre mí</a></li>
-                        <li><a class="btn btn--link" href="contact.html">Contacto</a></li>
+                        <li><a class="btn btn--link" href="index.html#projects" title="Ir a la lista de proyectos">Proyectos</a></li>
+                        <li><a class="btn btn--link" href="index.html#about" title="Ir a Sobre mí">Sobre mí</a></li>
+                        <li><a class="btn btn--link" href="contact.html" title="Ir a la página de contacto">Contacto</a></li>
                     </ul>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Redes</span>
                     <ul class="footer__list">
-                        <li><a class="btn btn--link" href="https://www.linkedin.com/in/aitor-pozo-ya%C3%B1ez-1b35a8266/" target="_blank">LinkedIn <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
-                        <li><a class="btn btn--link" href="https://github.com/aitorchipy135-cpu" target="_blank">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
-                        <li><a class="btn btn--link" href="mailto:aitorchipy135@gmail.com">Email <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="https://www.linkedin.com/in/aitor-pozo-ya%C3%B1ez-1b35a8266/" target="_blank" title="Perfil de LinkedIn de Aitor (se abre en una pestaña nueva)" rel="noreferrer">LinkedIn <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="https://github.com/aitorchipy135-cpu" target="_blank" title="Perfil de GitHub de Aitor (se abre en una pestaña nueva)" rel="noreferrer">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                        <li><a class="btn btn--link" href="mailto:aitorchipy135@gmail.com" title="Escribir un correo a Aitor">Email <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
                     </ul>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Dónde</span>
-                    <p class="body">Valencia, España.<br>Y en remoto, sin problema.</p>
+                    <p class="body"><span class="line">Valencia, España.</span><span class="line">Y en remoto, sin problema.</span></p>
                 </div>
                 <div class="footer__column">
                     <span class="label footer__label">Ahora</span>
@@ -282,23 +293,23 @@
 
             <!-- Código de cierre: los 7 proyectos y el hueco del 08 -->
             <div class="footer__code">
-                <span class="footer__bar footer__bar--01 footer__bar--m"></span>
-                <span class="footer__bar footer__bar--02 footer__bar--s"></span>
-                <span class="footer__bar footer__bar--03 footer__bar--l"></span>
-                <span class="footer__bar footer__bar--04 footer__bar--s"></span>
-                <span class="footer__bar footer__bar--05 footer__bar--m"></span>
-                <span class="footer__bar footer__bar--06 footer__bar--l"></span>
-                <span class="footer__bar footer__bar--07 footer__bar--s"></span>
+                <span class="footer__bar footer__bar--jugadores-no-deseados footer__bar--m"></span>
+                <span class="footer__bar footer__bar--app-delivery footer__bar--s"></span>
+                <span class="footer__bar footer__bar--juegaterapia footer__bar--l"></span>
+                <span class="footer__bar footer__bar--sima footer__bar--s"></span>
+                <span class="footer__bar footer__bar--chocolate footer__bar--m"></span>
+                <span class="footer__bar footer__bar--melones-bollo footer__bar--l"></span>
+                <span class="footer__bar footer__bar--no-te-despiertes footer__bar--s"></span>
                 <span class="footer__bar footer__bar--new footer__bar--m"></span>
             </div>
 
             <div class="footer__bottom">
-                <a class="footer__logo" href="index.html">
-                    <img class="footer__icon" src="media/logo-code.svg" alt="">
+                <a class="footer__logo" href="index.html" title="Ir a la página de inicio">
+                    <img class="footer__icon" src="media/logo-code.svg" alt="Logo de Aitor Pozo, un código de barras" loading="lazy">
                     aitor pozo
                 </a>
                 <span class="label">© 2026 Aitor Pozo · Hecho a mano con HTML y CSS</span>
-                <a class="btn btn--link" href="#top"><span class="label">Volver arriba <i class="ri-arrow-up-line" aria-hidden="true"></i></span></a>
+                <a class="btn btn--link" href="#top" title="Volver al inicio de la página"><span class="label">Volver arriba <i class="ri-arrow-up-line" aria-hidden="true"></i></span></a>
             </div>
         </div>
     </footer>

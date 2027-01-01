@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&family=Fraunces:ital,wght@1,500&family=IBM+Plex+Mono:wght@200;400;500&display=swap');
+/* Las fuentes de Google se cargan con <link> en el HTML (con preconnect, más rápido que @import) */
 
 /* [IA] Los nombres y valores de las variables los decidí yo. Los clamp() de las fuentes
    (tamaño fluido entre móvil y escritorio) los calculó la IA. */
@@ -88,7 +88,7 @@
     --font-quote: 500 italic clamp(1.375rem, 1.189rem + 0.762vw, 1.875rem) "Fraunces", serif;
     --font-body-l: 400 clamp(1.063rem, 0.947rem + 0.475vw, 1.375rem) "Schibsted Grotesk", sans-serif;
     --font-body: 500 clamp(1rem, 0.977rem + 0.096vw, 1.063rem) "Schibsted Grotesk", sans-serif;
-    --font-label: 400 clamp(0.688rem, 0.665rem + 0.094vw, 0.75rem) "IBM Plex Mono", monospace;
+    --font-label: 400 clamp(0.75rem, 0.727rem + 0.094vw, 0.8125rem) "IBM Plex Mono", monospace;
     --font-micro: 200 clamp(0.625rem, 0.602rem + 0.096vw, 0.688rem) "IBM Plex Mono", monospace;
 
     /* Nombre de la home: 58px en móvil y 188px en escritorio */
@@ -189,6 +189,11 @@ p, .body {
     font: var(--font-micro);
     text-transform: uppercase;
     color: var(--color-subtext);
+}
+
+/* Salto de línea sin <br>: cada trozo del texto va en su propia línea */
+.line {
+    display: block;
 }
 
 /********************** BOTONES **********************/
@@ -479,7 +484,7 @@ p, .body {
     flex-direction: column;
     gap: var(--size-s);
     flex: 0 1 26.25rem;
-    padding-bottom: var(--size-xs);
+    padding: 0 0 var(--size-xs);
 }
 
 .hero__status {
@@ -503,12 +508,12 @@ p, .body {
 }
 
 .code__head {
-    margin-bottom: var(--size-s);
+    margin: 0 0 var(--size-s);
     color: var(--color-subtext);
 }
 
 .code__foot {
-    margin-top: var(--size-s);
+    margin: var(--size-s) 0 0;
 }
 
 .code__meta {
@@ -539,13 +544,13 @@ p, .body {
     flex-direction: column;
     align-items: center;
 
-    &.code__group--01 { --group-color: var(--color-01); }
-    &.code__group--02 { --group-color: var(--color-02); }
-    &.code__group--03 { --group-color: var(--color-03); }
-    &.code__group--04 { --group-color: var(--color-04); }
-    &.code__group--05 { --group-color: var(--color-05); }
-    &.code__group--06 { --group-color: var(--color-06); }
-    &.code__group--07 { --group-color: var(--color-07); }
+    &.code__group--jugadores-no-deseados { --group-color: var(--color-01); }
+    &.code__group--app-delivery { --group-color: var(--color-02); }
+    &.code__group--juegaterapia { --group-color: var(--color-03); }
+    &.code__group--sima { --group-color: var(--color-04); }
+    &.code__group--chocolate { --group-color: var(--color-05); }
+    &.code__group--melones-bollo { --group-color: var(--color-06); }
+    &.code__group--no-te-despiertes { --group-color: var(--color-07); }
 }
 
 .code__bar {
@@ -567,7 +572,7 @@ p, .body {
 }
 
 .code__num {
-    margin-top: var(--size-xs);
+    margin: var(--size-xs) 0 0;
     transition: color .3s;
 }
 
@@ -636,6 +641,12 @@ p, .body {
     }
 }
 
+.projects__score {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--size-m);
+}
+
 .projects__counter {
     display: flex;
     flex-direction: column;
@@ -679,13 +690,13 @@ p, .body {
 
 .projects__tools-label {
     color: var(--color-subtext);
-    margin-right: var(--size-xs);
+    margin: 0 var(--size-xs) 0 0;
 }
 
 .projects__seen {
     display: flex;
     gap: .1875rem;
-    margin-right: var(--size-xs);
+    margin: 0 var(--size-xs) 0 0;
 }
 
 .projects__seen-bar {
@@ -694,31 +705,31 @@ p, .body {
     background-color: var(--color-off);
     transition: background-color .4s;
 
-    &.projects__seen-bar--01 {
+    &.projects__seen-bar--jugadores-no-deseados {
         --bar-color: var(--color-01);
     }
 
-    &.projects__seen-bar--02 {
+    &.projects__seen-bar--app-delivery {
         --bar-color: var(--color-02);
     }
 
-    &.projects__seen-bar--03 {
+    &.projects__seen-bar--juegaterapia {
         --bar-color: var(--color-03);
     }
 
-    &.projects__seen-bar--04 {
+    &.projects__seen-bar--sima {
         --bar-color: var(--color-04);
     }
 
-    &.projects__seen-bar--05 {
+    &.projects__seen-bar--chocolate {
         --bar-color: var(--color-05);
     }
 
-    &.projects__seen-bar--06 {
+    &.projects__seen-bar--melones-bollo {
         --bar-color: var(--color-06);
     }
 
-    &.projects__seen-bar--07 {
+    &.projects__seen-bar--no-te-despiertes {
         --bar-color: var(--color-07);
     }
 
@@ -769,8 +780,8 @@ p, .body {
     justify-content: space-between;
     align-items: center;
     gap: var(--size-s);
-    margin-top: var(--size-l);
-    padding-top: var(--size-s);
+    margin: var(--size-l) 0 0;
+    padding: var(--size-s) 0 0;
     border-top: .0625rem solid var(--color-line);
 }
 
@@ -789,18 +800,28 @@ p, .body {
 
     /* [IA] Patrón propuesto por la IA: cada modificador guarda el color de su proyecto en una
        variable local (--project-color) y el resto de reglas la usan. */
-    &.project--01 { --project-color: var(--color-01); }
-    &.project--02 { --project-color: var(--color-02); }
-    &.project--03 { --project-color: var(--color-03); }
-    &.project--04 { --project-color: var(--color-04); }
-    &.project--05 { --project-color: var(--color-05); }
-    &.project--06 { --project-color: var(--color-06); }
-    &.project--07 { --project-color: var(--color-07); }
+    &.project--jugadores-no-deseados { --project-color: var(--color-01); }
+    &.project--app-delivery { --project-color: var(--color-02); }
+    &.project--juegaterapia { --project-color: var(--color-03); }
+    &.project--sima { --project-color: var(--color-04); }
+    &.project--chocolate { --project-color: var(--color-05); }
+    &.project--melones-bollo { --project-color: var(--color-06); }
+    &.project--no-te-despiertes { --project-color: var(--color-07); }
 }
 
 /* Proyecto oculto por el filtro de año (la clase la pone el JavaScript).
    Va después de .project para ganarle al display: grid */
 .project--hidden {
+    display: none;
+}
+
+/* Filtro con el aviso en el CONTENEDOR: el JavaScript solo cambia data-year de la lista
+   y el CSS esconde las filas de otros años. Así no hay que recorrer las filas una a una.
+   (Cuando el JS use esto, .project--hidden ya no hará falta) */
+.projects__list[data-year="2026"] .project:not([data-year="2026"]),
+.projects__list[data-year="2025"] .project:not([data-year="2025"]),
+.projects__list[data-year="2024"] .project:not([data-year="2024"]),
+.projects__list[data-year="2023"] .project:not([data-year="2023"]) {
     display: none;
 }
 
@@ -813,7 +834,7 @@ p, .body {
 .project__category {
     color: var(--color-subtext);
     text-align: right;
-    padding-right: var(--size-s);
+    padding: 0 var(--size-s) 0 0;
 }
 
 /* Mini código de 6 rayas al final de cada fila */
@@ -963,7 +984,7 @@ p, .body {
 }
 
 .about__quote {
-    margin-top: var(--size-xs);
+    margin: var(--size-xs) 0 0;
 }
 
 .about__hint {
@@ -988,7 +1009,7 @@ p, .body {
     position: absolute;
     top: -0.875rem;
     left: 50%;
-    margin-left: -2.1875rem;
+    margin: 0 0 0 -2.1875rem;
     width: 4.375rem;
     height: 1.75rem;
     background-color: var(--color-tape);
@@ -1019,11 +1040,11 @@ p, .body {
     }
 
     /* Cada franja sube la foto para enseñar su trozo */
-    &.about__image--02 {
+    &.about__image--como {
         top: -8.75rem;
     }
 
-    &.about__image--03 {
+    &.about__image--busco {
         top: -17.5rem;
     }
 }
@@ -1033,16 +1054,16 @@ p, .body {
     position: relative;
     height: 8.75rem;
 
-    &.about__zone--01 {
+    &.about__zone--quien {
         --zone-color: var(--color-04);
     }
 
-    &.about__zone--02 {
+    &.about__zone--como {
         --zone-color: var(--color-03);
         border-top: .09375rem dashed var(--color-white-soft);
     }
 
-    &.about__zone--03 {
+    &.about__zone--busco {
         --zone-color: var(--color-06);
         border-top: .09375rem dashed var(--color-white-soft);
     }
@@ -1069,12 +1090,6 @@ p, .body {
     transition: background-color .6s;
 }
 
-.about__placeholder {
-    position: absolute;
-    left: .875rem;
-    bottom: .75rem;
-    color: var(--color-white);
-}
 
 .about__caption {
     display: flex;
@@ -1138,17 +1153,17 @@ p, .body {
     border-radius: .25rem;
     transition: background-color .3s, border-color .6s;
 
-    &.ticket__section--01 {
+    &.ticket__section--quien {
         --zone-color: var(--color-04);
         --zone-light: var(--color-04-light);
     }
 
-    &.ticket__section--02 {
+    &.ticket__section--como {
         --zone-color: var(--color-03);
         --zone-light: var(--color-03-light);
     }
 
-    &.ticket__section--03 {
+    &.ticket__section--busco {
         --zone-color: var(--color-06);
         --zone-light: var(--color-06-light);
     }
@@ -1172,13 +1187,27 @@ p, .body {
 
 .ticket__line {
     padding: var(--size-xxs) 0;
-    cursor: pointer;
 }
 
 /* Fila: nombre ...... valor */
 .ticket__row {
     display: flex;
     align-items: baseline;
+}
+
+/* En las líneas que se abren la fila es un <button> (el acordeón lo abre con JavaScript),
+   así que le quito el aspecto de botón del navegador */
+.ticket__line .ticket__row {
+    width: 100%;
+    min-height: 1.5rem; /* 24px: tamaño mínimo para poder pulsarlo bien con el dedo */
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    text-transform: inherit;
+    cursor: pointer;
 }
 
 /* [IA] Puntitos de ticket propuestos por la IA: un span con flex: 1 que ocupa el hueco
@@ -1203,7 +1232,7 @@ p, .body {
     color: var(--color-subtext);
     font: var(--font-label);
     text-transform: none;
-    transition: max-height .3s, opacity .3s;
+    transition: max-height .3s, opacity .3s, padding-top .3s;
 }
 
 /* Interacción del ticket */
@@ -1227,7 +1256,7 @@ p, .body {
 .ticket__line:hover .ticket__detail, .ticket__line--open .ticket__detail {
     max-height: 2.5rem;
     opacity: 1;
-    padding-top: .1875rem;
+    padding: .1875rem 0 0;
 }
 
 /* Totales */
@@ -1242,7 +1271,7 @@ p, .body {
 }
 
 .ticket__total {
-    margin-top: .375rem;
+    margin: .375rem 0 0;
 }
 
 /* Código de barras del ticket */
@@ -1251,7 +1280,7 @@ p, .body {
     flex-direction: column;
     align-items: center;
     gap: .375rem;
-    margin-top: 1.125rem;
+    margin: 1.125rem 0 0;
 }
 
 .ticket__bars {
@@ -1288,15 +1317,15 @@ p, .body {
 }
 
 /* Al pasar por el ticket se pinta con los 3 colores */
-.ticket:hover .ticket__bar--01 {
+.ticket:hover .ticket__bar--quien {
     background-color: var(--color-04);
 }
 
-.ticket:hover .ticket__bar--02 {
+.ticket:hover .ticket__bar--como {
     background-color: var(--color-03);
 }
 
-.ticket:hover .ticket__bar--03 {
+.ticket:hover .ticket__bar--busco {
     background-color: var(--color-06);
 }
 
@@ -1305,7 +1334,7 @@ p, .body {
 }
 
 .ticket__thanks {
-    margin-top: var(--size-xs);
+    margin: var(--size-xs) 0 0;
     font-weight: 500;
 }
 
@@ -1313,7 +1342,7 @@ p, .body {
     display: flex;
     justify-content: center;
     gap: .625rem;
-    margin-top: .875rem;
+    margin: .875rem 0 0;
     text-transform: none;
 }
 
@@ -1340,31 +1369,31 @@ p, .body {
     margin: 0 auto;
     padding: var(--size-l) var(--size-xl) 0;
 
-    &.detail--01 {
+    &.detail--jugadores-no-deseados {
         --project-color: var(--color-01);
     }
 
-    &.detail--02 {
+    &.detail--app-delivery {
         --project-color: var(--color-02);
     }
 
-    &.detail--03 {
+    &.detail--juegaterapia {
         --project-color: var(--color-03);
     }
 
-    &.detail--04 {
+    &.detail--sima {
         --project-color: var(--color-04);
     }
 
-    &.detail--05 {
+    &.detail--chocolate {
         --project-color: var(--color-05);
     }
 
-    &.detail--06 {
+    &.detail--melones-bollo {
         --project-color: var(--color-06);
     }
 
-    &.detail--07 {
+    &.detail--no-te-despiertes {
         --project-color: var(--color-07);
     }
 }
@@ -1383,7 +1412,7 @@ p, .body {
 
 .detail__back {
     align-self: flex-start;
-    margin-bottom: var(--size-xs);
+    margin: 0 0 var(--size-xs);
 }
 
 .detail__meta {
@@ -1394,7 +1423,7 @@ p, .body {
     display: flex;
     align-items: center;
     gap: .75rem;
-    margin-top: var(--size-xs);
+    margin: var(--size-xs) 0 0;
     padding: .625rem .75rem;
     border-radius: var(--radius-m);
     background-color: var(--color-surface-hover);
@@ -1423,7 +1452,7 @@ p, .body {
 }
 
 .detail__rail-title {
-    margin-top: var(--size-m);
+    margin: var(--size-m) 0 0;
 }
 
 .detail__rail {
@@ -1434,35 +1463,35 @@ p, .body {
 .chapter-link {
     display: flex;
     gap: .875rem;
-    margin-bottom: .625rem;
+    margin: 0 0 .625rem;
     color: var(--color-text);
     text-decoration: none;
 
-    &.chapter-link--15 {
+    &.chapter-link--xs {
         height: 3.8125rem; /* 15% */
     }
 
-    &.chapter-link--20 {
+    &.chapter-link--s {
         height: 5.125rem; /* 20% */
     }
 
-    &.chapter-link--25 {
+    &.chapter-link--m {
         height: 6.375rem; /* 25% */
     }
 
-    &.chapter-link--30 {
+    &.chapter-link--l {
         height: 7.6875rem; /* 30% */
     }
 
-    &.chapter-link--35 {
+    &.chapter-link--xl {
         height: 9rem; /* 35% */
     }
 
-    &.chapter-link--40 {
+    &.chapter-link--xxl {
         height: 10.25rem; /* 40% */
     }
 
-    &.chapter-link--50 {
+    &.chapter-link--xxxl {
         height: 12.8125rem; /* 50% */
     }
 }
@@ -1490,14 +1519,14 @@ p, .body {
 
 .detail__content {
     flex: 1;
-    padding-left: var(--size-m);
+    padding: 0 0 0 var(--size-m);
 }
 
 .detail__intro {
     display: flex;
     align-items: flex-start;
     gap: var(--size-xl);
-    margin-top: var(--size-l);
+    margin: var(--size-l) 0 0;
 
     & p {
         width: 50%;
@@ -1510,7 +1539,7 @@ p, .body {
     grid-template-columns: 1fr 1fr;
     gap: 1.125rem var(--size-m);
     width: 50%;
-    padding-top: .875rem;
+    padding: .875rem 0 0;
     border-top: .09375rem solid var(--color-text);
 }
 
@@ -1528,7 +1557,7 @@ p, .body {
     display: block;
     width: 100%;
     height: 31.25rem;
-    margin-top: 2.75rem;
+    margin: 2.75rem 0 0;
     border-radius: var(--radius-m);
     object-fit: cover;
 }
@@ -1536,33 +1565,33 @@ p, .body {
 /* CAPÍTULOS */
 
 .chapter {
-    margin-top: var(--size-xxl);
+    margin: var(--size-xxl) 0 0;
 
-    &.chapter--15 {
+    &.chapter--xs {
         --chapter-weight: 15%;
     }
 
-    &.chapter--20 {
+    &.chapter--s {
         --chapter-weight: 20%;
     }
 
-    &.chapter--25 {
+    &.chapter--m {
         --chapter-weight: 25%;
     }
 
-    &.chapter--30 {
+    &.chapter--l {
         --chapter-weight: 30%;
     }
 
-    &.chapter--35 {
+    &.chapter--xl {
         --chapter-weight: 35%;
     }
 
-    &.chapter--40 {
+    &.chapter--xxl {
         --chapter-weight: 40%;
     }
 
-    &.chapter--50 {
+    &.chapter--xxxl {
         --chapter-weight: 50%;
     }
 }
@@ -1571,7 +1600,7 @@ p, .body {
     display: flex;
     align-items: center;
     gap: 1.125rem;
-    margin-bottom: var(--size-m);
+    margin: 0 0 var(--size-m);
 }
 
 /* Barra de peso: gris por fuera y se rellena con el color */
@@ -1597,14 +1626,14 @@ p, .body {
 
 .chapter__text {
     max-width: 42.5rem;
-    margin-top: 1.25rem;
+    margin: 1.25rem 0 0;
 }
 
 .chapter__images {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 1.25rem;
-    margin-top: 2.25rem;
+    margin: 2.25rem 0 0;
 
     &.chapter__images--big {
         grid-template-columns: 1fr;
@@ -1617,6 +1646,11 @@ p, .body {
     /* Imagen muy panorámica: se ve entera, sin recortar */
     &.chapter__images--auto {
         grid-template-columns: 1fr;
+    }
+
+    /* Foto vertical pequeña: no la estiro a todo el ancho para que no se pixele */
+    &.chapter__images--vertical {
+        grid-template-columns: minmax(0, 30.25rem);
     }
 }
 
@@ -1636,20 +1670,20 @@ p, .body {
     height: 25rem;
 }
 
-.chapter__images--auto .chapter__image {
+.chapter__images--auto .chapter__image, .chapter__images--vertical .chapter__image {
     height: auto;
 }
 
 /* Botón dentro de un capítulo (Figma, GitHub) */
 .chapter__link {
-    margin-top: var(--size-l);
+    margin: var(--size-l) 0 0;
 }
 
 .chapter__stats {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 1.25rem;
-    margin-top: 2.25rem;
+    margin: 2.25rem 0 0;
     list-style: none;
 }
 
@@ -1657,7 +1691,7 @@ p, .body {
     display: flex;
     flex-direction: column;
     gap: .375rem;
-    padding-top: .875rem;
+    padding: .875rem 0 0;
     border-top: .09375rem solid var(--color-text);
 
     & .label {
@@ -1672,37 +1706,37 @@ p, .body {
     justify-content: space-between;
     align-items: flex-end;
     gap: var(--size-l);
-    margin-top: var(--size-xxl);
+    margin: var(--size-xxl) 0 0;
     padding: 1.75rem 0 6.25rem;
     border-top: .09375rem solid var(--color-text);
     color: var(--color-text);
     text-decoration: none;
 
-    &.next--01 {
+    &.next--jugadores-no-deseados {
         --next-color: var(--color-01);
     }
 
-    &.next--02 {
+    &.next--app-delivery {
         --next-color: var(--color-02);
     }
 
-    &.next--03 {
+    &.next--juegaterapia {
         --next-color: var(--color-03);
     }
 
-    &.next--04 {
+    &.next--sima {
         --next-color: var(--color-04);
     }
 
-    &.next--05 {
+    &.next--chocolate {
         --next-color: var(--color-05);
     }
 
-    &.next--06 {
+    &.next--melones-bollo {
         --next-color: var(--color-06);
     }
 
-    &.next--07 {
+    &.next--no-te-despiertes {
         --next-color: var(--color-07);
     }
 }
@@ -1719,9 +1753,9 @@ p, .body {
 
 .next__button {
     align-self: flex-start;
-    margin-top: .625rem;
+    margin: .625rem 0 0;
     background-color: var(--color-surface-hover);
-    color: var(--color-disabled-text);
+    color: var(--color-subtext); /* Más oscuro que el gris de desactivado para llegar al contraste 4.5:1 */
 }
 
 .next__art {
@@ -1803,12 +1837,12 @@ p, .body {
 
 .contact__eyebrow {
     display: block;
-    margin-bottom: .625rem;
+    margin: 0 0 .625rem;
     color: var(--color-subtext);
 }
 
 .contact__text {
-    margin-top: 1.375rem;
+    margin: 1.375rem 0 0;
     color: var(--color-text-hover);
 }
 
@@ -1818,7 +1852,7 @@ p, .body {
     display: flex;
     flex-direction: column;
     gap: 1.375rem;
-    margin-top: 2.125rem;
+    margin: 2.125rem 0 0;
 }
 
 .form__row {
@@ -1872,7 +1906,7 @@ p, .body {
     border: none;
 
     & legend {
-        margin-bottom: var(--size-xs);
+        margin: 0 0 var(--size-xs);
         color: var(--color-subtext);
     }
 }
@@ -1903,27 +1937,27 @@ p, .body {
     transform: scale(1.12);
 }
 
-.form__swatch--01 {
+.form__swatch--rosa {
     background-color: var(--color-pick-01);
 }
 
-.form__swatch--02 {
+.form__swatch--azul {
     background-color: var(--color-pick-02);
 }
 
-.form__swatch--03 {
+.form__swatch--turquesa {
     background-color: var(--color-pick-03);
 }
 
-.form__swatch--04 {
+.form__swatch--amarillo {
     background-color: var(--color-pick-04);
 }
 
-.form__swatch--05 {
+.form__swatch--violeta {
     background-color: var(--color-pick-05);
 }
 
-.form__swatch--06 {
+.form__swatch--naranja {
     background-color: var(--color-pick-06);
 }
 
@@ -1931,7 +1965,7 @@ p, .body {
     display: flex;
     align-items: center;
     gap: var(--size-s);
-    margin-top: var(--size-xxs);
+    margin: var(--size-xxs) 0 0;
 }
 
 .form__hint {
@@ -1963,7 +1997,7 @@ p, .body {
     display: flex;
     justify-content: space-between;
     height: 18.125rem;
-    margin-top: var(--size-l);
+    margin: var(--size-l) 0 0;
 }
 
 .code-tag__bar {
@@ -2004,7 +2038,7 @@ p, .body {
 }
 
 .code-tag__digits {
-    margin-top: var(--size-xs);
+    margin: var(--size-xs) 0 0;
     font: 400 1.375rem "IBM Plex Mono", monospace;
     letter-spacing: .12em;
 }
@@ -2017,11 +2051,11 @@ p, .body {
 .code-tag__legend {
     display: flex;
     gap: .875rem;
-    margin-top: .875rem;
+    margin: .875rem 0 0;
 }
 
 .code-tag__lines {
-    margin-top: 1.875rem;
+    margin: 1.875rem 0 0;
     border-top: .09375rem solid var(--color-text);
 }
 
@@ -2032,7 +2066,7 @@ p, .body {
     border-bottom: .0625rem solid var(--color-surface-hover);
 
     & dt {
-        padding-top: .1875rem;
+        padding: .1875rem 0 0;
         color: var(--color-subtext);
     }
 
@@ -2045,7 +2079,7 @@ p, .body {
     display: flex;
     align-items: center;
     gap: .625rem;
-    margin-top: var(--size-xl);
+    margin: var(--size-xl) 0 0;
 }
 
 .code-tag__color {
@@ -2053,13 +2087,13 @@ p, .body {
     height: .875rem;
     border-radius: .1875rem;
 
-    &.code-tag__color--01 { background-color: var(--color-01); }
-    &.code-tag__color--02 { background-color: var(--color-02); }
-    &.code-tag__color--03 { background-color: var(--color-03); }
-    &.code-tag__color--04 { background-color: var(--color-04); }
-    &.code-tag__color--05 { background-color: var(--color-05); }
-    &.code-tag__color--06 { background-color: var(--color-06); }
-    &.code-tag__color--07 { background-color: var(--color-07); }
+    &.code-tag__color--jugadores-no-deseados { background-color: var(--color-01); }
+    &.code-tag__color--app-delivery { background-color: var(--color-02); }
+    &.code-tag__color--juegaterapia { background-color: var(--color-03); }
+    &.code-tag__color--sima { background-color: var(--color-04); }
+    &.code-tag__color--chocolate { background-color: var(--color-05); }
+    &.code-tag__color--melones-bollo { background-color: var(--color-06); }
+    &.code-tag__color--no-te-despiertes { background-color: var(--color-07); }
 
     /* El hueco del 08: en discontinua porque aún no tiene color */
     &.code-tag__color--new {
@@ -2093,7 +2127,7 @@ p, .body {
 
 .footer__eyebrow {
     display: block;
-    margin-bottom: var(--size-xs);
+    margin: 0 0 var(--size-xs);
     color: var(--color-subtext);
 }
 
@@ -2119,7 +2153,7 @@ p, .body {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
     gap: var(--size-l);
-    padding-top: var(--size-m);
+    padding: var(--size-m) 0 0;
     border-top: .09375rem dashed var(--color-dash);
 }
 
@@ -2170,13 +2204,13 @@ p, .body {
         flex: 3;
     }
 
-    &.footer__bar--01 { --bar-color: var(--color-01); }
-    &.footer__bar--02 { --bar-color: var(--color-02); }
-    &.footer__bar--03 { --bar-color: var(--color-03); }
-    &.footer__bar--04 { --bar-color: var(--color-04); }
-    &.footer__bar--05 { --bar-color: var(--color-05); }
-    &.footer__bar--06 { --bar-color: var(--color-06); }
-    &.footer__bar--07 { --bar-color: var(--color-07); }
+    &.footer__bar--jugadores-no-deseados { --bar-color: var(--color-01); }
+    &.footer__bar--app-delivery { --bar-color: var(--color-02); }
+    &.footer__bar--juegaterapia { --bar-color: var(--color-03); }
+    &.footer__bar--sima { --bar-color: var(--color-04); }
+    &.footer__bar--chocolate { --bar-color: var(--color-05); }
+    &.footer__bar--melones-bollo { --bar-color: var(--color-06); }
+    &.footer__bar--no-te-despiertes { --bar-color: var(--color-07); }
 
     /* El 08 aún no existe: solo el contorno */
     &.footer__bar--new {
@@ -2218,6 +2252,33 @@ p, .body {
 
 .footer__icon {
     height: 1.125rem;
+}
+
+/********************** ESTADOS: HOVER, ACTIVE Y TECLADO **********************/
+
+/* Los logos no tenían hover: se aclaran un poco al pasar el ratón */
+.header__logo, .footer__logo {
+    transition: opacity .2s;
+}
+
+.header__logo:hover, .footer__logo:hover {
+    opacity: .7;
+}
+
+/* Al pulsar (active) cualquier elemento que no sea un .btn se aclara un poco más,
+   para que se note que se ha hecho clic. Los .btn ya tienen su propio active arriba */
+.header__logo:active, .footer__logo:active, .footer__mail:active,
+.code__group:active, .project:active, .chapter-link:active,
+.next:active, .ticket__row:active {
+    opacity: .5;
+}
+
+/* Con el teclado (tabulador) se ve un contorno en lo que tiene el foco.
+   focus-visible solo sale con teclado, no al hacer clic con el ratón.
+   En los chips el input está escondido, así que el contorno lo lleva su label (+) */
+a:focus-visible, button:focus-visible, .form__check:focus-visible + label {
+    outline: .125rem solid var(--color-text);
+    outline-offset: .1875rem;
 }
 
 /********************** RESPONSIVE **********************/
@@ -2275,7 +2336,7 @@ p, .body {
     }
 
     .detail__content {
-        padding-left: 0;
+        padding: 0;
     }
 
     .detail__intro {
@@ -2367,7 +2428,7 @@ p, .body {
         max-width: 25rem;
         min-height: auto;
         margin: var(--size-l) auto 0;
-        padding-bottom: var(--size-s);
+        padding: 1.25rem 1.25rem var(--size-s);
     }
 
     .ticket {
@@ -2394,7 +2455,7 @@ p, .body {
     }
 
     .chapter {
-        margin-top: var(--size-xl);
+        margin: var(--size-xl) 0 0;
     }
 
     .chapter__images, .chapter__stats {
@@ -2408,7 +2469,7 @@ p, .body {
     .next {
         flex-direction: column;
         align-items: flex-start;
-        padding-bottom: var(--size-xl);
+        padding: 1.75rem 0 var(--size-xl);
     }
 
     .next__art {
