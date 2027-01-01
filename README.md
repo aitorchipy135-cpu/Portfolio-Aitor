@@ -159,10 +159,6 @@ flowchart TD
 - **Franjas leídas:** las franjas de la foto y las secciones del ticket se quedan marcadas al leerlas.
 - Los datos viejos de `localStorage` (números de antes del cambio de clases) se descartan para que el script no se pare.
 
-## Memoria
-
-La memoria explicativa de la entrega final está en [`docs/memoria/memoria-portfolio-aitor.pdf`](docs/memoria/memoria-portfolio-aitor.pdf): finalidad, estructura, capturas, para qué sirve cada elemento, colores, tipografías, JavaScript, recursos, enlaces, problemas y soluciones, calidad y uso de IA.
-
 ## Entrega final: repaso con la rúbrica
 
 Cambios hechos para la entrega final (rama `entrega-final`). La IA hizo el repaso de la rúbrica y estos cambios de HTML, CSS y JavaScript.
@@ -239,8 +235,7 @@ En cada parte le pedí que me explicara cómo funcionaba y por qué. Cuando algo
 │   └── projects/           (portada de cada proyecto y una carpeta con su galería)
 └── docs/
     ├── diseno/             (capturas del diseño de referencia)
-    ├── capturas/           (capturas de las interacciones de JavaScript)
-    └── memoria/            (memoria de la entrega final en PDF)
+    └── capturas/           (capturas de las interacciones de JavaScript)
 ```
 
 Las imágenes de foto usan `<picture>` con versiones **AVIF**, **WebP** y **JPG** de respaldo. Los SVG van con `<img>`.
