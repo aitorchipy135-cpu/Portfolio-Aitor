@@ -112,7 +112,7 @@ Todo el JavaScript está en un solo archivo externo, `js/index.js`, enlazado en 
 | 6 | **Franjas leídas** | Inicio, Sobre mí | Al pasar el ratón (`mouseenter`) o tocar (`click`) una franja de la foto o una sección del ticket, las dos partes con el mismo `data-section` se quedan marcadas en color y suben «Leído X / 3» y «X / 3 secciones» |
 | 7 | **Etiqueta del código 08** | Contacto | Con cada cambio en el formulario (evento `input`) la etiqueta copia los datos, pinta tantas barras como campos rellenos (de 5), cambia el estado (Vacío, Rellenando, Listo) y usa el color elegido cambiando la variable `--tag-color` |
 
-Capturas de cada interacción en [`docs/capturas/`](docs/capturas/): hora, proyectos vistos, filtro por año y menú móvil cerrado y abierto.
+Capturas de cada interacción en [`docs/capturas/`](docs/capturas/): hora, proyectos vistos, filtro por año, menú móvil cerrado y abierto, acordeón del ticket, franjas leídas y etiqueta del código 08 (rellenándose y lista).
 
 ### Cómo se reparten el trabajo HTML, CSS y JS
 
