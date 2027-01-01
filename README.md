@@ -96,7 +96,7 @@ Todos siguen la metodología **BEM** (bloque, `__elemento`, `--modificador`).
 
 Las medidas están en `rem` (los `px` solo se usan en los `@media`). No hay ningún `!important` ni selectores con ID.
 
-## JavaScript (PEC 05)
+## JavaScript
 
 Todo el JavaScript está en un solo archivo externo, `js/index.js`, enlazado en las 9 páginas con `defer`. No hay ningún `onclick` en el HTML: todos los eventos se añaden con `addEventListener`.
 
@@ -107,15 +107,18 @@ Todo el JavaScript está en un solo archivo externo, `js/index.js`, enlazado en 
 | 1 | **Hora en tiempo real** | Inicio (hero: «Valencia · 17:42:05 · Disponible…») | `new Date()` + `toLocaleTimeString` con la zona `Europe/Madrid`; se escribe con `textContent` y se repite cada segundo con `setInterval` |
 | 2 | **Proyectos vistos** y botón **Reiniciar** | Se apunta en las 7 páginas de proyecto y se muestra en el inicio | Cada página de proyecto guarda su número en `localStorage` (como texto, con `JSON.stringify`). El inicio lee la lista (`JSON.parse`), escribe «Has visto X de 7» y el número grande, rellena la barra y pone en color las filas y barritas vistas con `classList.add`. «Reiniciar» (evento `click`) borra la lista y recarga la página |
 | 3 | **Menú móvil** | Las 9 páginas, en pantallas de menos de 760 px | `click` en ☰ añade la clase `popup-menu--open`; la X o cualquier enlace del menú la quitan |
-| 4 | **Filtros por año** | Inicio, lista de proyectos | `click` en un año: marca ese botón (`btn--selected`) y recorre las filas comparando su `data-year`; las de otro año reciben `project--hidden` |
+| 4 | **Filtros por año** | Inicio, lista de proyectos | `click` en un año: marca ese botón (`btn--selected`) y escribe el año en `data-year` de la lista (el contenedor); el CSS esconde las filas de otros años. «Todos» borra el `data-year` |
+| 5 | **Acordeón del ticket** | Inicio, Sobre mí | Cada fila es un `<button>`; el `click` pone o quita `ticket__line--open` en su `<li>` con `classList.toggle` y se abre la explicación |
+| 6 | **Franjas leídas** | Inicio, Sobre mí | Al pasar el ratón (`mouseenter`) o tocar (`click`) una franja de la foto o una sección del ticket, las dos partes con el mismo `data-section` se quedan marcadas en color y suben «Leído X / 3» y «X / 3 secciones» |
+| 7 | **Etiqueta del código 08** | Contacto | Con cada cambio en el formulario (evento `input`) la etiqueta copia los datos, pinta tantas barras como campos rellenos (de 5), cambia el estado (Vacío, Rellenando, Listo) y usa el color elegido cambiando la variable `--tag-color` |
 
 Capturas de cada interacción en [`docs/capturas/`](docs/capturas/): hora, proyectos vistos, filtro por año y menú móvil cerrado y abierto.
 
 ### Cómo se reparten el trabajo HTML, CSS y JS
 
-- **HTML:** pone los «ganchos»: ids (`hero-time`, `seen-count`, `menu-open`…) y atributos `data-` (`data-project`, `data-year`).
-- **CSS:** decide cómo se ve cada estado con clases modificador (`project--seen`, `project--hidden`, `popup-menu--open`).
-- **JS:** solo escucha eventos, guarda datos y pone o quita esas clases. Nunca da estilos directamente, salvo el ancho de la barra del contador.
+- **HTML:** pone los «ganchos»: ids (`hero-time`, `seen-count`, `menu-open`, `contact-form`…) y atributos `data-` (`data-project`, `data-year`, `data-section`).
+- **CSS:** decide cómo se ve cada estado con clases modificador (`project--seen`, `popup-menu--open`, `ticket__line--open`, `about__zone--read`, `code-tag__bar--on`) o con el `data-year` del contenedor.
+- **JS:** solo escucha eventos, guarda datos y pone o quita esas clases. Todas las funciones que responden a eventos tienen nombre (`openMenu`, `filterYear`, `openLine`, `markRead`, `updateTag`…). No da estilos directamente, salvo el ancho de la barra del contador y la variable `--tag-color`.
 
 ### Flujo de las interacciones
 
@@ -133,7 +136,14 @@ flowchart TD
     cerrar[[clic en X o en un enlace]] --> cerrado[Quita popup-menu--open]
 
     filtro[[clic en un año]] --> marcar[Marca ese botón]
-    marcar --> filas[Oculta las filas de otros años con project--hidden]
+    marcar --> filas[Escribe el año en data-year de la lista y el CSS oculta el resto]
+
+    linea[[clic en una fila del ticket]] --> abrir[classList.toggle de ticket__line--open]
+
+    franja[[ratón o toque en una franja o sección]] --> leida{¿Ya estaba leída?}
+    leida -->|no| pintarfranja[Marca la franja y su sección y suma Leído X / 3]
+
+    form[[se escribe en el formulario]] --> etiqueta[Copia los datos, cuenta campos y pinta barras]
 ```
 
 ### Bloques pendientes de la PEC 4 que ya funcionan
@@ -142,15 +152,16 @@ flowchart TD
 - **Filtros por año** de la lista de proyectos: antes los botones no hacían nada.
 - **Menú móvil:** antes se abría con un truco de CSS (`:target`); ahora es JavaScript.
 
-### Pendiente para la entrega final
+### Añadido en la entrega final
 
-- **Acordeón en el ticket de Sobre mí:** que cada línea se abra con un clic o un toque (ahora solo con el ratón encima, y en móvil no funciona). El HTML y el CSS ya están preparados (`ticket__line--open`).
-- La etiqueta del código 08 en contacto, rellenada mientras se escribe en el formulario.
-- Que las franjas de la foto de Sobre mí se queden marcadas al leerlas.
+- **Acordeón del ticket:** cada línea se abre con un clic o un toque (antes solo con el ratón encima, y en móvil no funcionaba).
+- **Etiqueta del código 08** en contacto, rellenada mientras se escribe en el formulario.
+- **Franjas leídas:** las franjas de la foto y las secciones del ticket se quedan marcadas al leerlas.
+- Los datos viejos de `localStorage` (números de antes del cambio de clases) se descartan para que el script no se pare.
 
 ## Entrega final: repaso con la rúbrica
 
-Cambios hechos para la entrega final (rama `entrega-final`). La IA hizo el repaso de la rúbrica y estos cambios de HTML y CSS; el JavaScript lo escribo yo.
+Cambios hechos para la entrega final (rama `entrega-final`). La IA hizo el repaso de la rúbrica y estos cambios de HTML, CSS y JavaScript.
 
 - **Clases sin números:** `project--01` → `project--sima`, `chapter--25` → `chapter--m` (peso del capítulo), `form__swatch--01` → `form__swatch--rosa`… El JS usa ahora `data-project="sima"`.
 - **Sin `<br>`:** los saltos de línea son `<span class="line">` con `display: block`.
@@ -160,7 +171,7 @@ Cambios hechos para la entrega final (rama `entrega-final`). La IA hizo el repas
 - **Optimización:** `preconnect` a Google Fonts y jsDelivr; las fuentes pasan del `@import` del CSS a un `<link>` en el HTML; márgenes y paddings en *shorthand*.
 - **Accesibilidad:** `:active` en todo lo que se pulsa, contorno con `:focus-visible` para el teclado, contraste del botón «Entrar» del siguiente proyecto y filas del ticket de 24 px de alto mínimo.
 - **Acordeón del ticket:** cada fila es ahora un `<button>` (lo que ejecuta JavaScript tiene que ser un botón).
-- **Filtro por año en el contenedor:** el CSS ya esconde las filas según `data-year` de `.projects__list`, para que el JS solo cambie el contenedor.
+- **Filtro por año en el contenedor:** el CSS esconde las filas según `data-year` de `.projects__list`, así el JS solo cambia el contenedor.
 - **Sobre mí:** foto real en la polaroid (AVIF, WebP y JPG a 720 × 840) y el botón «CV» descarga mi CV en PDF (`media/cv/cv-aitor-pozo.pdf`).
 - **Otros:** se quita el texto «[ Tu foto aquí ]» que quedaba encima de la foto; el contador «00 /07» ya no se parte en dos líneas en tablet.
 
@@ -176,8 +187,8 @@ Cambios hechos para la entrega final (rama `entrega-final`). La IA hizo el repas
 | «Nombre Apellido» y datos de ejemplo | Nombre, datos, textos e imágenes reales | Contenido definitivo |
 | La línea del escáner seguía al ratón (JavaScript) | Efecto «cortina» con CSS al pasar el ratón | Maquetación solo con HTML y CSS |
 | Contadores, filtros por año y «Has visto X de 12» | Funcionan con JavaScript, con 7 proyectos | Ver la sección JavaScript |
-| Las franjas de la foto y las secciones del ticket se quedaban marcadas al leerlas | Se marcan solo mientras el ratón está encima | Pendiente para la entrega final (acordeón del ticket) |
-| El formulario generaba el código de barras mientras escribías | Etiqueta estática con el hueco del código | Necesita JavaScript; el formulario aún no envía |
+| Las franjas de la foto y las secciones del ticket se quedaban marcadas al leerlas | Igual que en el diseño, con JavaScript; las líneas del ticket además se abren con un clic | Ver la sección JavaScript |
+| El formulario generaba el código de barras mientras escribías | Igual que en el diseño: la etiqueta se rellena con JavaScript | El formulario se envía por correo (`mailto:`), sin servidor |
 | Detalle: el índice seguía el scroll y había un selector de proyectos de ejemplo | Índice con enlaces a cada capítulo; sin selector | Cada proyecto tiene ya su propia página |
 | Detalle: capítulos fijos (Reto, Proceso, Solución, Resultado) | Capítulos según el tipo de proyecto | Cada disciplina se cuenta mejor con sus propios pasos |
 | Sin footer | Footer en todas las páginas | Datos de contacto y navegación al final de cada página |
@@ -191,6 +202,7 @@ He hecho este portfolio con ayuda de **Claude**, la IA de Anthropic. Así es com
 - Escribió la mayor parte del código HTML y CSS a partir de mis indicaciones. Por eso muchos commits llevan «Co-Authored-By: Claude» y algunos suben páginas enteras de golpe: la IA trabajaba en una copia del proyecto y subía el resultado al repositorio.
 - Propuso las técnicas más complejas del CSS. Están marcadas con un comentario `[IA]` en `css/index.css`, con una explicación de cada una (efecto cortina, `position: sticky`, `:checked + label`, `:target`…).
 - Hizo casi todo el responsive: los puntos de corte de tablet y móvil y qué cambia en cada uno.
+- En la entrega final escribió el JavaScript del acordeón del ticket, las franjas leídas y la etiqueta del código 08 (marcados con `[IA]` en `js/index.js`), y revisó mis bloques de la PEC 05: funciones con nombre, filtro en el contenedor y el arreglo de los datos viejos de `localStorage`.
 - Redactó los textos de los proyectos a partir de lo que yo le conté de cada uno.
 - El diseño de referencia (PEC 3) lo hicimos con Claude en un lienzo de diseño, como permitía esa entrega.
 
@@ -199,7 +211,7 @@ He hecho este portfolio con ayuda de **Claude**, la IA de Anthropic. Así es com
 - Las decisiones de estructura y contenido: casi todo en una sola página, una página por proyecto, quitar los proyectos vacíos y pasar del «código 13» al «código 08», el footer, mis datos y las fotos de mis proyectos.
 - Revisar el resultado y señalar fallos para corregirlos (flechas de texto en lugar de iconos, el botón «Hablemos» del menú móvil, tamaños que no encajaban con el diseño…).
 - Cambios a mano en el código: la caja `.intro`, mis datos en el ticket de Sobre mí y el enlace «Hablemos» del menú.
-- El JavaScript (`js/index.js`): la IA me preparó los ganchos de HTML y CSS. Para cada interacción me dio pautas paso a paso con la documentación de MDN y después su solución, que comparé con lo mío. En el código marqué con comentarios las partes en las que me ayudó.
+- El JavaScript de la PEC 05 (`js/index.js`: hora, proyectos vistos, menú móvil y filtro por año): la IA me preparó los ganchos de HTML y CSS. Para cada interacción me dio pautas paso a paso con la documentación de MDN y después su solución, que comparé con lo mío.
 
 **Cómo la he usado para aprender**
 En cada parte le pedí que me explicara cómo funcionaba y por qué. Cuando algo me parecía demasiado avanzado, le pedí una forma más sencilla de hacerlo, que pudiera entender y explicar.
