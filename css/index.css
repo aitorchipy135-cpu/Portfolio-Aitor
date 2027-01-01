@@ -809,15 +809,8 @@ p, .body {
     &.project--no-te-despiertes { --project-color: var(--color-07); }
 }
 
-/* Proyecto oculto por el filtro de año (la clase la pone el JavaScript).
-   Va después de .project para ganarle al display: grid */
-.project--hidden {
-    display: none;
-}
-
 /* Filtro con el aviso en el CONTENEDOR: el JavaScript solo cambia data-year de la lista
-   y el CSS esconde las filas de otros años. Así no hay que recorrer las filas una a una.
-   (Cuando el JS use esto, .project--hidden ya no hará falta) */
+   y el CSS esconde las filas de otros años. Así no hay que recorrer las filas una a una */
 .projects__list[data-year="2026"] .project:not([data-year="2026"]),
 .projects__list[data-year="2025"] .project:not([data-year="2025"]),
 .projects__list[data-year="2024"] .project:not([data-year="2024"]),
@@ -1113,6 +1106,16 @@ p, .body {
     background-color: var(--zone-color);
 }
 
+/* Franja ya leída (la clase la pone el JavaScript): se queda en color */
+.about__zone--read .about__reveal {
+    height: 100%;
+    border-bottom: .125rem solid var(--color-text);
+}
+
+.about__zone--read .about__tag {
+    background-color: var(--zone-color);
+}
+
 /* TICKET */
 
 .ticket {
@@ -1242,6 +1245,15 @@ p, .body {
 }
 
 .ticket__section:hover .ticket__state {
+    visibility: visible;
+}
+
+/* Sección ya leída (la clase la pone el JavaScript): se queda marcada con su color */
+.ticket__section--read {
+    border-left-color: var(--zone-color);
+}
+
+.ticket__section--read .ticket__state {
     visibility: visible;
 }
 
@@ -1975,6 +1987,7 @@ p, .body {
 /* ETIQUETA DEL PROYECTO 08 */
 
 .code-tag {
+    --tag-color: var(--color-text); /* color de las barras; el JavaScript lo cambia al elegir un color */
     flex: 1;
     max-width: 38.5rem;
     padding: var(--size-l) 2.5rem 1.875rem;
@@ -2035,6 +2048,14 @@ p, .body {
     border-style: solid;
     border-color: var(--color-off);
     background-color: var(--color-off);
+}
+
+/* Barras ya ganadas al rellenar el formulario (la clase la pone el JavaScript).
+   Repito el selector con :hover para que el gris de arriba no las tape */
+.code-tag__bar--on, .code-tag:hover .code-tag__bar--on {
+    border-color: var(--tag-color);
+    border-style: solid;
+    background-color: var(--tag-color);
 }
 
 .code-tag__digits {
@@ -2099,6 +2120,13 @@ p, .body {
     &.code-tag__color--new {
         border: .09375rem dashed var(--color-dash);
     }
+}
+
+/* Cuando se elige un color, el hueco del 08 se pinta (clase en el contenedor) */
+.code-tag--colored .code-tag__color--new {
+    border-style: solid;
+    border-color: var(--tag-color);
+    background-color: var(--tag-color);
 }
 
 /********************** FOOTER **********************/

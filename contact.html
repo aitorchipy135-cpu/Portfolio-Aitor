@@ -72,7 +72,7 @@
             <p class="body-l contact__text">Mis 7 proyectos ya tienen color. El 8 lo hacemos juntos: cuéntame tu idea y elige tú el color.</p>
 
             <!-- El formulario aún no envía nada: falta conectarlo (con JS o un servicio de formularios) -->
-            <form class="form" action="mailto:aitorchipy135@gmail.com" method="post" enctype="text/plain">
+            <form id="contact-form" class="form" action="mailto:aitorchipy135@gmail.com" method="post" enctype="text/plain">
                 <div class="form__row">
                     <label class="form__field">
                         <span class="label">01 · Nombre</span>
@@ -138,7 +138,7 @@
         <aside class="code-tag">
             <div class="code-tag__head">
                 <span class="label">Etiqueta · proyecto 08</span>
-                <span class="label code-tag__status">Vacío</span>
+                <span id="tag-status" class="label code-tag__status">Vacío</span>
             </div>
 
             <!-- Barras en discontinua: el hueco del código que aún no existe -->
@@ -161,7 +161,7 @@
 
             <div class="code-tag__digits">
                 <span>08 ···· ·····</span>
-                <span class="label code-tag__count">0 barras</span>
+                <span id="tag-count" class="label code-tag__count">0 barras</span>
             </div>
 
             <div class="code-tag__legend">
@@ -172,11 +172,11 @@
             </div>
 
             <dl class="code-tag__lines">
-                <div class="code-tag__line"><dt class="label">De</dt><dd class="body">—</dd></div>
-                <div class="code-tag__line"><dt class="label">Email</dt><dd class="body">—</dd></div>
-                <div class="code-tag__line"><dt class="label">Tipo</dt><dd class="body">—</dd></div>
-                <div class="code-tag__line"><dt class="label">Color</dt><dd class="body">—</dd></div>
-                <div class="code-tag__line"><dt class="label">Mensaje</dt><dd class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">De</dt><dd id="tag-name" class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">Email</dt><dd id="tag-email" class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">Tipo</dt><dd id="tag-type" class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">Color</dt><dd id="tag-color" class="body">—</dd></div>
+                <div class="code-tag__line"><dt class="label">Mensaje</dt><dd id="tag-message" class="body">—</dd></div>
             </dl>
 
             <div class="code-tag__palette">

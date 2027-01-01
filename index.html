@@ -592,7 +592,7 @@
                         <img class="about__image about__image--grey" src="media/about/photo.jpg" alt="Foto de Aitor Pozo en gris" loading="lazy">
                     </picture>
                             <!-- Tres franjas: cada una tiene la foto en color escondida -->
-                    <div class="about__zone about__zone--quien">
+                    <div class="about__zone about__zone--quien" data-section="quien">
                         <span class="label about__tag">01 · Quién soy</span>
                         <div class="about__reveal">
                             <picture>
@@ -602,7 +602,7 @@
                             </picture>
                         </div>
                     </div>
-                    <div class="about__zone about__zone--como">
+                    <div class="about__zone about__zone--como" data-section="como">
                         <span class="label about__tag">02 · Cómo trabajo</span>
                         <div class="about__reveal">
                             <picture>
@@ -612,7 +612,7 @@
                             </picture>
                         </div>
                     </div>
-                    <div class="about__zone about__zone--busco">
+                    <div class="about__zone about__zone--busco" data-section="busco">
                         <span class="label about__tag">03 · Qué busco</span>
                         <div class="about__reveal">
                             <picture>
@@ -625,7 +625,7 @@
                         </div>
                         <div class="about__caption">
                             <span class="quote">yo, 2026</span>
-                            <span class="label">Leído 0 / 3</span>
+                            <span id="read-photo" class="label">Leído 0 / 3</span>
                         </div>
                     </div>
                 </div>
@@ -639,7 +639,7 @@
                     </div>
                     <div class="ticket__divider"></div>
 
-                    <div class="ticket__section ticket__section--quien">
+                    <div class="ticket__section ticket__section--quien" data-section="quien">
                         <div class="ticket__title">
                             <span>01 · Quién soy</span>
                             <span class="ticket__state">Leyendo</span>
@@ -680,7 +680,7 @@
                         </ul>
                     </div>
 
-                    <div class="ticket__section ticket__section--como">
+                    <div class="ticket__section ticket__section--como" data-section="como">
                         <div class="ticket__title">
                             <span>02 · Cómo trabajo</span>
                             <span class="ticket__state">Leyendo</span>
@@ -721,7 +721,7 @@
                         </ul>
                     </div>
 
-                    <div class="ticket__section ticket__section--busco">
+                    <div class="ticket__section ticket__section--busco" data-section="busco">
                         <div class="ticket__title">
                             <span>03 · Qué busco</span>
                             <span class="ticket__state">Leyendo</span>
@@ -757,7 +757,7 @@
                     <div class="ticket__divider"></div>
 
                     <div class="ticket__totals">
-                        <div class="ticket__row"><span>Subtotal</span><span class="ticket__space"></span><span>0 / 3 secciones</span></div>
+                        <div class="ticket__row"><span>Subtotal</span><span class="ticket__space"></span><span id="read-ticket">0 / 3 secciones</span></div>
                         <div class="ticket__row"><span>Curiosidad (IVA incl.)</span><span class="ticket__space"></span><span>21%</span></div>
                         <div class="ticket__row ticket__total subtitle"><span>TOTAL</span><span class="ticket__space"></span><span>1 DISEÑADOR</span></div>
                     </div>
