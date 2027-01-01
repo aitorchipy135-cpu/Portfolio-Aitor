@@ -73,17 +73,17 @@ Todos siguen la metodología **BEM** (bloque, `__elemento`, `--modificador`).
 |---|---|---|---|
 | Botones | `.btn` | Todas | Variantes `--primary`, `--secondary`, `--link`, `--chip`, `--color`, `--selected`, `--current` y `--disabled`, con estados hover, active y disabled |
 | Cabecera | `.header` | Todas | Logo con mini código de barras, navegación y botón «Hablemos» |
-| Menú móvil | `.popup-menu` | Todas | Se abre con `:target`, sin JavaScript |
+| Menú móvil | `.popup-menu` | Todas | Capa a pantalla completa; se abre y se cierra con JavaScript (`popup-menu--open`) |
 | Intro | `.intro` | Inicio | Cabecera, hero y código de barras ocupan toda la pantalla (`min-height: 100svh`) |
 | Hero | `.hero` | Inicio | Nombre en grande, frase y estado |
 | Código de barras | `.code` | Inicio | Un grupo de barras por proyecto. Al pasar el ratón, el grupo se pinta y crece y los demás se apagan |
 | Lista de proyectos | `.projects` / `.project` | Inicio | Filas con número, nombre, categoría y mini código. Al pasar el ratón aparece una vista previa con efecto «cortina» (la foto pasa de gris a color) |
-| Sobre mí | `.about` / `.ticket` | Inicio | Polaroid con tres franjas que se colorean, y un ticket cuyas líneas despliegan su frase al pasar el ratón |
+| Sobre mí | `.about` / `.ticket` | Inicio | Polaroid con tres franjas que se colorean y se quedan marcadas al leerlas, y un ticket cuyas líneas (botones) despliegan su frase con un clic |
 | Detalle de proyecto | `.detail` | Proyectos | Columna lateral fija (`position: sticky`) con el índice de capítulos y ficha en `<dl>` |
 | Capítulo | `.chapter` / `.chapter-link` | Proyectos | Barra de peso que se rellena al pasar el ratón (`--chapter-weight`) e imágenes en 1, 2 o 3 columnas |
 | Siguiente proyecto | `.next` | Proyectos | Tarjeta con el mismo efecto cortina que la lista |
 | Formulario | `.form` | Contacto | Campos con línea inferior; chips (checkbox) y colores (radio) hechos con `:checked + label` |
-| Etiqueta del proyecto 08 | `.code-tag` | Contacto | Código en discontinua, datos y paleta |
+| Etiqueta del proyecto 08 | `.code-tag` | Contacto | Se rellena mientras se escribe: datos, barras pintadas con el color elegido y estado |
 | Footer | `.footer` | Todas | Llamada a contacto, cuatro columnas de información y código de cierre con los colores de los 7 proyectos |
 
 ### Organización del CSS (`css/index.css`)
@@ -112,7 +112,7 @@ Todo el JavaScript está en un solo archivo externo, `js/index.js`, enlazado en 
 | 6 | **Franjas leídas** | Inicio, Sobre mí | Al pasar el ratón (`mouseenter`) o tocar (`click`) una franja de la foto o una sección del ticket, las dos partes con el mismo `data-section` se quedan marcadas en color y suben «Leído X / 3» y «X / 3 secciones» |
 | 7 | **Etiqueta del código 08** | Contacto | Con cada cambio en el formulario (evento `input`) la etiqueta copia los datos, pinta tantas barras como campos rellenos (de 5), cambia el estado (Vacío, Rellenando, Listo) y usa el color elegido cambiando la variable `--tag-color` |
 
-Capturas de cada interacción en [`docs/capturas/`](docs/capturas/): hora, proyectos vistos, filtro por año y menú móvil cerrado y abierto.
+Capturas de cada interacción en [`docs/capturas/`](docs/capturas/): hora, proyectos vistos, filtro por año, menú móvil cerrado y abierto, acordeón del ticket, franjas leídas y etiqueta del código 08 (rellenándose y lista).
 
 ### Cómo se reparten el trabajo HTML, CSS y JS
 
@@ -225,15 +225,17 @@ En cada parte le pedí que me explicara cómo funcionaba y por qué. Cuando algo
 ├── css/
 │   └── index.css
 ├── js/
-│   └── index.js            (preparado, aún vacío)
+│   └── index.js            (todo el JavaScript)
 ├── media/
 │   ├── favicon.svg, favicon.png, apple-touch-icon.png
 │   ├── og-image.jpg        (imagen para compartir)
 │   ├── logo-code.svg
 │   ├── about/              (foto de Sobre mí)
+│   ├── cv/                 (CV en PDF)
 │   └── projects/           (portada de cada proyecto y una carpeta con su galería)
 └── docs/
-    └── diseno/             (capturas del diseño de referencia)
+    ├── diseno/             (capturas del diseño de referencia)
+    └── capturas/           (capturas de las interacciones de JavaScript)
 ```
 
 Las imágenes de foto usan `<picture>` con versiones **AVIF**, **WebP** y **JPG** de respaldo. Los SVG van con `<img>`.
