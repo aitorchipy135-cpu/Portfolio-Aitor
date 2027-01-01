@@ -161,6 +161,7 @@ Cambios hechos para la entrega final (rama `entrega-final`). La IA hizo el repas
 - **Accesibilidad:** `:active` en todo lo que se pulsa, contorno con `:focus-visible` para el teclado, contraste del botón «Entrar» del siguiente proyecto y filas del ticket de 24 px de alto mínimo.
 - **Acordeón del ticket:** cada fila es ahora un `<button>` (lo que ejecuta JavaScript tiene que ser un botón).
 - **Filtro por año en el contenedor:** el CSS ya esconde las filas según `data-year` de `.projects__list`, para que el JS solo cambie el contenedor.
+- **Sobre mí:** foto real en la polaroid (AVIF, WebP y JPG a 720 × 840) y el botón «CV» descarga mi CV en PDF (`media/cv/cv-aitor-pozo.pdf`).
 - **Otros:** se quita el texto «[ Tu foto aquí ]» que quedaba encima de la foto; el contador «00 /07» ya no se parte en dos líneas en tablet.
 
 **Lighthouse** (en local, móvil y escritorio): Rendimiento 98–100, Accesibilidad 100, SEO 100. Prácticas recomendadas 96 en local solo porque el entorno de pruebas bloquea la CDN de los iconos; en Vercel no pasa.
